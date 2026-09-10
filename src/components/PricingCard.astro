@@ -1,0 +1,383 @@
+---
+import { Check, Sparkles, Zap, ShieldCheck, CreditCard, MessageSquare, ArrowRight, Flame } from 'lucide-astro';
+
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  lang?: string;
+}
+
+const {
+  id = 'pricing',
+  lang = 'en',
+  title = lang === 'fr' 
+    ? 'Forfaits IPTV Canada Abordables — Tarifs Clairs en CAD' 
+    : 'Affordable IPTV Canada Plans — Transparent CAD Pricing',
+  subtitle = lang === 'fr'
+    ? 'Coupez le cordon avec les factures de câble à plus de 150 $/mois. Choisissez votre formule sans aucun contrat, avec activation immédiate et streaming 4K sans coupure.' 
+    : 'Cut the cord on expensive $150+/month Canadian cable bills. Choose your term with zero contracts, instant activation, and uninterrupted 4K streaming.'
+} = Astro.props;
+
+const isFr = lang === 'fr';
+
+// IMPORTANT: Always start the pricing table/cards with the 12-month plan prominently displayed
+const pricingPlans = isFr ? [
+  {
+    name: '12 Mois',
+    badge: 'Meilleure Offre — Le Plus Populaire',
+    featured: true,
+    price: '90',
+    currency: 'CAD',
+    period: 'an',
+    monthlyEquiv: '7,50 $ / mois',
+    savings: 'Économisez 55 % vs Mensuel',
+    description: 'Le forfait ultime pour couper le câble pour les familles québécoises. Couverture intégrale des 4 saisons.',
+    features: [
+      'Qualité Vraie 4K Ultra HD & 60 IPS',
+      'Toutes les Chaînes Québécoises & Canadiens (CH)',
+      'RDS, TVA Sports, TVA, Radio-Canada & Noovo',
+      'Programmation Bilingue Français & Anglais',
+      'Priorité CDN Anti-Freeze™ 9.2 à Montréal & Québec',
+      'Guide Électronique des Programmes (EPG 7 Jours)',
+      'Compatible Firestick, Smart TV, Apple TV'
+    ],
+    ctaText: 'Obtenir le Forfait 12 Mois (90 $ CAD)',
+    whatsappMsg: 'Bonjour ! Je souhaite commander le forfait 12 mois (90 $ CAD) IPTV Canada avec activation immédiate.'
+  },
+  {
+    name: '6 Mois',
+    badge: 'Choix Populaire',
+    featured: false,
+    price: '50',
+    currency: 'CAD',
+    period: '6 mois',
+    monthlyEquiv: '8,33 $ / mois',
+    savings: 'Économisez 35 % vs Mensuel',
+    description: 'Parfait pour la saison de hockey de la LNH avec toutes les fonctionnalités 4K.',
+    features: [
+      'Flux Vraie 4K Ultra HD & FHD',
+      'Hockey Canadien LNH & Sports en Direct',
+      'Chaînes Bilingues Français & Anglais',
+      'Chaînes Internationales et Nouvelles',
+      'Stabilité Serveur Anti-Freeze™',
+      'Guide Télé EPG Interactif',
+      'Compatible avec Tous les Écrans'
+    ],
+    ctaText: 'Obtenir le Forfait 6 Mois (50 $ CAD)',
+    whatsappMsg: 'Bonjour ! Je souhaite commander le forfait 6 mois (50 $ CAD) IPTV Canada avec activation immédiate.'
+  },
+  {
+    name: '3 Mois',
+    badge: 'Économiseur Trimestriel',
+    featured: false,
+    price: '33',
+    currency: 'CAD',
+    period: '3 mois',
+    monthlyEquiv: '11,00 $ / mois',
+    savings: 'Économisez 15 % vs Mensuel',
+    description: 'Idéal pour tester notre diffusion durant les séries éliminatoires de la LNH.',
+    features: [
+      'Flux 4K & 1080p FHD',
+      'Tous les Matchs Canadiens en Direct',
+      'Programmation Complète du Québec',
+      'Divertissement & Cinéma',
+      'Technologie Anti-Freeze™',
+      'Guide Télévisé EPG sur 7 Jours',
+      'Support Multi-Appareils'
+    ],
+    ctaText: 'Obtenir le Forfait 3 Mois (33 $ CAD)',
+    whatsappMsg: 'Bonjour ! Je souhaite commander le forfait 3 mois (33 $ CAD) IPTV Canada avec activation immédiate.'
+  },
+  {
+    name: '1 Mois',
+    badge: 'Découverte Flexible',
+    featured: false,
+    price: '13',
+    currency: 'CAD',
+    period: 'mois',
+    monthlyEquiv: '13,00 $ / mois',
+    savings: 'Liberté Mois par Mois',
+    description: 'Sans engagement. Découvrez la vitesse, la fluidité anti-coupure et le catalogue de chaînes.',
+    features: [
+      'Diffusion Haute Définition 4K & 1080p',
+      'Sports et Nouvelles Québécoises Inclus',
+      'Chaînes Françaises et Bilingues',
+      'Chaînes Internationales Incluses',
+      'Technologie Anti-Freeze™ 9.2',
+      'Guide des Programmes EPG Actif',
+      'Fonctionne sur Tous Vos Appareils'
+    ],
+    ctaText: 'Obtenir le Forfait 1 Mois (13 $ CAD)',
+    whatsappMsg: 'Bonjour ! Je souhaite commander le forfait 1 mois (13 $ CAD) IPTV Canada avec activation immédiate.'
+  }
+] : [
+  {
+    name: '12 Months',
+    badge: 'Best Value — Most Popular',
+    featured: true,
+    price: '90',
+    currency: 'CAD',
+    period: 'year',
+    monthlyEquiv: '$7.50 / month',
+    savings: 'Save 55% vs Monthly',
+    description: 'The ultimate cord-cutting package for Canadian families. Complete coverage for all 4 seasons.',
+    features: [
+      'True 4K Ultra HD & 60 FPS Streams',
+      'All Canadian Sports (NHL, CFL, NBA, MLS)',
+      'Bilingual English & French Lineup',
+      'South Asian & International Channels (Cricket)',
+      'Anti-Freeze™ 9.2 Canadian CDN Priority',
+      '7-Day Electronic Program Guide (EPG)',
+      'All Devices Supported (Firestick, Smart TV, Apple TV)'
+    ],
+    ctaText: 'Get 12-Month Plan ($90 CAD)',
+    whatsappMsg: 'Hello! I want to order the 12-Month Plan ($90 CAD) for IPTV Canada with instant activation.'
+  },
+  {
+    name: '6 Months',
+    badge: 'Popular Choice',
+    featured: false,
+    price: '50',
+    currency: 'CAD',
+    period: '6 months',
+    monthlyEquiv: '$8.33 / month',
+    savings: 'Save 35% vs Monthly',
+    description: 'Perfect for the hockey season or mid-term streaming freedom with full 4K features.',
+    features: [
+      'True 4K Ultra HD & FHD Streams',
+      'Full Canadian Sports (NHL, CFL, NBA)',
+      'Bilingual English & French Channels',
+      'International & Sports Feeds',
+      'Anti-Freeze™ Server Stability',
+      'Interactive EPG TV Guide',
+      'Compatible with All Major Devices'
+    ],
+    ctaText: 'Get 6-Month Plan ($50 CAD)',
+    whatsappMsg: 'Hello! I want to order the 6-Month Plan ($50 CAD) for IPTV Canada with instant activation.'
+  },
+  {
+    name: '3 Months',
+    badge: 'Quarterly Saver',
+    featured: false,
+    price: '33',
+    currency: 'CAD',
+    period: '3 months',
+    monthlyEquiv: '$11.00 / month',
+    savings: 'Save 15% vs Monthly',
+    description: 'Great for testing out our premium Canadian streaming during playoffs and major tournaments.',
+    features: [
+      '4K & 1080p FHD Streams',
+      'Live Canadian Sports Feeds',
+      'English & French Canadian Lineup',
+      'International Entertainment',
+      'Anti-Freeze™ Technology',
+      '7-Day Program Guide (EPG)',
+      'Multi-Device Support'
+    ],
+    ctaText: 'Get 3-Month Plan ($33 CAD)',
+    whatsappMsg: 'Hello! I want to order the 3-Month Plan ($33 CAD) for IPTV Canada with instant activation.'
+  },
+  {
+    name: '1 Month',
+    badge: 'Flexible Starter',
+    featured: false,
+    price: '13',
+    currency: 'CAD',
+    period: 'month',
+    monthlyEquiv: '$13.00 / month',
+    savings: 'Month-to-Month Freedom',
+    description: 'No commitment. Experience the speed, anti-freeze stability, and channel selection.',
+    features: [
+      '4K & 1080p HD Streaming',
+      'Canadian Sports & News Included',
+      'Bilingual Channels Lineup',
+      'International Channels Included',
+      'Anti-Freeze™ 9.2 Technology',
+      'EPG TV Guide Enabled',
+      'Works on All Supported Devices'
+    ],
+    ctaText: 'Get 1-Month Plan ($13 CAD)',
+    whatsappMsg: 'Hello! I want to order the 1-Month Plan ($13 CAD) for IPTV Canada with instant activation.'
+  }
+];
+---
+
+<section id={id} class="py-20 lg:py-28 relative overflow-hidden bg-[#07090E]">
+  <!-- Glow Elements -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-red-600/10 rounded-full blur-[160px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+        <Sparkles class="w-3.5 h-3.5 text-yellow-400" />
+        <span>{isFr ? 'La Tarification la Plus Transparente au Canada' : "Canada's Most Transparent Pricing"}</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+        {title}
+      </h2>
+
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        {subtitle}
+      </p>
+
+      <!-- Trust Bar for Payments -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-300">
+        <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+          <CreditCard class="w-3.5 h-3.5 text-red-400" />
+          <span>{isFr ? '🍁 Virement Interac Accepté' : '🍁 Interac e-Transfer Accepted'}</span>
+        </span>
+        <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+          <ShieldCheck class="w-3.5 h-3.5 text-emerald-400" />
+          <span>{isFr ? 'Sans Contrat Ni Frais Cachés' : 'Zero Contracts & No Hidden Fees'}</span>
+        </span>
+        <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+          <Zap class="w-3.5 h-3.5 text-yellow-400" />
+          <span>{isFr ? 'Envoi Immédiat des Accès' : 'Instant Credential Dispatch'}</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Pricing Cards Grid (12-Month Plan Prominently First) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      {pricingPlans.map((plan) => (
+        <div 
+          class={`relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 backdrop-blur-xl ${
+            plan.featured 
+              ? 'bg-gradient-to-b from-red-950/50 via-slate-900/90 to-[#0A0F1D] border-2 border-red-500/70 shadow-2xl shadow-red-600/20 ring-1 ring-red-500/50' 
+              : 'bg-gradient-to-b from-white/[0.07] to-white/[0.02] border border-white/10 hover:border-white/20 shadow-lg'
+          }`}
+        >
+          
+          {/* Featured Badge */}
+          {plan.featured && (
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-red-600 to-red-500 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-lg flex items-center gap-1">
+              <Flame class="w-3.5 h-3.5 text-yellow-300 fill-current" />
+              <span>{plan.badge}</span>
+            </div>
+          )}
+
+          <div>
+            <!-- Non-featured Badge -->
+            {!plan.featured && (
+              <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-slate-300 text-[11px] font-semibold mb-3 border border-white/5">
+                {plan.badge}
+              </span>
+            )}
+
+            <!-- Plan Title & Description -->
+            <h3 class="text-2xl font-extrabold text-white mb-1 mt-1">
+              {plan.name}
+            </h3>
+            <p class="text-xs text-slate-400 mb-5 min-h-[36px]">
+              {plan.description}
+            </p>
+
+            <!-- Price Display -->
+            <div class="mb-5 pb-5 border-b border-white/10">
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl sm:text-5xl font-black text-white tracking-tight">${plan.price}</span>
+                <span class="text-sm font-bold text-slate-400 uppercase">{plan.currency}</span>
+              </div>
+              <div class="flex items-center justify-between mt-2 text-xs">
+                <span class="text-emerald-400 font-bold">{plan.monthlyEquiv}</span>
+                <span class="text-slate-400 font-medium">{plan.savings}</span>
+              </div>
+            </div>
+
+            <!-- Features Checklist -->
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-8" aria-label={`Features for ${plan.name} plan`}>
+              {plan.features.map((feature) => (
+                <li class="flex items-start gap-2.5">
+                  <div class="w-4 h-4 rounded-full bg-red-600/20 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check class="w-3 h-3" />
+                  </div>
+                  <span class="leading-snug">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Checkout CTA Button -->
+          <div>
+            <a 
+              href={`https://wa.me/18036582620?text=${encodeURIComponent(plan.whatsappMsg)}`}
+              target="_blank" 
+              rel="noopener noreferrer"
+              class={`w-full py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-md ${
+                plan.featured
+                  ? 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white shadow-red-600/30 hover:scale-[1.02] border border-red-400/40'
+                  : 'bg-white/10 hover:bg-white/20 text-white border border-white/10 hover:scale-[1.02]'
+              }`}
+              aria-label={`Subscribe to ${plan.name} plan for $${plan.price} CAD`}
+            >
+              <span>{plan.ctaText}</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+
+            <div class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-400 text-center">
+              <ShieldCheck class="w-3 h-3 text-emerald-400 shrink-0" />
+              <span>{isFr ? 'Garantie de remboursement de 24 heures' : '24-Hour Money-Back Guarantee'}</span>
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <!-- Security & Trust Seals Row -->
+    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+      <div class="flex items-center justify-center">
+        <img 
+          src="/images/interac-verified-badge.svg" 
+          alt={isFr ? "Paiement sécurisé par Virement Interac pour abonnement IPTV Canada avec activation immédiate" : "Interac e-Transfer verified payment for Canadian IPTV subscriptions with instant activation"} 
+          width="320" 
+          height="90" 
+          loading="lazy" 
+          decoding="async" 
+          class="h-auto max-w-full"
+        />
+      </div>
+      <div class="flex items-center justify-center">
+        <img 
+          src="/images/antifreeze-shield-badge.svg" 
+          alt={isFr ? "Bouclier de stabilité de flux Anti-Freeze 9.2 garanti pour IPTV Canada" : "Anti-Freeze 9.2 stream stability guarantee for Canadian IPTV"} 
+          width="320" 
+          height="90" 
+          loading="lazy" 
+          decoding="async" 
+          class="h-auto max-w-full"
+        />
+      </div>
+    </div>
+
+    <!-- Payment Methods Information Bar -->
+    <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-white/[0.04] to-white/[0.01] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-300">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-600/20 text-red-400 flex items-center justify-center shrink-0">
+          <CreditCard class="w-5 h-5" />
+        </div>
+        <div>
+          <p class="font-bold text-white text-sm">{isFr ? 'Comment payer en toute sécurité au Canada' : 'How Canadians Pay Safely'}</p>
+          <p class="text-slate-400">{isFr ? 'Nous acceptons le Virement Interac (méthode préférée au Québec et Canada), Visa, MasterCard et les cryptomonnaies (BTC/USDT).' : 'We accept Interac e-Transfer (Canada-preferred), Visa, MasterCard, and Crypto (BTC/USDT with instant discount).'}</p>
+        </div>
+      </div>
+
+      <a 
+        href={isFr ? "https://wa.me/18036582620?text=Bonjour,%20j%27ai%20une%20question%20sur%20les%20modes%20de%20paiement%20pour%20IPTV%20Canada" : "https://wa.me/18036582620?text=Hello,%20I%20have%20a%20question%20regarding%20payment%20options%20for%20IPTV%20Canada"} 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 font-semibold hover:bg-emerald-600/30 transition-colors"
+      >
+        <MessageSquare class="w-4 h-4" />
+        <span>{isFr ? 'Poser une question sur les paiements' : 'Ask a Payment Question'}</span>
+      </a>
+    </div>
+
+  </div>
+</section>

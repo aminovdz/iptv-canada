@@ -1,0 +1,628 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Hero from '../../components/Hero.astro';
+import LiveScores from '../../components/LiveScores.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import ReferralBanner from '../../components/ReferralBanner.astro';
+import UserReviewsSection from '../../components/UserReviewsSection.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import SupportedDevices from '../../components/SupportedDevices.astro';
+import CitiesList from '../../components/CitiesList.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import GroupsPopup from '../../components/GroupsPopup.astro';
+import ExitPopup from '../../components/ExitPopup.astro';
+import SocialPopup from '../../components/SocialPopup.astro';
+import { MapPin, Wifi, Server, ShieldCheck, Zap, Tv, CheckCircle2, ArrowRight } from 'lucide-astro';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const cities = [
+    {
+      slug: 'toronto',
+      name: 'Toronto',
+      province: 'Ontario',
+      provinceShort: 'ON',
+      ping: '< 4ms',
+      node: 'Toronto Equinix TR2 Edge Hub',
+      population: '2.9M+ (GTA 6.5M+)',
+      headline: 'Best Canada IPTV in Toronto — Ontario\'s #1 4K Sports & Streaming',
+      title: 'Best Canada IPTV Toronto 2026 — 4K Sports, CP24 & Zero Buffering',
+      metaDescription: 'Discover the best Canada IPTV in Toronto. Stream Maple Leafs, Raptors, Blue Jays & CP24 news in crisp 4K with <4ms latency. Plans from $13 CAD with Interac.',
+      sportsFocus: 'Maple Leafs (NHL), Raptors (NBA), Blue Jays (MLB), Toronto FC (MLS), Argos (CFL)',
+      localFeeds: ['CP24 Local News', 'CTV News Toronto', 'CBC Ontario', 'Citytv Toronto', 'Sportsnet Ontario', 'TSN 1-5'],
+      ispCompatible: ['Bell Fibe', 'Rogers Ignite', 'Cogeco', 'TekSavvy', 'Beanfield'],
+      editorialIntro: 'Streaming fans across the Greater Toronto Area frequently struggle with high cable costs exceeding $160 per month and aggressive ISP bandwidth throttling during Saturday night Leafs hockey. IPTV Canada solves this with our direct Toronto-peered fiber optic CDN node at the Equinix TR2 data center, providing under 4ms latency and 100% buffer-free 4K streaming.',
+      faqs: [
+        {
+          question: 'Can I watch all Toronto Maple Leafs games without blackouts in Toronto?',
+          answer: 'Yes! Unlike standard regional cable packages that enforce strict geographic blackout rules, IPTV Canada provides full access to every regional and national Maple Leafs hockey feed, including Sportsnet Ontario, TSN4, and out-of-market feeds in uncompressed 4K 60FPS.'
+        },
+        {
+          question: 'Does IPTV Canada work with Bell Fibe and Rogers Ignite in the GTA?',
+          answer: 'IPTV Canada is 100% compatible with Bell Fibe, Rogers Ignite, TekSavvy, Cogeco, and all Ontario ISPs. Our traffic is routed through encrypted CDN edge nodes in downtown Toronto, preventing ISP speed throttling during prime-time hours.'
+        },
+        {
+          question: 'How do I pay with Interac e-Transfer in Toronto?',
+          answer: 'When you select your subscription plan (our 12-month plan for $90 CAD is our most popular), choose Interac e-Transfer at checkout or send a quick message to our Canadian desk on WhatsApp. We send you direct Canadian Interac instructions and activate your credentials in under 5 minutes.'
+        }
+      ]
+    },
+    {
+      slug: 'vancouver',
+      name: 'Vancouver',
+      province: 'British Columbia',
+      provinceShort: 'BC',
+      ping: '< 8ms',
+      node: 'Vancouver Harbour West Coast Edge CDN',
+      population: '2.6M+ (Metro Vancouver)',
+      headline: 'Best Canada IPTV in Vancouver — BC\'s Premier 4K Sports & Pacific Feeds',
+      title: 'Best Canada IPTV Vancouver 2026 — 4K Canucks & Pacific Streaming',
+      metaDescription: 'Experience the best Canada IPTV in Vancouver. Stream Vancouver Canucks, Whitecaps & Pacific news in 4K with <8ms latency. Reliable, no-contract Canadian IPTV.',
+      sportsFocus: 'Vancouver Canucks (NHL), BC Lions (CFL), Whitecaps FC (MLS), Seattle Seahawks (NFL)',
+      localFeeds: ['Global BC', 'CTV News Vancouver', 'CBC Vancouver', 'Sportsnet Pacific', 'CHEK News', 'Citytv Vancouver'],
+      ispCompatible: ['Telus PureFibre', 'Shaw / Rogers BC', 'Novus', 'TekSavvy BC'],
+      editorialIntro: 'Viewers across the Lower Mainland and Vancouver Island require synchronized Pacific Time feeds and zero buffering during late-night West Coast hockey. Our Vancouver Harbour caching cluster ensures that subscribers on Telus PureFibre and Shaw experience instantaneous channel zapping and pristine 4K video quality.',
+      faqs: [
+        {
+          question: 'Are Vancouver Canucks games in prime-time Pacific Time supported?',
+          answer: 'Absolutely. All Vancouver Canucks games are broadcast live on dedicated Sportsnet Pacific feeds and national broadcasts, properly scheduled for Pacific Standard Time with full 7-day Electronic Program Guide (EPG) support.'
+        },
+        {
+          question: 'Is IPTV Canada compatible with Telus PureFibre and Novus in Vancouver?',
+          answer: 'Yes! Vancouver fiber networks like Telus PureFibre and Novus pair exceptionally well with our high-bitrate HEVC/H.265 streams, delivering instant sub-second channel switching with zero buffering.'
+        },
+        {
+          question: 'Are there long-term contracts for Vancouver subscribers?',
+          answer: 'No. All plans are completely contract-free. Choose month-to-month flexibility or save up to 55% with our 12-month annual plan with zero hidden equipment fees.'
+        }
+      ]
+    },
+    {
+      slug: 'montreal',
+      name: 'Montreal',
+      province: 'Quebec',
+      provinceShort: 'QC',
+      ping: '< 6ms',
+      node: 'Montréal Hub Réseau Bilingue & Cloud CDN',
+      population: '4.3M+ (Grand Montréal)',
+      headline: 'Meilleur IPTV Canada à Montréal — 100% Chaînes Québécoises & Canadiens (CH)',
+      title: 'IPTV Montréal Québec 2026 — Chaînes Québécoises, RDS & Canadiens en 4K',
+      metaDescription: 'Le meilleur service IPTV Canada à Montréal. Regardez tous les matchs des Canadiens de Montréal (CH) sur RDS et TVA Sports, TVA, Radio-Canada en 4K sans coupure.',
+      sportsFocus: 'Canadiens de Montréal (CH / LNH), CF Montréal (MLS), Alouettes de Montréal (LCF), Formule 1 GP du Canada',
+      localFeeds: ['TVA Montréal', 'RDS & RDS2', 'TVA Sports 1 & 2', 'ICI Radio-Canada Télé', 'Noovo Montréal', 'CTV Montreal'],
+      ispCompatible: ['Vidéotron Hélix', 'Bell Fibe Québec', 'Cogeco', 'Ebox', 'Fizz'],
+      editorialIntro: 'Montréal exige une infrastructure bilingue de premier ordre. Grâce à notre centre de données situé au cœur de Montréal, profitez d\'un flux direct pour toutes les chaînes québécoises (TVA, RDS, TVA Sports, Radio-Canada) ainsi que des réseaux canadiens anglophones et internationaux. Fini les forfaits de câble Vidéotron ou Bell à plus de 140 $ par mois.',
+      faqs: [
+        {
+          question: 'Puis-je regarder tous les matchs des Canadiens de Montréal sur RDS et TVA Sports ?',
+          answer: 'Oui, sans aucune restriction géographique ! Tous les 82 matchs de saison régulière du Tricolore sont diffusés en direct en français sur RDS et TVA Sports avec une qualité d\'image 4K Ultra HD à 60 images par seconde sans aucun gel d\'image.'
+        },
+        {
+          question: 'Le service fonctionne-t-il avec Vidéotron Hélix et Bell Fibe à Montréal ?',
+          answer: 'Parfaitement. Nos flux sont optimisés pour les connexions Vidéotron Hélix, Bell Fibe et Ebox. Notre technologie Anti-Freeze™ 9.2 contourne le bridage des fournisseurs québécois durant les heures de grande écoute.'
+        },
+        {
+          question: 'Puis-je payer par Virement Interac au Québec ?',
+          answer: 'Absolument ! Le Virement Interac en dollars canadiens (CAD) est notre méthode la plus rapide et populaire. Choisissez le forfait 12 mois à 90 $ CAD pour économiser un maximum, et votre accès sera activé en moins de 5 minutes.'
+        }
+      ]
+    },
+    {
+      slug: 'calgary',
+      name: 'Calgary',
+      province: 'Alberta',
+      provinceShort: 'AB',
+      ping: '< 7ms',
+      node: 'Calgary Prairie CDN Exchange Node',
+      population: '1.6M+ (Calgary Metro)',
+      headline: 'Best Canada IPTV in Calgary — Alberta\'s Top 4K Sports & Regional Feeds',
+      title: 'Best Canada IPTV Calgary 2026 — 4K Flames, Stampeders & News',
+      metaDescription: 'Discover the best Canada IPTV in Calgary. Stream Calgary Flames, the Battle of Alberta, Stampeders & local news in 4K with <7ms latency. No cable contracts.',
+      sportsFocus: 'Calgary Flames (NHL), Edmonton Oilers rivalries, Calgary Stampeders (CFL), Calgary Wranglers (AHL)',
+      localFeeds: ['CTV News Calgary', 'Global Calgary', 'CBC Calgary', 'Citytv Calgary', 'Sportsnet West', 'TSN 1-5'],
+      ispCompatible: ['Telus PureFibre', 'Shaw / Rogers Alberta', 'TekSavvy AB'],
+      editorialIntro: 'Sports fans in Calgary and across Southern Alberta know the frustration of regional NHL broadcast blackouts during the intense Battle of Alberta. IPTV Canada routes your stream through our Calgary Prairie exchange node to deliver full unblacked Sportsnet West and national feeds directly to your big screen.',
+      faqs: [
+        {
+          question: 'Will I be able to watch the Battle of Alberta (Flames vs Oilers) in 4K?',
+          answer: 'Yes! Every Flames game and Battle of Alberta matchup is delivered in 4K 60FPS with zero regional blackout interruptions on your Amazon Firestick, Apple TV, or Smart TV.'
+        },
+        {
+          question: 'How much can a Calgary family save compared to Shaw or Telus cable?',
+          answer: 'The average Calgary household pays between $130 and $175 CAD per month for basic cable and sports packages. With IPTV Canada\'s 12-month plan at just $90 CAD for the entire year, you save over $1,400 CAD annually.'
+        },
+        {
+          question: 'Are there contracts or cancellation fees in Calgary?',
+          answer: 'No. Every subscription is 100% contract-free with zero cancellation penalties. Enjoy seamless streaming on your terms.'
+        }
+      ]
+    },
+    {
+      slug: 'ottawa',
+      name: 'Ottawa',
+      province: 'Ontario',
+      provinceShort: 'ON',
+      ping: '< 5ms',
+      node: 'Ottawa-Gatineau National Capital Edge Node',
+      population: '1.4M+ (National Capital Region)',
+      headline: 'Best Canada IPTV in Ottawa — Capital Region 4K Bilingual Streaming',
+      title: 'Best Canada IPTV Ottawa 2026 — 4K Senators, Bilingual News & Sports',
+      metaDescription: 'Get the best Canada IPTV in Ottawa-Gatineau. Stream Ottawa Senators, Redblacks, bilingual CTV, CBC, TVA & RDS news in 4K. Plans from $13 CAD.',
+      sportsFocus: 'Ottawa Senators (NHL), Ottawa Redblacks (CFL), PWHL Ottawa, CF Montréal',
+      localFeeds: ['CTV News Ottawa', 'CBC Ottawa', 'ICI Radio-Canada Ottawa-Gatineau', 'TVA Gatineau-Ottawa', 'TSN5 (Sens)', 'RDS'],
+      ispCompatible: ['Bell Fibe', 'Rogers Ignite', 'Vidéotron (Gatineau)', 'TekSavvy'],
+      editorialIntro: 'Serving the National Capital Region of Ottawa and Gatineau requires seamless bilingual streaming capability. IPTV Canada combines Ottawa Senators regional broadcasts on TSN5 with French-language coverage on RDS and TVA, all backed by sub-5ms latency from our dedicated local edge relay.',
+      faqs: [
+        {
+          question: 'Are Ottawa Senators regional games on TSN5 covered?',
+          answer: 'Yes! All Ottawa Senators regional games on TSN5 as well as national CBC Hockey Night in Canada broadcasts are broadcast in 4K 60FPS with zero blackouts.'
+        },
+        {
+          question: 'Does this service cover both Ontario and Quebec sides of the Ottawa River?',
+          answer: 'Yes. Whether you reside in Ottawa, Kanata, Nepean, Orleans, or across the river in Gatineau and Hull, our dual-province routing delivers both English and French stations without compromise.'
+        },
+        {
+          question: 'Can I install IPTV Canada on an Amazon Firestick in Ottawa?',
+          answer: 'Yes! Amazon Firestick 4K is our #1 recommended streaming device. Setup takes under 5 minutes using popular media apps like IPTV Smarters Pro or TiviMate, and our support team provides step-by-step guidance.'
+        }
+      ]
+    },
+    {
+      slug: 'brampton',
+      name: 'Brampton',
+      province: 'Ontario',
+      provinceShort: 'ON',
+      ping: '< 4ms',
+      node: 'Peel Region Fiber Edge Accelerator',
+      population: '650k+ (Peel Region)',
+      headline: 'Best Canada IPTV in Brampton — Live Cricket (IPL), Canadian Sports & 4K',
+      title: 'Best Canada IPTV Brampton 2026 — Live Cricket, IPL, CP24 & Canadian TV',
+      metaDescription: 'The best Canada IPTV in Brampton & Peel Region. Watch live IPL cricket, ICC tournaments, Bollywood, Punjabi entertainment, Raptors & CP24 in 4K.',
+      sportsFocus: 'Indian Premier League (IPL), ICC Cricket World Cups, PSL, Raptors (NBA), Maple Leafs (NHL)',
+      localFeeds: ['Willow TV Cricket', 'Sky Sports Cricket', 'Star Sports', 'Sony Ten', 'CP24', 'Rogers TV Peel'],
+      ispCompatible: ['Rogers Ignite', 'Bell Fibe', 'TekSavvy', 'Fido Home Internet'],
+      editorialIntro: 'Brampton has one of Canada\'s most vibrant and diverse communities with intense demand for live international cricket, South Asian entertainment, and Canadian metropolitan sports. IPTV Canada delivers ultra-reliable 4K feeds for the IPL, ICC trophies, and Punjabi cinema alongside essential local GTA news like CP24.',
+      faqs: [
+        {
+          question: 'Can I watch all live IPL and ICC Cricket tournaments in Brampton?',
+          answer: 'Yes! We feature comprehensive live cricket feeds including Willow TV, Sky Sports Cricket, Star Sports, and SuperSport in full 4K and 1080p 60FPS so you never miss a single ball or boundary.'
+        },
+        {
+          question: 'Are South Asian, Punjabi, and Hindi channels included?',
+          answer: 'Yes. Alongside complete Canadian and US networks, our lineup includes popular entertainment, drama, news, and movie channels in Hindi, Punjabi, Urdu, Tamil, and Gujarati.'
+        },
+        {
+          question: 'Can I pay locally in Brampton with Interac e-Transfer?',
+          answer: 'Yes, 100%. You can pay directly from your Canadian bank account (RBC, TD, Scotiabank, BMO, CIBC, or Simplii) with Interac e-Transfer. Activation is completed within 5 minutes.'
+        }
+      ]
+    },
+    {
+      slug: 'quebec',
+      name: 'Quebec City',
+      province: 'Québec',
+      provinceShort: 'QC',
+      ping: '< 7ms',
+      node: 'Québec Capitale-Nationale CDN Relais',
+      population: '850k+ (Capitale-Nationale)',
+      headline: 'Meilleur IPTV Canada à Québec — 100% Francophone, TVA, RDS & Séries Québécoises',
+      title: 'IPTV Ville de Québec 2026 — Chaînes Francophones, RDS, TVA & Télé-Québec',
+      metaDescription: 'Le meilleur service IPTV Canada à Québec. Profitez de 100% des chaînes québécoises : TVA, Radio-Canada, RDS, Noovo, Télé-Québec en 4K sans aucune coupure.',
+      sportsFocus: 'Canadiens de Montréal (LNH), Remparts de Québec (LHJMQ), Rouge et Or (U Sports), MLS',
+      localFeeds: ['TVA Québec', 'ICI Radio-Canada Capitale-Nationale', 'Noovo Québec', 'Télé-Québec', 'RDS 1 & 2', 'TVA Sports'],
+      ispCompatible: ['Vidéotron', 'Bell Fibe Québec', 'Telus Québec', 'Cogeco'],
+      editorialIntro: 'Pour les résidents de la Capitale-Nationale, l\'accès aux chaînes francophones locales de haute qualité est primordial. Notre relais CDN dédié à Québec garantit un visionnage fluide de vos téléromans québécois, des nouvelles régionales de TVA Québec et de chaque match du Canadien de Montréal en haute définition 4K.',
+      faqs: [
+        {
+          question: 'Toutes les chaînes locales de la Ville de Québec sont-elles disponibles ?',
+          answer: 'Oui ! Vous retrouvez les bulletins de nouvelles régionaux de TVA Québec, ICI Radio-Canada Capitale-Nationale, Noovo Québec ainsi que Télé-Québec en direct et en haute définition.'
+        },
+        {
+          question: 'Le service IPTV est-il sans engagement de durée ?',
+          answer: 'Absolument aucun contrat. Vous payez pour la durée choisie (1, 3, 6 ou 12 mois). Notre forfait 12 mois à 90 $ CAD est le plus économique et ne se renouvelle jamais automatiquement sans votre accord.'
+        },
+        {
+          question: 'Comment fonctionne la garantie de remboursement de 24 heures ?',
+          answer: 'Vous bénéficiez d\'une garantie stricte de 24 heures. Si le service ne répond pas à vos attentes sur votre Firestick ou téléviseur intelligent, écrivez-nous sur WhatsApp pour un remboursement immédiat.'
+        }
+      ]
+    }
+  ];
+
+  return cities.map((city) => ({
+    params: { city: city.slug },
+    props: { city }
+  }));
+}
+
+const { city } = Astro.props;
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvcanada.online';
+const canonicalUrl = `${siteUrl}/locations/${city.slug}`;
+
+const isFrench = city.provinceShort === 'QC';
+const lang = isFrench ? 'fr' : 'en';
+const htmlLang = isFrench ? 'fr-CA' : 'en-CA';
+
+// Localized LocalBusiness / Service Schema
+const citySchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${canonicalUrl}#localbusiness`,
+  "name": `IPTV Canada - ${city.name}`,
+  "url": canonicalUrl,
+  "description": city.metaDescription,
+  "telephone": "+18036582620",
+  "email": "contact@iptvcanada.online",
+  "priceRange": "$13 - $90 CAD",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": city.name,
+    "addressRegion": city.provinceShort,
+    "addressCountry": "CA"
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": `${city.name}, ${city.province}`
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": isFrench ? `Forfaits d'abonnement IPTV à ${city.name}` : `${city.name} IPTV Subscription Plans`,
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": isFrench ? "Abonnement 12 Mois Canadien (Meilleure Offre)" : "12 Months Canadian Subscription (Best Value)",
+        "price": "90.00",
+        "priceCurrency": "CAD"
+      },
+      {
+        "@type": "Offer",
+        "name": isFrench ? "Abonnement 6 Mois Canadien" : "6 Months Canadian Subscription",
+        "price": "50.00",
+        "priceCurrency": "CAD"
+      },
+      {
+        "@type": "Offer",
+        "name": isFrench ? "Abonnement 3 Mois Canadien" : "3 Months Canadian Subscription",
+        "price": "33.00",
+        "priceCurrency": "CAD"
+      },
+      {
+        "@type": "Offer",
+        "name": isFrench ? "Abonnement 1 Mois Canadien" : "1 Month Canadian Subscription",
+        "price": "13.00",
+        "priceCurrency": "CAD"
+      }
+    ]
+  }
+};
+---
+
+<Layout 
+  title={city.title} 
+  description={city.metaDescription} 
+  canonicalUrl={canonicalUrl}
+  pageSchema={citySchema}
+  lang={htmlLang}
+>
+  <StickyHeader lang={lang} />
+
+  <main>
+    <!-- 1. Localized Hero Section -->
+    <Hero 
+      headline={city.headline}
+      subheadline={isFrench 
+        ? `Découvrez le service IPTV québécois par excellence, acheminé directement pour les foyers de ${city.name}, ${city.province}. Coupez le câble coûteux et diffusez le sport en direct en 4K Ultra HD, vos chaînes québécoises locales et le divertissement mondial avec une latence locale inférieure à 10ms.`
+        : `Experience the best Canada IPTV streaming service custom-routed for ${city.name}, ${city.province} households. Cut the cord on overpriced cable and stream 4K Ultra HD live sports, local Canadian news feeds, and bilingual entertainment with sub-10ms local CDN latency.`}
+      badge={isFrench ? `🍁 Fournisseur IPTV n°1 à ${city.name}, ${city.provinceShort}` : `🍁 #1 Rated IPTV Provider in ${city.name}, ${city.provinceShort}`}
+      city={city.name}
+      lang={lang}
+    />
+
+    <!-- Local Server Health & Latency Metric Bar -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 -mt-10 sm:-mt-16 mb-8">
+      <div class="glass-card rounded-3xl p-6 border border-white/10 shadow-2xl bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-red-950/40">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-center">
+          <div class="pt-2 sm:pt-0 sm:px-4">
+            <span class="text-xs font-semibold text-slate-400 block uppercase tracking-wider mb-1">
+              {isFrench ? 'Nœud CDN Local' : 'Local CDN Node'}
+            </span>
+            <div class="flex items-center justify-center gap-1.5 text-white font-bold text-sm sm:text-base">
+              <Server class="w-4 h-4 text-red-400" />
+              <span>{isFrench ? `Relais de ${city.name}` : `${city.name} Relay`}</span>
+            </div>
+            <span class="text-[11px] text-slate-500">{city.node}</span>
+          </div>
+
+          <div class="pt-2 sm:pt-0 sm:px-4">
+            <span class="text-xs font-semibold text-slate-400 block uppercase tracking-wider mb-1">
+              {isFrench ? 'Latence Testée' : 'Tested Latency'}
+            </span>
+            <div class="flex items-center justify-center gap-1.5 text-emerald-400 font-extrabold text-sm sm:text-base">
+              <Wifi class="w-4 h-4" />
+              <span>{city.ping}</span>
+            </div>
+            <span class="text-[11px] text-emerald-500/80">{isFrench ? '0% Perte de Paquets' : '0% Packet Loss'}</span>
+          </div>
+
+          <div class="pt-2 sm:pt-0 sm:px-4">
+            <span class="text-xs font-semibold text-slate-400 block uppercase tracking-wider mb-1">
+              {isFrench ? 'Résolution Locale' : 'Local Resolution'}
+            </span>
+            <div class="flex items-center justify-center gap-1.5 text-white font-bold text-sm sm:text-base">
+              <Tv class="w-4 h-4 text-blue-400" />
+              <span>4K UHD 60FPS</span>
+            </div>
+            <span class="text-[11px] text-slate-500">{isFrench ? 'Flux HEVC / H.265' : 'HEVC/H.265 Streams'}</span>
+          </div>
+
+          <div class="pt-2 sm:pt-0 sm:px-4">
+            <span class="text-xs font-semibold text-slate-400 block uppercase tracking-wider mb-1">
+              {isFrench ? 'Mode de Paiement' : 'Payment Method'}
+            </span>
+            <div class="flex items-center justify-center gap-1.5 text-amber-400 font-bold text-sm sm:text-base">
+              <ShieldCheck class="w-4 h-4 text-amber-400" />
+              <span>{isFrench ? 'Virement Interac' : 'Interac e-Transfer'}</span>
+            </div>
+            <span class="text-[11px] text-slate-500">{isFrench ? 'Activation Immédiate (< 5 min)' : 'Instant Activation (<5 min)'}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Local Advantage Section -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl p-8 lg:p-12 bg-gradient-to-br from-white/[0.05] to-white/[0.02] border border-white/10 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+              <MapPin class="w-3.5 h-3.5" />
+              <span>{isFrench ? 'Expérience Québécoise Dédiée' : 'Localized Canadian Experience'}</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-6">
+              {isFrench ? `Pourquoi les résidents de ${city.name} coupent le câble avec IPTV Canada` : `Why ${city.name} Cord-Cutters Choose IPTV Canada`}
+            </h2>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
+              {city.editorialIntro}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+              <!-- Local Feeds Card -->
+              <div class="p-5 rounded-2xl bg-black/40 border border-white/5">
+                <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+                  <Tv class="w-4 h-4 text-red-400" />
+                  <span>{isFrench ? `Chaînes Locales en Vedette à ${city.name}` : `Featured Local Channels in ${city.name}`}</span>
+                </h3>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                  {city.localFeeds.map((feed) => (
+                    <li class="flex items-center gap-2">
+                      <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span>{feed}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- Sports & ISP Compatibility Card -->
+              <div class="p-5 rounded-2xl bg-black/40 border border-white/5">
+                <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+                  <Zap class="w-4 h-4 text-amber-400" />
+                  <span>{isFrench ? 'Optimisation Sports & FAI Québécois' : 'Sports & ISP Optimization'}</span>
+                </h3>
+                <div class="mb-4">
+                  <span class="text-xs font-semibold text-slate-400 block mb-1">
+                    {isFrench ? 'Équipes Régionales :' : 'Regional Teams:'}
+                  </span>
+                  <p class="text-xs sm:text-sm text-slate-200">{city.sportsFocus}</p>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold text-slate-400 block mb-1">
+                    {isFrench ? 'Optimisé pour les Fournisseurs Québécois :' : 'Optimized for Local ISPs:'}
+                  </span>
+                  <div class="flex flex-wrap gap-1.5">
+                    {city.ispCompatible.map((isp) => (
+                      <span class="text-[11px] px-2.5 py-1 rounded bg-white/5 border border-white/10 text-slate-300">
+                        {isp}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Localized City Visual Graphic with Alt Text -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl group relative">
+              <img 
+                src={
+                  city.slug === 'montreal' || city.slug === 'quebec' 
+                    ? '/images/quebec-iptv-banner.svg' 
+                    : city.slug === 'brampton' 
+                      ? '/images/brampton-cricket-banner.svg' 
+                      : '/images/canadian-sports-stream.webp'
+                }
+                alt={isFrench 
+                  ? `Meilleure diffusion IPTV en direct et chaînes québécoises 4K à ${city.name}, ${city.province}` 
+                  : `Best Canada IPTV live streaming coverage and localized 4K channels in ${city.name}, ${city.province}`}
+                width="600"
+                height="338"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto object-cover rounded-2xl group-hover:scale-[1.02] transition-transform duration-500"
+              />
+              <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-900/85 backdrop-blur-md border border-white/10 flex items-center justify-between text-xs text-white">
+                <span class="font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  {isFrench ? `Nœud de ${city.name} Actif` : `${city.name} Node Active`}
+                </span>
+                <span class="text-emerald-400 font-mono font-bold">{city.ping}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FeatureGrid -->
+    <FeatureGrid 
+      title={isFrench ? `Conçu pour une Stabilité Maximale à ${city.name}` : `Engineered for Stability in ${city.name}`}
+      subtitle={isFrench 
+        ? `Notre technologie québécoise Anti-Freeze™ 9.2 garantit que vos flux à ${city.name} ne coupent jamais durant les matchs du Canadien, les grands téléromans ou les nouvelles de dernière heure.` 
+        : `Our Canadian Anti-Freeze™ 9.2 technology ensures your ${city.name} stream never buffers during major sporting events, breaking news broadcasts, or weekend entertainment.`}
+      secondaryKeyword={isFrench ? `Meilleur IPTV ${city.name}` : `Best IPTV ${city.name}`}
+      lang={lang}
+    />
+
+    <!-- 3. Pricing Section (12 Months Prominently First) -->
+    <PricingCard 
+      id="pricing"
+      title={isFrench ? `Forfaits IPTV Canada Accessibles pour les Résidents de ${city.name}` : `Affordable IPTV Canada Plans for ${city.name} Residents`}
+      subtitle={isFrench 
+        ? `Économisez plus de 1 400 $ CAD par rapport aux forfaits de câble traditionnels québécois. Tarifs clairs en CAD, aucun frais caché et activation instantanée.` 
+        : `Save over $1,400 CAD compared to traditional Canadian cable monopolies. Clear pricing in CAD, zero hidden fees, and instant activation.`}
+      lang={lang}
+    />
+
+    <!-- 4. Referral Program Banner -->
+    <ReferralBanner 
+      title={isFrench ? `Partagez IPTV Canada à ${city.name}, Obtenez 1 Mois GRATUIT` : `Share IPTV Canada in ${city.name}, Get 1 Month FREE`}
+      subtitle={isFrench 
+        ? `Des proches ou amis à ${city.name} souhaitent éliminer leur facture de câble ? Partagez votre lien de parrainage et recevez tous deux 30 jours de streaming 4K ajoutés automatiquement.` 
+        : `Know friends or family in ${city.name} looking to eliminate their cable bill? Share your personal referral link and both receive 30 days of 4K streaming added automatically.`}
+      lang={lang}
+    />
+
+    <!-- 5. User Reviews / Testimonials -->
+    <UserReviewsSection 
+      title={isFrench ? `Ce que Disent les Abonnés à ${city.name} & au Québec` : `What Subscribers in ${city.name} & Across Canada Are Saying`}
+      subtitle={isFrench 
+        ? `Commentaires authentiques d'abonnés vérifiés à ${city.name} et dans les environs qui ont fait le saut vers IPTV Canada.` 
+        : `Authentic feedback from verified subscribers in ${city.name} and surrounding communities who made the switch to IPTV Canada.`}
+      lang={lang}
+    />
+
+    <!-- 6. Step-by-Step Setup Guide -->
+    <ProcessSteps 
+      title={isFrench ? `Comment Commencer le Streaming à ${city.name} en Moins de 5 Minutes` : `How to Start Streaming in ${city.name} in Under 5 Minutes`}
+      subtitle={isFrench 
+        ? `Aucune visite de technicien ni boîtier encombrant requis. Profitez de vos chaînes immédiatement sur vos appareils existants.` 
+        : `No hardware technician visits or cable boxes required. Get started immediately on your existing devices.`}
+      lang={lang}
+    />
+
+    <!-- 7. Supported Hardware -->
+    <SupportedDevices 
+      title={isFrench ? `Compatible avec Tous Vos Appareils Préférés à ${city.name}` : `Compatible with All Your Favorite Streaming Devices`}
+      subtitle={isFrench 
+        ? `Regardez IPTV Canada sur Amazon Firestick, téléviseurs intelligents Samsung & LG, Apple TV, appareils Android et PC.` 
+        : `Run IPTV Canada seamlessly across Amazon Firestick, Samsung & LG Smart TVs, Apple TV, Android devices, and PCs.`}
+      lang={lang}
+    />
+
+    <!-- 8. Cities Internal Linking Directory -->
+    <CitiesList 
+      title={isFrench ? `Découvrez les Performances d'IPTV Canada dans les Autres Villes` : `Explore IPTV Canada Performance in Other Canadian Hubs`}
+      subtitle={isFrench 
+        ? `Basculez entre nos différents relais CDN régionaux en Ontario, au Québec, en Alberta et en Colombie-Britannique.` 
+        : `Switch between regional CDN hubs across Ontario, Quebec, British Columbia, and Alberta.`}
+      lang={lang}
+    />
+
+    <!-- 9. Contact / Support Form -->
+    <ContactForm 
+      title={isFrench ? `Besoin d'Aide pour la Configuration à ${city.name} ?` : `Need Help Setting Up in ${city.name}?`}
+      subtitle={isFrench 
+        ? `Notre équipe technique bilingue est disponible 7 jours sur 7 sur WhatsApp et par courriel pour vous accompagner dans votre installation.` 
+        : `Our Canadian support engineers are available 7 days a week on WhatsApp and email to assist with instant setup and inquiries.`}
+      lang={lang}
+    />
+
+    <!-- 10. Localized FAQ Section -->
+    <section class="py-20 lg:py-28 relative overflow-hidden bg-[#0A0F1D]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+            <span>{isFrench ? `Questions Fréquentes — ${city.name}` : `${city.name} Streaming Questions`}</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+            {isFrench ? `Foire Aux Questions à ${city.name}` : `Frequently Asked Questions in ${city.name}`}
+          </h2>
+          <p class="text-slate-300 text-base">
+            {isFrench 
+              ? `Tout ce que vous devez savoir pour configurer le meilleur service IPTV à ${city.name}, ${city.province}.` 
+              : `Everything you need to know about setting up the best Canada IPTV service in ${city.name}, ${city.province}.`}
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          {city.faqs.map((faq, index) => (
+            <details class="group rounded-2xl bg-white/[0.03] border border-white/10 open:border-red-500/40 p-6 transition-all duration-200">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-white text-base sm:text-lg list-none select-none">
+                <span class="pr-4">{faq.question}</span>
+                <span class="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center text-red-400 group-open:rotate-180 transition-transform shrink-0">
+                  ↓
+                </span>
+              </summary>
+              <div class="mt-4 pt-4 border-t border-white/5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                <p>{faq.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <!-- Global Canadian FAQs Button -->
+        <div class="text-center mt-10">
+          <a 
+            href="/#faq" 
+            class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300 transition-colors"
+          >
+            <span>{isFrench ? 'Consulter toutes les questions générales sur le service IPTV' : 'View All General Canadian Streaming FAQs'}</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sports Live Scores Strip (Bottom) -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <LiveScores 
+        title={isFrench ? `Flux Québécois & Internationaux en Direct à ${city.name}` : `Live Canadian & International Feeds in ${city.name}`}
+        subtitle={isFrench 
+          ? `Synchronisé avec nos serveurs de mise en cache à ${city.name} pour zéro latence` 
+          : `Synchronized with our ${city.name} edge caching servers for zero delay`}
+        lang={lang}
+      />
+    </section>
+
+    <!-- 11. Final High-Converting CTA -->
+    <CTASection 
+      title={isFrench ? `Prêt à Découvrir le Meilleur de l'IPTV Canada à ${city.name} ?` : `Ready to Experience the Best Canada IPTV in ${city.name}?`}
+      description={isFrench 
+        ? `Rejoignez des milliers de foyers qui ont coupé le câble à ${city.name}, ${city.provinceShort}. Activation instantanée en 5 minutes, paiement sécurisé par Virement Interac et zéro contrat.` 
+        : `Join thousands of satisfied cord-cutters in ${city.name}, ${city.provinceShort}. Instant 5-minute activation, CAD Interac payments, and 100% contract-free streaming.`}
+      buttonText={isFrench ? 'Choisir mon forfait (dès 13 $ CAD)' : 'Choose Your Plan (from $13 CAD)'}
+      buttonLink="#pricing"
+      secondaryText={isFrench ? 'Contacter le support québécois sur WhatsApp' : 'Contact Canadian Desk on WhatsApp'}
+      secondaryLink={isFrench 
+        ? `https://wa.me/18036582620?text=Bonjour,%20je%20suis%20à%20${encodeURIComponent(city.name)}%20et%20je%20souhaite%20m'abonner%20à%20IPTV%20Canada.` 
+        : `https://wa.me/18036582620?text=Hello,%20I%20am%20located%20in%20${encodeURIComponent(city.name)}%20and%20interested%20in%20IPTV%20Canada.`}
+      lang={lang}
+    />
+  </main>
+
+  <Footer lang={lang} />
+
+  <FloatingWhatsApp lang={lang} />
+  <ExitPopup lang={lang} />
+  <GroupsPopup lang={lang} />
+  <SocialPopup lang={lang} />
+</Layout>

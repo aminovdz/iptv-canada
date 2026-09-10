@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { FileText, ShieldAlert, CheckCircle2, ChevronRight, Scale, AlertCircle } from 'lucide-astro';
+
+const title = "Terms of Service — IPTV Canada | Canadian Subscription Agreement";
+const description = "Review the official terms of service, CAD billing terms, and acceptable usage policies for IPTV Canada subscriptions.";
+const canonicalUrl = "https://iptvcanada.online/terms";
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <StickyHeader />
+
+  <main class="py-16 sm:py-24 bg-[#07090E] relative overflow-hidden flex-1">
+    <!-- Glow Backdrop -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-red-600/10 rounded-full blur-[160px]"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <ChevronRight class="w-3.5 h-3.5" />
+        <span class="text-red-400 font-semibold">Terms of Service</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="mb-12 pb-8 border-b border-white/10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <Scale class="w-3.5 h-3.5" />
+          <span>Legal Service Agreement</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Terms of Service
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Last Revised: <strong>September 2026</strong> • Governing all subscriptions on <strong>iptvcanada.online</strong>
+        </p>
+      </div>
+
+      <!-- Terms Body -->
+      <div class="space-y-10 text-slate-300 text-sm sm:text-base leading-relaxed">
+        
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
+          <FileText class="w-6 h-6 text-red-400 shrink-0 mt-1" />
+          <div>
+            <h2 class="text-base font-bold text-white mb-1">Agreement Overview</h2>
+            <p class="text-xs sm:text-sm text-slate-300">
+              By purchasing, testing, or utilizing any subscription package provided by IPTV Canada, you explicitly agree to be bound by the following terms, conditions, and Fair Use policies under Canadian commercial jurisdiction.
+            </p>
+          </div>
+        </div>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            1. Nature of the Service
+          </h2>
+          <p>
+            IPTV Canada provides high-performance data relay routing and digital playlist access (M3U / Xtream Codes) designed to connect personal consumer media players with internet-based television streams. IPTV Canada operates as an intermediary telecommunications infrastructure service and does not broadcast proprietary content directly from local terrestrial transmitters.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            2. Canadian Dollar (CAD) Pricing & Non-Recurring Billing
+          </h2>
+          <p>
+            All listed prices (12 Months: $90 CAD, 6 Months: $50 CAD, 3 Months: $33 CAD, 1 Month: $13 CAD) are denominated exclusively in <strong>Canadian Dollars</strong>. 
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li><strong>No Hidden Surcharges:</strong> The price advertised is the exact total required to activate the plan.</li>
+            <li><strong>No Auto-Renewal Traps:</strong> We do not automatically bill your credit card or bank account upon expiration. Your plan simply lapses at the end of the paid term unless you choose to renew.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            3. Device Compatibility & Household Fair Use
+          </h2>
+          <p>
+            Subscriptions are intended strictly for personal residential use by members of a single Canadian household:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li><strong>Household Compatibility:</strong> You may configure your credentials across supported devices in your primary household (e.g. Firestick, Smart TV, smartphone, tablet).</li>
+            <li><strong>Residential Personal Use:</strong> Accounts are provisioned for single-household entertainment. Concurrent streaming is monitored for fair residential patterns.</li>
+            <li><strong>Prohibition on Reselling/Re-streaming:</strong> Re-broadcasting, public exhibition, or distributing your credentials outside your household will trigger immediate security lockouts by our firewall systems without refund eligibility.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            4. Strict 24-Hour Refund Limitation
+          </h2>
+          <div class="p-4 rounded-xl bg-red-950/40 border border-red-500/30 text-xs sm:text-sm text-slate-200">
+            <strong>CRITICAL RULE:</strong> All refund requests are governed strictly by our <a href="/refund" class="text-red-400 font-bold underline">Refund Policy</a>. Subscribers are granted an initial <strong>24-hour evaluation window</strong> starting from credential transmission. After 24 hours have elapsed, all sales are definitive and non-refundable.
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            5. User Internet Requirements
+          </h2>
+          <p>
+            To experience stable 4K and 1080p 60 FPS streaming without freezing, subscribers must maintain a stable home broadband or high-speed mobile connection with minimum download speeds of:
+          </p>
+          <ul class="list-disc list-inside space-y-1 text-slate-400 pl-2">
+            <li>15 Mbps for standard 1080p FHD streams</li>
+            <li>35+ Mbps for 4K Ultra HD and multi-screen streaming</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4 pt-6 border-t border-white/10">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            6. Contact & Legal Administration
+          </h2>
+          <p>
+            For legal inquiries, contract clarifications, or technical compliance queries:
+          </p>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs sm:text-sm font-mono text-slate-300">
+            <p><strong>Primary Administrative Desk:</strong> contact@iptvcanada.online</p>
+            <p><strong>Customer Operations Support:</strong> support@castvera.com</p>
+            <p><strong>Live WhatsApp Support Desk:</strong> +1 (803) 658-2620</p>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

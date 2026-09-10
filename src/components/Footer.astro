@@ -1,0 +1,362 @@
+---
+import { 
+  MapPin, 
+  Mail, 
+  Phone, 
+  Send, 
+  MessageSquare, 
+  ShieldCheck, 
+  Sparkles, 
+  Globe, 
+  Wifi, 
+  CheckCircle2, 
+  HelpCircle,
+  Tv,
+  ArrowUpRight
+} from 'lucide-astro';
+
+const currentYear = new Date().getFullYear();
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const isFrench = lang.startsWith('fr');
+
+const corePages = isFrench ? [
+  { name: 'Accueil (Portail Principal)', href: '/' },
+  { name: 'Sports en Direct 4K', href: '/sports' },
+  { name: 'Couper le Câble au Québec', href: '/cord-cutting' },
+  { name: 'Tarifs & Forfaits', href: '/#pricing' },
+  { name: 'Appareils Compatibles', href: '/#devices' },
+  { name: 'Comment ça fonctionne', href: '/#process' },
+  { name: 'Témoignages Clients', href: '/#reviews' },
+  { name: 'Programme de Parrainage (Mois Gratuits)', href: '/referral' }
+] : [
+  { name: 'Home (Main Portal)', href: '/' },
+  { name: 'Live Sports 4K', href: '/sports' },
+  { name: 'Cord-Cutting Alternative', href: '/cord-cutting' },
+  { name: 'Subscription Pricing', href: '/#pricing' },
+  { name: 'Supported Devices', href: '/#devices' },
+  { name: 'How Setup Works', href: '/#process' },
+  { name: 'Customer Testimonials', href: '/#reviews' },
+  { name: 'Referral Program (Earn Free Months)', href: '/referral' }
+];
+
+const targetCities = isFrench ? [
+  { name: 'Toronto, ON', href: '/locations/toronto', status: 'Nœud Optimal' },
+  { name: 'Vancouver, BC', href: '/locations/vancouver', status: 'CDN Pacifique' },
+  { name: 'Montréal, QC', href: '/locations/montreal', status: 'Pôle Bilingue' },
+  { name: 'Calgary, AB', href: '/locations/calgary', status: 'Nœud de l’Ouest' },
+  { name: 'Ottawa, ON', href: '/locations/ottawa', status: 'Nœud Capitale' },
+  { name: 'Brampton, ON', href: '/locations/brampton', status: 'Pôle Cricket / Sud-Asiatique' },
+  { name: 'Ville de Québec, QC', href: '/locations/quebec', status: '100% Francophone' }
+] : [
+  { name: 'Toronto, ON', href: '/locations/toronto', status: 'Optimal Node' },
+  { name: 'Vancouver, BC', href: '/locations/vancouver', status: 'Pacific CDN' },
+  { name: 'Montreal, QC', href: '/locations/montreal', status: 'Bilingual Node' },
+  { name: 'Calgary, AB', href: '/locations/calgary', status: 'Western Node' },
+  { name: 'Ottawa, ON', href: '/locations/ottawa', status: 'Capital Node' },
+  { name: 'Brampton, ON', href: '/locations/brampton', status: 'Cricket / South Asian Hub' },
+  { name: 'Quebec City, QC', href: '/locations/quebec', status: 'Français Québécois' }
+];
+
+const comparisons = isFrench ? [
+  { name: 'IPTV Canada vs OntarioIPTV', href: '/compare/iptv-canada-vs-ontarioiptv' },
+  { name: 'IPTV Canada vs Concurrents Génériques', href: '/compare/iptv-canada-vs-competitors' },
+  { name: 'IPTV vs Câble Traditionnel Canadien', href: '/guides/best-canada-iptv' }
+] : [
+  { name: 'IPTV Canada vs OntarioIPTV', href: '/compare/iptv-canada-vs-ontarioiptv' },
+  { name: 'IPTV Canada vs Generic Competitors', href: '/compare/iptv-canada-vs-competitors' },
+  { name: 'IPTV vs Traditional Canadian Cable', href: '/guides/best-canada-iptv' }
+];
+
+const guideArticles = isFrench ? [
+  { name: 'Guide d’Achat Meilleur IPTV Canada 2026', href: '/guides/best-canada-iptv' },
+  { name: 'Guide IPTV Québec & Chaînes Francophones', href: '/guides/iptv-quebec' },
+  { name: 'Brampton IPTV, IPL & Matchs de Cricket', href: '/guides/iptv-brampton' },
+  { name: 'Tous les Guides & Tutoriels', href: '/guides' }
+] : [
+  { name: 'Best Canada IPTV 2026 Buyers Guide', href: '/guides/best-canada-iptv' },
+  { name: 'Guide IPTV Québec & Chaînes Francophones', href: '/guides/iptv-quebec' },
+  { name: 'Brampton IPTV, IPL & Cricket Streams', href: '/guides/iptv-brampton' },
+  { name: 'Browse All Guides & Tutorials', href: '/guides' }
+];
+
+const legalPages = isFrench ? [
+  { name: 'Politique de Confidentialité', href: '/privacy' },
+  { name: 'Conditions d’Utilisation', href: '/terms' },
+  { name: 'Politique de Remboursement (24h Stricte)', href: '/refund' },
+  { name: 'Conformité DMCA & Droits d’Auteur', href: '/dmca' },
+  { name: 'Avis de Non-Responsabilité & Utilisation Équitable', href: '/disclaimer' }
+] : [
+  { name: 'Privacy Policy', href: '/privacy' },
+  { name: 'Terms of Service', href: '/terms' },
+  { name: 'Refund Policy (Strict 24-Hour Window)', href: '/refund' },
+  { name: 'DMCA & Copyright Compliance', href: '/dmca' },
+  { name: 'Disclaimer & Fair Use Notice', href: '/disclaimer' }
+];
+
+const serverNodes = isFrench ? [
+  { city: 'Toronto (ON)', ping: '< 5ms', type: 'CDN Principal' },
+  { city: 'Montréal (QC)', ping: '< 7ms', type: 'Pôle Francophone' },
+  { city: 'Vancouver (BC)', ping: '< 9ms', type: 'Pôle Pacifique' },
+  { city: 'Calgary (AB)', ping: '< 8ms', type: 'Nœud des Prairies' },
+  { city: 'Ottawa (ON)', ping: '< 6ms', type: 'Nœud Capitale' }
+] : [
+  { city: 'Toronto (ON)', ping: '< 5ms', type: 'Primary CDN' },
+  { city: 'Montreal (QC)', ping: '< 7ms', type: 'Francophone Hub' },
+  { city: 'Vancouver (BC)', ping: '< 9ms', type: 'Pacific Hub' },
+  { city: 'Calgary (AB)', ping: '< 8ms', type: 'Prairie Node' },
+  { city: 'Ottawa (ON)', ping: '< 6ms', type: 'Regional Node' }
+];
+---
+
+<footer class="bg-[#050811] text-slate-300 pt-16 pb-12 border-t border-white/10 mt-auto relative overflow-hidden" aria-label="Site Footer">
+  
+  <!-- Ambient glow backdrop -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute bottom-0 left-1/4 w-[600px] h-[300px] bg-red-600/5 rounded-full blur-[160px]"></div>
+    <div class="absolute -top-32 right-10 w-80 h-80 bg-blue-600/5 rounded-full blur-[140px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Top Interactive Location Map & Infrastructure Grid -->
+    <div class="mb-16 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 shadow-2xl backdrop-blur-xl">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>{isFrench ? 'Architecture d’un océan à l’autre à faible latence' : 'Coast-to-Coast Low Latency Architecture'}</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+            {isFrench ? '🍁 Réseau CDN Canadien & Carte de Couverture en Direct' : '🍁 Canadian Edge CDN Network & Live Coverage Map'}
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+            {isFrench 
+              ? 'Nos serveurs canadiens multi-redondants acheminent vos flux directement via les points d’échange locaux (QIX, TORIX), éliminant la mise en mémoire tampon lors des matchs de la LNH, des nouvelles en direct et des heures de pointe.'
+              : 'Our multi-redundant Canadian servers route your streams directly through local IXPs, eliminating buffering on high-demand NHL games, live news, and peak-hour streaming.'}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a 
+            href="/contact" 
+            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/15 transition-colors"
+          >
+            {isFrench ? 'Vérifier la latence de votre ville' : 'Check Your City Latency'}
+          </a>
+          <a 
+            href="/#pricing" 
+            class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-md transition-colors"
+          >
+            {isFrench ? 'Commencer dès aujourd’hui' : 'Start Streaming Today'}
+          </a>
+        </div>
+      </div>
+
+      <!-- Edge Nodes Visual Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6">
+        {serverNodes.map((node) => (
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/5 flex flex-col justify-between hover:border-red-500/30 transition-colors">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-white flex items-center gap-1">
+                <MapPin class="w-3.5 h-3.5 text-red-500" />
+                {node.city}
+              </span>
+              <span class="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                {node.ping}
+              </span>
+            </div>
+            <span class="text-[11px] text-slate-400">{node.type}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Interactive Vector Coverage Map Graphic -->
+      <div class="mt-8 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+        <img 
+          src="/images/canada-coverage-map.svg" 
+          alt={isFrench ? "Carte topologique du réseau CDN québécois et canadien illustrant les serveurs de Montréal, Québec, Toronto, Vancouver et Calgary" : "Canadian Edge CDN Network topology map illustrating server nodes in Toronto, Montreal, Vancouver, Calgary, Ottawa, Brampton, and Quebec City"} 
+          width="900" 
+          height="480" 
+          loading="lazy" 
+          decoding="async" 
+          class="w-full h-auto object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Main Navigation Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-16">
+      
+      <!-- Column 1: Brand Info & Primary Contacts -->
+      <div class="lg:col-span-2">
+        <a href="/" class="flex items-center gap-3 mb-4 group" aria-label="IPTV Canada Home">
+          <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-md shadow-red-600/30">
+            <svg class="w-5 h-5 fill-white" viewBox="0 0 24 24">
+              <path d="M12 2L13.5 6.5L18 5L16.5 9.5L21 11L17.5 14L20 18L15 16.5L12 22L9 16.5L4 18L6.5 14L3 11L7.5 9.5L6 5L10.5 6.5L12 2Z"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-2xl tracking-tight text-white">
+            IPTV<span class="text-red-500 ml-1">CANADA</span>
+          </span>
+        </a>
+
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6 max-w-sm">
+          {isFrench 
+            ? 'Le service IPTV québécois et canadien par excellence, offrant le sport en direct en 4K, la télévision bilingue et le divertissement mondial sans engagement à long terme.'
+            : 'The premier Canadian IPTV streaming service providing crystal-clear 4K sports, bilingual television, and global entertainment with zero long-term commitments.'}
+        </p>
+
+        <!-- Official Contact Details -->
+        <div class="space-y-2.5 text-xs text-slate-300">
+          <div class="flex items-center gap-2.5">
+            <Mail class="w-4 h-4 text-red-400 shrink-0" />
+            <a href="mailto:contact@iptvcanada.online" class="hover:text-white transition-colors">contact@iptvcanada.online</a>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <Mail class="w-4 h-4 text-blue-400 shrink-0" />
+            <a href="mailto:support@castvera.com" class="hover:text-white transition-colors">support@castvera.com {isFrench ? '(Assistance technique)' : '(Tech Support)'}</a>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <MessageSquare class="w-4 h-4 text-emerald-400 shrink-0" />
+            <a href="https://wa.me/18036582620" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">{isFrench ? 'Soutien WhatsApp : +1 (803) 658-2620' : 'WhatsApp Support: +1 (803) 658-2620'}</a>
+          </div>
+        </div>
+
+        <!-- Community Social Buttons -->
+        <div class="flex flex-wrap gap-2.5 mt-5">
+          <a 
+            href="https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold hover:bg-emerald-600/25 transition-colors"
+          >
+            <MessageSquare class="w-3.5 h-3.5" />
+            <span>{isFrench ? 'Canal WhatsApp' : 'WhatsApp Channel'}</span>
+          </a>
+          <a 
+            href="https://t.me/castvera_com" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/15 border border-blue-500/30 text-blue-400 text-xs font-semibold hover:bg-blue-600/25 transition-colors"
+          >
+            <Send class="w-3.5 h-3.5" />
+            <span>{isFrench ? 'Mises à jour Telegram' : 'Telegram Updates'}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Core Pages & Comparison -->
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-red-500 pl-2.5">
+          {isFrench ? 'Plateforme' : 'Platform'}
+        </h4>
+        <ul class="space-y-2 text-xs">
+          {corePages.map((page) => (
+            <li>
+              <a href={page.href} class="text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+                <span>{page.name}</span>
+              </a>
+            </li>
+          ))}
+          <li class="pt-2 border-t border-white/5">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-bold block mb-1">{isFrench ? 'Comparatifs Concurrents' : 'Competitor Comparisons'}</span>
+            {comparisons.map((c) => (
+              <a href={c.href} class="block py-0.5 text-slate-400 hover:text-white transition-colors">
+                {c.name}
+              </a>
+            ))}
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Canadian Cities (Local SEO Pillars) -->
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-red-500 pl-2.5">
+          {isFrench ? 'Villes Desservies' : 'Target Cities'}
+        </h4>
+        <ul class="space-y-2 text-xs">
+          {targetCities.map((city) => (
+            <li>
+              <a href={city.href} class="text-slate-400 hover:text-white transition-colors group flex items-center justify-between">
+                <span>IPTV {city.name}</span>
+                <span class="text-[10px] text-slate-500 group-hover:text-red-400 transition-colors">
+                  {city.status}
+                </span>
+              </a>
+            </li>
+          ))}
+          <li class="pt-3 border-t border-white/5">
+            <a href="/locations/quebec" class="text-red-400 hover:text-red-300 font-semibold flex items-center gap-1">
+              <Globe class="w-3 h-3" />
+              <span>{isFrench ? 'Portail IPTV Québec (Français)' : 'Portail IPTV Québec (Français)'}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Guides & Legal Policies -->
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-red-500 pl-2.5">
+          {isFrench ? 'Guides & Légal' : 'Guides & Legal'}
+        </h4>
+        <ul class="space-y-2 text-xs">
+          {guideArticles.map((guide) => (
+            <li>
+              <a href={guide.href} class="text-slate-400 hover:text-white transition-colors">
+                {guide.name}
+              </a>
+            </li>
+          ))}
+          <li class="pt-3 border-t border-white/5">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-bold block mb-1">{isFrench ? 'Conformité & Politiques' : 'Compliance & Policies'}</span>
+            {legalPages.map((legal) => (
+              <a href={legal.href} class="block py-0.5 text-slate-400 hover:text-white transition-colors">
+                {legal.name}
+              </a>
+            ))}
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Trust Seals, Payments & Regulatory Disclaimer -->
+    <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-400">
+      
+      <!-- Payment Badges -->
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-semibold text-slate-300">{isFrench ? 'Accepté au Canada :' : 'Accepted in Canada:'}</span>
+        <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10 font-bold text-white">{isFrench ? '🍁 Virement Interac' : '🍁 Interac e-Transfer'}</span>
+        <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10">Visa / Mastercard</span>
+        <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10">BTC / USDT</span>
+      </div>
+
+      <!-- Satisfaction Guarantee Seal -->
+      <div class="flex items-center gap-2 text-emerald-400 font-semibold">
+        <ShieldCheck class="w-4 h-4" />
+        <span>{isFrench ? 'Garantie Stricte de Satisfaction 24h sur Tous les Nouveaux Comptes' : 'Strict 24-Hour Satisfaction Guarantee on All New Canadian Accounts'}</span>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright & CRTC Compliance Disclaimer -->
+    <div class="mt-8 pt-6 border-t border-white/5 text-center text-[11px] text-slate-500 space-y-2">
+      <p>
+        {isFrench 
+          ? `© ${currentYear} IPTV Canada (iptvcanada.online). Tous droits réservés. Exploitation conforme aux directives réglementaires canadiennes des télécommunications et de radiodiffusion.`
+          : `© ${currentYear} IPTV Canada (iptvcanada.online). All rights reserved. Operating in accordance with Canadian broadcasting and telecommunications regulatory guidelines.`}
+      </p>
+      <p class="max-w-3xl mx-auto text-slate-500">
+        {isFrench 
+          ? 'Avis de non-responsabilité : IPTV Canada n\'héberge aucun média protégé par le droit d\'auteur ni ne vend de flux non autorisés. Toutes les marques, logos de chaînes et noms d\'entreprises appartiennent à leurs propriétaires respectifs et sont mentionnés strictement à des fins éducatives et de compatibilité logicielle en vertu de la doctrine de l\'utilisation équitable.'
+          : 'Disclaimer: IPTV Canada does not host copyrighted media or sell unauthorized streams. All trademarks, channel logos, and company names are the property of their respective owners and are mentioned strictly for educational and device-compatibility reference under fair dealing doctrines.'}
+      </p>
+    </div>
+
+  </div>
+</footer>

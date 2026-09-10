@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { Tv, Home, Sparkles, MessageSquare, ArrowRight, Search } from 'lucide-astro';
+
+const title = "404 — Stream Signal Not Found | IPTV Canada";
+const description = "The page or channel you requested could not be located. Explore our Canadian IPTV streaming plans, local city pages, or contact support.";
+---
+
+<Layout title={title} description={description}>
+  <StickyHeader />
+
+  <main class="py-24 sm:py-32 bg-[#07090E] relative overflow-hidden flex-1 flex items-center justify-center">
+    <!-- Glow Backdrop -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-red-600/15 rounded-full blur-[160px]"></div>
+    </div>
+
+    <div class="max-w-xl mx-auto px-4 sm:px-6 text-center relative z-10">
+      
+      <!-- 404 Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-6">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+        <span>Error 404 • Signal Disrupted</span>
+      </div>
+
+      <!-- Icon & Big Numbers -->
+      <div class="relative mx-auto w-24 h-24 mb-6">
+        <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-red-600 to-red-800 text-white flex items-center justify-center shadow-2xl shadow-red-600/40 border border-red-400/30">
+          <Tv class="w-12 h-12" />
+        </div>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight mb-4 font-mono">
+        404 Not Found
+      </h1>
+
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+        The link you clicked may have expired, or the channel page has been relocated. Don't worry—our Canadian servers and 4K live streams are fully online.
+      </p>
+
+      <!-- Recovery Navigation Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+        <a 
+          href="/" 
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm shadow-lg shadow-red-600/30 transition-all hover:scale-105 flex items-center justify-center gap-2"
+        >
+          <Home class="w-4 h-4" />
+          <span>Back to Homepage</span>
+        </a>
+
+        <a 
+          href="/#pricing" 
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/10 transition-all hover:scale-105 flex items-center justify-center gap-2"
+        >
+          <Sparkles class="w-4 h-4 text-yellow-400" />
+          <span>View Canadian Plans</span>
+        </a>
+      </div>
+
+      <!-- Live WhatsApp Rescue -->
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-400 flex items-center justify-between gap-4 text-left">
+        <div class="flex items-center gap-2.5">
+          <MessageSquare class="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>Need help finding a specific channel or setup guide?</span>
+        </div>
+        <a 
+          href="https://wa.me/18036582620?text=Hello,%20I%20hit%20a%20404%20error%20page%20and%20need%20assistance" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="text-emerald-400 font-bold hover:underline shrink-0"
+        >
+          Ask on WhatsApp →
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

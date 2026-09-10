@@ -1,0 +1,78 @@
+---
+import { Users, ArrowRight, Gift, Sparkles, CheckCircle2 } from 'lucide-astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  lang?: string;
+}
+
+const {
+  lang = 'en',
+  title = lang === 'fr'
+    ? 'Parrainez un Proche au Québec, Obtenez 1 Mois GRATUIT'
+    : 'Refer a Canadian Friend, Get 1 Month FREE',
+  subtitle = lang === 'fr'
+    ? 'Vous aimez votre expérience IPTV Canada ? Partagez les économies avec vos amis et votre famille au Québec. Dès qu\'ils activent un forfait, vous recevez tous les deux 30 jours de diffusion 4K ajoutés gratuitement.'
+    : 'Love your IPTV Canada experience? Share the savings with your friends, family, or coworkers across Canada. When they activate a plan, you both receive an extra 30 days of 4K streaming completely free.'
+} = Astro.props;
+
+const isFr = lang === 'fr';
+---
+
+<section class="py-16 relative overflow-hidden bg-[#0A0F1D] border-y border-white/10" aria-label="Referral Program Banner">
+  <!-- Subtle background glow -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute -top-20 right-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-[140px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-red-950/40 via-[#0E1326] to-[#0E1326] border border-red-500/30 shadow-2xl backdrop-blur-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
+      
+      <!-- Icon & Text Content -->
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+        <div class="w-16 h-16 rounded-2xl bg-red-600 flex items-center justify-center text-white shadow-xl shadow-red-600/30 shrink-0 border border-red-400/30">
+          <Users class="w-8 h-8" />
+        </div>
+        
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/20 text-red-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <Gift class="w-3.5 h-3.5" />
+            <span>{isFr ? 'Récompenses Communautaires du Québec' : 'Viral Canadian Community Rewards'}</span>
+          </div>
+          
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+            {title}
+          </h3>
+          
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {subtitle}
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs text-slate-400">
+            <span class="flex items-center gap-1">
+              <CheckCircle2 class="w-3.5 h-3.5 text-emerald-400" />
+              <span>{isFr ? 'Bonus de Parrainage Illimités' : 'Unlimited Referral Bonuses'}</span>
+            </span>
+            <span class="flex items-center gap-1">
+              <CheckCircle2 class="w-3.5 h-3.5 text-emerald-400" />
+              <span>{isFr ? 'Prolongation Automatique du Compte' : 'Automatic Account Extension'}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="shrink-0 w-full sm:w-auto">
+        <a 
+          href="/referral" 
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-sm sm:text-base transition-all duration-200 hover:scale-105 shadow-xl flex items-center justify-center gap-2 group"
+        >
+          <span>{isFr ? 'Rejoindre le Programme' : 'Join Referral Program'}</span>
+          <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Hero from '../components/Hero.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import CitiesList from '../components/CitiesList.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import LiveScores from '../components/LiveScores.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+
+const title = "Best Canada IPTV 2026 — Free Trial | 4K Live Sports & Local TV";
+const description = "Discover the best Canada IPTV service for 2026. Stream all live Canadian sports, NHL hockey, French Quebec channels, and 4K Ultra HD. Plans from $13 CAD with Interac.";
+const canonicalUrl = "https://iptvcanada.online/";
+
+// LocalBusiness & Service schema for Google SERP enhancement
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "IPTV Canada Streaming Service",
+  "provider": {
+    "@type": "Organization",
+    "name": "IPTV Canada",
+    "url": "https://iptvcanada.online",
+    "telephone": "+18036582620",
+    "email": "contact@iptvcanada.online"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Canadian IPTV Subscription Plans",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "12 Months Subscription (Best Value)",
+        "price": "90.00",
+        "priceCurrency": "CAD"
+      },
+      {
+        "@type": "Offer",
+        "name": "6 Months Subscription",
+        "price": "50.00",
+        "priceCurrency": "CAD"
+      },
+      {
+        "@type": "Offer",
+        "name": "3 Months Subscription",
+        "price": "33.00",
+        "priceCurrency": "CAD"
+      },
+      {
+        "@type": "Offer",
+        "name": "1 Month Subscription",
+        "price": "13.00",
+        "priceCurrency": "CAD"
+      }
+    ]
+  }
+};
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} pageSchema={homeSchema}>
+  <!-- Sticky Navigation Header -->
+  <StickyHeader />
+
+  <main>
+    <!-- 1. Hero Section -->
+    <Hero 
+      headline="Best Canada IPTV — Premium Live Sports, News & 4K Streaming"
+      subheadline="Experience the best Canada IPTV streaming service designed specifically for Canadian households. Cut the cord on expensive $150+/month cable bills and unlock crystal-clear 4K Ultra HD streaming, comprehensive live NHL and regional sports coverage, and bilingual French and English entertainment across all your screens."
+      badge="🍁 #1 Rated Canadian Streaming Service 2026"
+    />
+
+    <!-- 2. Features Section (FeatureGrid) -->
+    <FeatureGrid 
+      title="Why We Are Ranked the Best Canada IPTV Solution"
+      subtitle="Engineered with direct edge caching nodes in Toronto, Montreal, and Vancouver, our Canadian IPTV service eliminates evening buffering and provides the highest bitrate 4K streaming available."
+      secondaryKeyword="Best IPTV Canada"
+    />
+
+    <!-- 3. Pricing Section (PricingCard - 12 Months Prominently First) -->
+    <PricingCard 
+      id="pricing"
+      title="Affordable Canadian IPTV Plans — Transparent CAD Pricing"
+      subtitle="No long-term contracts. No equipment rental fees. Pay securely with Interac e-Transfer, Credit Card, or Crypto with instant activation."
+    />
+
+    <!-- 4. Referrer Section (ReferralBanner) -->
+    <ReferralBanner 
+      title="Refer a Canadian Friend, Get 1 Month FREE"
+      subtitle="Love IPTV Canada? Share the savings with fellow Canadians. For every friend who activates a 3, 6, or 12-month plan, you both get 30 days of 4K streaming added completely free."
+    />
+
+    <!-- 5. Testimonials Section (UserReviewsSection) -->
+    <UserReviewsSection 
+      title="Trusted by Canadian Cord-Cutters from Coast to Coast"
+      subtitle="Read authentic feedback from verified subscribers in Montreal, Toronto, Vancouver, Calgary, Brampton, and Quebec City who replaced their cable providers with IPTV Canada."
+    />
+
+    <!-- 6. How to Process Section (ProcessSteps) -->
+    <ProcessSteps 
+      title="How to Get Started — Up and Running in Under 5 Minutes"
+      subtitle="Getting set up is 100% digital and straightforward. Follow these four simple steps on your Firestick, Smart TV, or mobile device."
+    />
+
+    <!-- 7. Supported Devices Section (SupportedDevices) -->
+    <SupportedDevices 
+      title="Universal Hardware Compatibility — Stream on All Your Devices"
+      subtitle="Watch on Amazon Firestick, Samsung Tizen, LG webOS, Apple TV, Android boxes, or your PC. One subscription covers your entire Canadian household."
+    />
+
+    <!-- 8. Cities Section (CitiesList) -->
+    <CitiesList 
+      title="Local Canadian Service Across All Provinces"
+      subtitle="Select your city below to learn more about localized server latencies, regional NHL hockey feeds, bilingual broadcasts, and community channel lineups."
+    />
+
+    <!-- 9. Contact Section (ContactForm) -->
+    <ContactForm 
+      title="Get in Touch with Canadian Customer Support"
+      subtitle="Have questions about Interac payments, app installation, or want to request a free 24-hour trial? Our Canadian tech desk is available 7 days a week."
+    />
+
+    <!-- 10. FAQ Section (FAQSection with JSON-LD) -->
+    <FAQSection 
+      title="Frequently Asked Questions — Best Canada IPTV"
+      subtitle="Find detailed answers regarding CRTC compliance, sports coverage, Quebec French channels, Interac e-Transfer, and 4K streaming setup."
+    />
+
+    <!-- Sports Live Scores Interactive Engagement Strip (Bottom) -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <LiveScores 
+        title="Live Canadian & International Match Feeds"
+        subtitle="Broadcasting live across our low-latency CDN with 0% buffering"
+      />
+    </section>
+
+    <!-- 11. CTA Section (CTASection) -->
+    <CTASection 
+      title="Ready to Experience the Best Canada IPTV on Your Big Screen?"
+      description="Join thousands of Canadian households who cut the cord. Activate your subscription within 5 minutes or chat directly with our Canadian technicians on WhatsApp."
+      buttonText="Choose Your Canadian Plan (from $13 CAD)"
+      buttonLink="#pricing"
+      secondaryText="Request 24h Free Trial on WhatsApp"
+      secondaryLink="https://wa.me/18036582620?text=Hello,%20I%20would%20like%20to%20request%20a%20free%2024-hour%20trial%20for%20IPTV%20Canada"
+    />
+  </main>
+
+  <!-- Global Footer -->
+  <Footer />
+
+  <!-- Marketing & Engagement Widgets -->
+  <FloatingWhatsApp />
+  <ExitPopup />
+  <GroupsPopup />
+  <SocialPopup />
+</Layout>

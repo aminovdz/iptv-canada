@@ -1,0 +1,266 @@
+---
+import { MapPin, Wifi, ArrowRight, Sparkles, Tv, Flame } from 'lucide-astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  lang?: string;
+}
+
+const {
+  lang = 'en',
+  title = lang === 'fr' 
+    ? 'Service IPTV Local à Travers le Québec et le Canada' 
+    : 'Local IPTV Service Across Canadian Provinces',
+  subtitle = lang === 'fr'
+    ? 'Découvrez une diffusion haute vitesse sans aucune coupure adaptée à votre région. Connectez-vous à nos relais edge locaux pour une stabilité inégalée.'
+    : 'Discover high-speed, buffer-free streaming tailored for your region. Connect to our localized Canadian edge nodes for unmatched stability.'
+} = Astro.props;
+
+const isFr = lang === 'fr';
+
+const cities = isFr ? [
+  {
+    name: 'Toronto',
+    province: 'Ontario (ON)',
+    slug: 'toronto',
+    ping: '< 4ms',
+    highlights: 'Maple Leafs (LNH), Raptors (NBA), Blue Jays & CP24 News',
+    demographic: 'Région du Grand Toronto (RGT)',
+    badge: 'Nœud CDN Central',
+    description: 'Routage par fibre optique haute performance pour un streaming 4K instantané à Toronto, Mississauga et Scarborough.'
+  },
+  {
+    name: 'Vancouver',
+    province: 'Colombie-Britannique (BC)',
+    slug: 'vancouver',
+    ping: '< 8ms',
+    highlights: 'Canucks (LNH), BC Lions (LCF), Whitecaps & Actualités',
+    demographic: 'Grand Vancouver et vallée du Fraser',
+    badge: 'Nœud CDN Pacifique',
+    description: 'Serveurs de cache sur la côte Ouest évitant tout ralentissement ou bridage FAI aux heures de grande écoute.'
+  },
+  {
+    name: 'Montréal',
+    province: 'Québec (QC)',
+    slug: 'montreal',
+    ping: '< 6ms',
+    highlights: 'Canadiens de Montréal (CH), CF Montréal, RDS & TVA Sports',
+    demographic: 'Pôle Métropolitain Francophone',
+    badge: 'Pôle Francophone',
+    description: 'La plateforme bilingue de référence offrant l\'intégralité des chaînes québécoises et canadiennes en direct.'
+  },
+  {
+    name: 'Calgary',
+    province: 'Alberta (AB)',
+    slug: 'calgary',
+    ping: '< 7ms',
+    highlights: 'Flames (LNH), Stampeders (LCF) & Nouvelles de l\'Alberta',
+    demographic: 'Calgary et sud de l\'Alberta',
+    badge: 'Nœud des Prairies',
+    description: 'Flux à ultra-faible latence pour les amateurs de sport de l\'Alberta avec couverture complète sans aucune coupure.'
+  },
+  {
+    name: 'Ottawa',
+    province: 'Ontario (ON)',
+    slug: 'ottawa',
+    ping: '< 5ms',
+    highlights: 'Sénateurs (LNH), Rouge et Noir (LCF) & Réseaux Nationaux',
+    demographic: 'Région de la Capitale Nationale',
+    badge: 'Nœud Capitale',
+    description: 'Infrastructure bilingue conçue pour les foyers d\'Ottawa et de Gatineau désirant le contenu francophone et anglophone.'
+  },
+  {
+    name: 'Brampton',
+    province: 'Ontario (ON)',
+    slug: 'brampton',
+    ping: '< 4ms',
+    highlights: 'Cricket en direct (IPL, ICC, PSL), TV sud-asiatique et canadienne',
+    demographic: 'Communauté multiculturelle',
+    badge: 'Pôle International',
+    description: 'Grille de diffusion spécialisée combinant grands tournois de cricket mondiaux et grandes chaînes canadiennes.'
+  },
+  {
+    name: 'Québec',
+    province: 'Québec (QC)',
+    slug: 'quebec',
+    ping: '< 7ms',
+    highlights: '100% Chaînes Québécoises : TVA, Radio-Canada, RDS, Noovo',
+    demographic: 'Capitale-Nationale (100 % Francophone)',
+    badge: '100% Francophone',
+    description: 'Plateforme complète pour les Québécois avec séries locales, bulletins de nouvelles régionaux et matchs du CH en direct.'
+  }
+] : [
+  {
+    name: 'Toronto',
+    province: 'Ontario (ON)',
+    slug: 'toronto',
+    ping: '< 4ms',
+    highlights: 'Maple Leafs (NHL), Raptors (NBA), Blue Jays & CP24 News',
+    demographic: 'Greater Toronto Area (GTA)',
+    badge: 'Central CDN Hub',
+    description: 'High-density fiber optic routing delivering instantaneous 4K stream loading across Toronto, Mississauga, and Scarborough.'
+  },
+  {
+    name: 'Vancouver',
+    province: 'British Columbia (BC)',
+    slug: 'vancouver',
+    ping: '< 8ms',
+    highlights: 'Canucks (NHL), BC Lions (CFL), Whitecaps & Pacific News',
+    demographic: 'Metro Vancouver & Fraser Valley',
+    badge: 'Pacific CDN Hub',
+    description: 'Dedicated West Coast caching servers preventing evening peak-hour ISP throttling across the Lower Mainland.'
+  },
+  {
+    name: 'Montreal',
+    province: 'Quebec (QC)',
+    slug: 'montreal',
+    ping: '< 6ms',
+    highlights: 'Canadiens de Montréal (CH), CF Montréal, RDS & TVA Sports',
+    demographic: 'Bilingual Metropolitan Hub',
+    badge: 'Bilingual Hub',
+    description: 'The ultimate bilingual streaming hub offering full French Québécois programming and English national feeds.'
+  },
+  {
+    name: 'Calgary',
+    province: 'Alberta (AB)',
+    slug: 'calgary',
+    ping: '< 7ms',
+    highlights: 'Flames (NHL), Stampeders (CFL) & Alberta Regional News',
+    demographic: 'Calgary & Southern Alberta',
+    badge: 'Prairie CDN Node',
+    description: 'Ultra-fast low-latency feeds serving Alberta sports fans with full regional coverage and zero blackout restrictions.'
+  },
+  {
+    name: 'Ottawa',
+    province: 'Ontario (ON)',
+    slug: 'ottawa',
+    ping: '< 5ms',
+    highlights: 'Senators (NHL), Redblacks (CFL) & National Capital Feeds',
+    demographic: 'National Capital Region',
+    badge: 'Capital Node',
+    description: 'Dual-language infrastructure engineered for Ottawa and Gatineau households wanting English & French coverage.'
+  },
+  {
+    name: 'Brampton',
+    province: 'Ontario (ON)',
+    slug: 'brampton',
+    ping: '< 4ms',
+    highlights: 'Live Cricket (IPL, ICC, PSL), South Asian & Canadian TV',
+    demographic: 'South Asian Community Hub',
+    badge: 'Cricket Hub',
+    description: 'Specialized streaming lineup uniting live international cricket tournaments with major Canadian sports and news.'
+  },
+  {
+    name: 'Quebec City',
+    province: 'Quebec (QC)',
+    slug: 'quebec',
+    ping: '< 7ms',
+    highlights: '100% Chaînes Québécoises : TVA, Radio-Canada, RDS, Noovo',
+    demographic: 'Capitale Nationale (Francophone)',
+    badge: '100% Francophone',
+    description: 'Plateforme complète pour les Québécois avec séries locales, bulletins de nouvelles régionaux et matchs du CH en direct.'
+  }
+];
+---
+
+<section id="cities" class="py-20 lg:py-28 relative overflow-hidden bg-[#0A0F1D]">
+  <!-- Glow Accents -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-1/2 left-1/3 w-[600px] h-[300px] bg-red-600/10 rounded-full blur-[160px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+        <MapPin class="w-3.5 h-3.5" />
+        <span>{isFr ? 'Couverture Régionale au Canada & Québec' : 'Local Canadian Coverage'}</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+        {title}
+      </h2>
+
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- Cities Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {cities.map((city) => (
+        <a 
+          href={`/locations/${city.slug}`}
+          class="group relative rounded-3xl p-6 bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-red-500/50 shadow-xl transition-all duration-300 hover:-translate-y-1.5 backdrop-blur-xl flex flex-col justify-between"
+          aria-label={`Explore IPTV Canada plans for ${city.name}`}
+        >
+          <div>
+            <!-- Top Card Header -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[11px] font-bold text-red-400 bg-red-600/15 border border-red-500/20 px-2.5 py-1 rounded-full">
+                {city.badge}
+              </span>
+              <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded">
+                <Wifi class="w-3 h-3" />
+                {city.ping}
+              </span>
+            </div>
+
+            <!-- City Name & Province -->
+            <h3 class="text-xl font-black text-white mb-1 group-hover:text-red-400 transition-colors flex items-center justify-between">
+              <span>{city.name}</span>
+              <ArrowRight class="w-4 h-4 text-slate-500 group-hover:text-red-400 group-hover:translate-x-1 transition-all" />
+            </h3>
+            <p class="text-xs font-semibold text-slate-400 mb-3">{city.province}</p>
+
+            <!-- Description -->
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+              {city.description}
+            </p>
+
+            <!-- Highlights -->
+            <div class="p-3 rounded-xl bg-white/5 border border-white/5 text-[11px] text-slate-300 mb-4">
+              <span class="font-semibold text-white block mb-1">{isFr ? 'Chaînes Locales & Sports :' : 'Local Feeds & Sports:'}</span>
+              <span class="text-slate-400">{city.highlights}</span>
+            </div>
+          </div>
+
+          <!-- Bottom Card Link -->
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between text-xs font-bold text-red-400 group-hover:text-white transition-colors">
+            <span>{isFr ? `Explorer IPTV ${city.name}` : `Explore IPTV ${city.name}`}</span>
+            <span>{isFr ? 'Voir la Ville →' : 'View City Page →'}</span>
+          </div>
+
+        </a>
+      ))}
+
+      <!-- Montreal / Quebec Dual CTA Card -->
+      <div class="rounded-3xl p-6 bg-gradient-to-br from-red-950/40 to-slate-900 border border-red-500/30 flex flex-col justify-between text-left">
+        <div>
+          <span class="text-[11px] font-extrabold text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-full inline-block mb-3">
+            {isFr ? 'Partout au Québec & Canada' : 'Bilingue / Bilingual'}
+          </span>
+          <h3 class="text-xl font-bold text-white mb-2">
+            {isFr ? 'Vous habitez une autre ville canadienne ?' : 'Looking for Another Canadian Town?'}
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            {isFr 
+              ? 'IPTV Canada fonctionne d\'un océan à l\'autre dans toutes les provinces et territoires canadiens. Que vous soyez à Gatineau, Sherbrooke, Saguenay ou ailleurs, nos serveurs garantissent zéro coupure.'
+              : 'IPTV Canada functions coast-to-coast across all Canadian provinces and territories. Whether you are in Halifax, Winnipeg, or Edmonton, our Canadian servers guarantee zero buffering.'}
+          </p>
+        </div>
+
+        <a 
+          href="#pricing" 
+          class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold text-center transition-colors shadow-md"
+        >
+          {isFr ? 'Consulter Tous les Forfaits Canadiens' : 'Check All Canadian Plans'}
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>

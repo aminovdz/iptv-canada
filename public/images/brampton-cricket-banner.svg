@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="brBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070E1A" />
+      <stop offset="50%" stop-color="#0F1C33" />
+      <stop offset="100%" stop-color="#1A0D07" />
+    </linearGradient>
+    <radialGradient id="brAmber" cx="25%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="brRed" cx="85%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#brBg)" />
+  <rect width="1200" height="675" fill="url(#brAmber)" />
+  <rect width="1200" height="675" fill="url(#brRed)" />
+
+  <rect x="30" y="30" width="1140" height="615" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+
+  <!-- Top Badge -->
+  <g transform="translate(60, 60)">
+    <rect width="320" height="38" rx="19" fill="#F59E0B" fill-opacity="0.2" stroke="#FBBF24" stroke-opacity="0.4" />
+    <text x="24" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#FDE68A" letter-spacing="1.5">🏏 LIVE CRICKET &amp; PEEL REGION 4K</text>
+  </g>
+
+  <!-- Left Headline & Copy -->
+  <g transform="translate(60, 160)">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Space Grotesk', Roboto, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF" letter-spacing="-1">
+      Brampton IPTV Guide 2026
+    </text>
+    <text y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" fill="#F59E0B">
+      Live IPL Cricket, Canadian Sports &amp; CP24 News
+    </text>
+    <text y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="500" fill="#94A3B8">
+      Willow TV · Sky Sports Cricket · Star Sports · CP24 · Sportsnet · TSN
+    </text>
+
+    <!-- Value Pills -->
+    <g transform="translate(0, 160)">
+      <rect width="160" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#34D399" stroke-opacity="0.4" />
+      <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#34D399">✓ &lt; 4ms Peel CDN</text>
+
+      <g transform="translate(175, 0)">
+        <rect width="185" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FBBF24" stroke-opacity="0.4" />
+        <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FBBF24">✓ Zero IPL Buffering</text>
+      </g>
+
+      <g transform="translate(375, 0)">
+        <rect width="180" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.4" />
+        <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#38BDF8">✓ Interac e-Transfer</text>
+      </g>
+    </g>
+
+    <!-- Pricing pill -->
+    <g transform="translate(0, 240)">
+      <rect width="360" height="60" rx="16" fill="#0A0F1D" fill-opacity="0.8" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1.5" />
+      <text x="20" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF">12 Months: $90 CAD <tspan font-size="13" font-weight="500" fill="#94A3B8">(Save $1,400+)</tspan></text>
+    </g>
+  </g>
+
+  <!-- Right Graphic: Cricket Stadium & Broadcast Visual -->
+  <g transform="translate(680, 110)">
+    <rect width="440" height="440" rx="24" fill="#0E1726" fill-opacity="0.9" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+    
+    <!-- Screen Mockup -->
+    <rect x="25" y="25" width="390" height="230" rx="14" fill="#0A0F1D" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <circle cx="220" cy="140" r="45" fill="none" stroke="#F59E0B" stroke-width="2" opacity="0.4" />
+    <text x="50" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="900" fill="#F59E0B">🏏 LIVE CRICKET STADIUM · 4K 60FPS</text>
+    <text x="50" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif" font-size="24" font-weight="900" fill="#FFFFFF">IPL &amp; ICC TROPHIES</text>
+    <text x="50" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Willow TV · Sky Sports · Star Sports · 0% Delay</text>
+
+    <!-- Channels List Grid Inside -->
+    <g transform="translate(25, 275)">
+      <rect width="390" height="135" rx="14" fill="#FFFFFF" fill-opacity="0.03" />
+      <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#FBBF24" letter-spacing="1">SOUTH ASIAN &amp; CANADIAN LINEUP</text>
+      <text x="20" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Willow TV · Star Sports · Sony Ten</text>
+      <text x="20" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">CP24 GTA News · Maple Leafs · Raptors · TFC</text>
+      <text x="20" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#34D399">⚡ Peel Fiber Accelerator · Latency &lt; 4ms</text>
+    </g>
+  </g>
+</svg>

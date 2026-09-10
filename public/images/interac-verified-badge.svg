@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="320" height="90">
+  <defs>
+    <linearGradient id="interacBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1326" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Container Box with Glass Border -->
+  <rect width="320" height="90" rx="18" fill="url(#interacBg)" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1.5" />
+
+  <!-- Left Icon Shield / Maple Crest -->
+  <g transform="translate(24, 20)">
+    <circle cx="25" cy="25" r="25" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-opacity="0.3" />
+    <!-- Stylized Maple Leaf -->
+    <path d="M25 12 L27 19 L32 17 L31 22 L36 23 L33 28 L37 30 L33 34 L34 38 L29 37 L26 43 L25 41 L24 43 L21 37 L16 38 L17 34 L13 30 L17 28 L14 23 L19 22 L18 17 L23 19 Z" fill="#FBBF24" />
+    <!-- Checkmark Badge -->
+    <circle cx="36" cy="36" r="8" fill="#10B981" />
+    <path d="M33 36 L35 38 L39 34" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Text Details -->
+  <g transform="translate(86, 26)">
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <span style="font-family:-apple-system, BlinkMacSystemFont, sans-serif; font-size:10px; font-weight:800; color:#FBBF24; letter-spacing:1px; text-transform:uppercase;">
+        CANADIAN PAYMENT SECURITY
+      </span>
+    </div>
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" fill="#FBBF24" letter-spacing="1">CANADIAN PAYMENT SECURITY</text>
+    <text y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="900" fill="#FFFFFF">Interac e-Transfer</text>
+    <text y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Instant Activation (&lt;5 Mins) · 100% CAD</text>
+  </g>
+</svg>

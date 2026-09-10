@@ -1,0 +1,121 @@
+---
+import { Sparkles, MessageSquare, ArrowRight, ShieldCheck, Zap, Clock } from 'lucide-astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  buttonText?: string;
+  buttonLink?: string;
+  secondaryText?: string;
+  secondaryLink?: string;
+  lang?: string;
+}
+
+const {
+  title,
+  description,
+  buttonText,
+  buttonLink = '/#pricing',
+  secondaryText,
+  secondaryLink = 'https://wa.me/18036582620?text=Hello,%20I%20have%20questions%20about%20IPTV%20Canada%20plans',
+  lang = 'en'
+} = Astro.props;
+
+const isFrench = lang.startsWith('fr');
+
+const defaultTitle = isFrench
+  ? 'Prêt à Diffuser le Meilleur de l’IPTV Québécoise sur Tous Vos Écrans ?'
+  : 'Ready to Stream the Best Canada IPTV on All Your Screens?';
+
+const defaultDescription = isFrench
+  ? 'Rejoignez des milliers de foyers québécois qui ont coupé le câble. Profitez d’un accès instantané aux sports en direct, au divertissement francophone et au streaming 4K en 5 minutes.'
+  : 'Join thousands of Canadian households who cut the cord. Get instant access to live sports, bilingual entertainment, and 4K streaming within 5 minutes.';
+
+const defaultButtonText = isFrench
+  ? 'Choisissez Votre Forfait IPTV (dès 13 $ CAD)'
+  : 'Choose Your Canadian Plan (from $13 CAD)';
+
+const defaultSecondaryText = isFrench
+  ? 'Clavarder sur WhatsApp avec l’Équipe'
+  : 'Chat on WhatsApp with Support';
+
+const displayTitle = title || defaultTitle;
+const displayDescription = description || defaultDescription;
+const displayButtonText = buttonText || defaultButtonText;
+const displaySecondaryText = secondaryText || defaultSecondaryText;
+---
+
+<section class="py-16 sm:py-24 relative overflow-hidden bg-[#0A0F1D]">
+  <!-- Decorative background elements -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-red-600/15 rounded-full blur-[140px]"></div>
+    <div class="absolute bottom-0 right-10 w-80 h-80 bg-blue-600/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="relative rounded-3xl p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-red-950/20 border border-white/10 shadow-2xl backdrop-blur-2xl text-center overflow-hidden">
+      
+      <!-- Ambient Glow Border -->
+      <div class="absolute -top-24 -left-24 w-48 h-48 bg-red-600/30 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Trust Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-6">
+        <Clock class="w-3.5 h-3.5" />
+        <span>{isFrench ? 'Activation Immédiate en 5 Minutes' : 'Instant 5-Minute Activation'}</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6 max-w-3xl mx-auto">
+        {displayTitle}
+      </h2>
+
+      <!-- Description -->
+      <p class="text-base sm:text-lg text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+        {displayDescription}
+      </p>
+
+      <!-- Trust Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-300 font-medium mb-10">
+        <span class="flex items-center gap-1.5">
+          <ShieldCheck class="w-4 h-4 text-emerald-400" />
+          <span>{isFrench ? 'Serveurs CDN Anti-Coupure 99.9%' : '99.9% Anti-Freeze™ Server Uptime'}</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Zap class="w-4 h-4 text-yellow-400" />
+          <span>{isFrench ? 'Sans Engagement / Annulez à Tout Moment' : 'No Contracts / Cancel Anytime'}</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Sparkles class="w-4 h-4 text-red-400" />
+          <span>{isFrench ? 'Virement Interac Accepté' : 'Interac e-Transfer Accepted'}</span>
+        </span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a 
+          href={buttonLink} 
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-extrabold text-base shadow-lg shadow-red-600/30 hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2 border border-red-400/40"
+        >
+          <span>{displayButtonText}</span>
+          <ArrowRight class="w-5 h-5" />
+        </a>
+
+        <a 
+          href={secondaryLink} 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold text-base transition-all duration-200 hover:scale-105 flex items-center justify-center gap-2.5 backdrop-blur-md"
+        >
+          <MessageSquare class="w-5 h-5 text-emerald-400" />
+          <span>{displaySecondaryText}</span>
+        </a>
+      </div>
+
+      <p class="mt-6 text-xs text-slate-400">
+        {isFrench ? 'Besoin d’aide pour la configuration ? Notre équipe technique québécoise vous guide pas à pas sur Firestick, Smart TV et appareils mobiles.' : 'Need setup assistance? Our Canadian technical support team guides you step-by-step on Firestick, Smart TVs, and mobile devices.'}
+      </p>
+
+    </div>
+  </div>
+</section>

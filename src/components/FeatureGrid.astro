@@ -1,0 +1,209 @@
+---
+import { Zap, Tv, Globe2, MonitorCheck, ShieldCheck, Headphones, CalendarClock, CreditCard, Flame, Sparkles } from 'lucide-astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  secondaryKeyword?: string;
+  lang?: string;
+}
+
+const {
+  lang = 'en',
+  secondaryKeyword = lang === 'fr' ? 'Meilleur IPTV Canada' : 'Best IPTV Canada',
+  title = lang === 'fr'
+    ? `Pourquoi nous sommes classés la solution ${secondaryKeyword}`
+    : `Why We Are Ranked the ${secondaryKeyword} Solution`,
+  subtitle = lang === 'fr'
+    ? 'Développée avec des serveurs québécois et canadiens dédiés à ultra-basse latence, notre architecture élimine les coupures et offre une clarté 4K exceptionnelle.'
+    : 'Engineered with dedicated Canadian low-latency edge servers, our streaming architecture provides unprecedented stability, 4K picture clarity, and an unbeatable television experience.'
+} = Astro.props;
+
+const isFr = lang === 'fr';
+
+const features = isFr ? [
+  {
+    icon: Zap,
+    title: 'Infrastructure CDN Anti-Freeze™ 9.2',
+    description: 'Serveurs directs situés à Montréal, Québec et Toronto assurant une diffusion instantanée sans décalage ni coupure durant les séries de la LNH et les grands événements en direct.',
+    badge: 'Ultra-Basse Latence'
+  },
+  {
+    icon: Tv,
+    title: 'Tous les Sports Canadiens & Québécois',
+    description: 'Suivez chaque match sans aucune restriction de diffusion régionale. Couverture complète des Canadiens de Montréal (CH) sur RDS et TVA Sports, de la LNH, de la MLS et des grands tournois internationaux.',
+    badge: 'Sports en Direct'
+  },
+  {
+    icon: Globe2,
+    title: 'Programmation 100 % Québécoise & Bilingue',
+    description: 'Pensé pour le Québec. Profitez de toute la programmation francophone (TVA, Radio-Canada, Noovo, Télé-Québec) ainsi que des grands réseaux canadiens anglophones et internationaux.',
+    badge: 'Bilingue & QC'
+  },
+  {
+    icon: MonitorCheck,
+    title: 'Qualité Vraie 4K Ultra HD & 60 IPS',
+    description: 'Diffusez avec une netteté remarquable et le support audio Dolby. Appréciez la vitesse du hockey et des films sans la pixellisation fréquente du câble régulier.',
+    badge: 'Vraie 4K UHD'
+  },
+  {
+    icon: CalendarClock,
+    title: 'Guide des Programmes EPG sur 7 Jours',
+    description: 'Consultez facilement la grille horaire québécoise sur 7 jours et rattrapez les émissions ou matchs manqués avec la fonction de rediffusion intégrée.',
+    badge: 'EPG Intelligent'
+  },
+  {
+    icon: CreditCard,
+    title: 'Virement Interac & Paiements Sécurisés',
+    description: 'Réglez en toute confiance avec le mode de paiement n°1 au Canada : le Virement Interac en CAD, ou par carte de crédit et crypto. Aucun renouvellement automatique imprévu.',
+    badge: 'Paiements Sûrs'
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Zéro Contrat & Garantie Remboursement 24h',
+    description: 'Libérez-vous des contrats de câble contraignants à 150 $/mois. Profitez d\'une flexibilité absolue mois par mois et d\'une garantie stricte de remboursement de 24 heures.',
+    badge: 'Sans Risque'
+  },
+  {
+    icon: Headphones,
+    title: 'Soutien Client Dédié en Français',
+    description: 'Notre équipe d\'assistance technique est joignable 7 jours sur 7 par WhatsApp et Telegram pour vous aider à installer vos applications en moins de 5 minutes.',
+    badge: 'Support 24/7'
+  }
+] : [
+  {
+    icon: Zap,
+    title: 'Anti-Freeze™ 9.2 CDN Infrastructure',
+    description: 'Direct server nodes located in Toronto, Montreal, and Vancouver ensure instantaneous stream handoffs and eliminate lag or buffering during high-demand NHL playoffs and primetime live events.',
+    badge: 'Ultra-Low Latency'
+  },
+  {
+    icon: Tv,
+    title: 'All Live Canadian Sports Included',
+    description: 'Follow every regional and national sports broadcast without regional blackout restrictions. Full live coverage of NHL Hockey, CFL, NBA, MLS, MLB, and major international Cricket events.',
+    badge: 'Live Sports'
+  },
+  {
+    icon: Globe2,
+    title: 'Bilingual English & French Lineup',
+    description: 'Designed for our bilingual nation. Enjoy comprehensive English programming across Ontario and the provinces, alongside full Québécois French programming tailored for viewers in Quebec.',
+    badge: 'Bilingual CA'
+  },
+  {
+    icon: MonitorCheck,
+    title: 'Native 4K Ultra HD & 60 FPS Quality',
+    description: 'Stream in pristine resolution with enhanced bitrate and Dolby audio support. Witness fast-paced sports action and cinematic entertainment without the pixelation common on standard cable.',
+    badge: 'True 4K UHD'
+  },
+  {
+    icon: CalendarClock,
+    title: '7-Day Program Guide & Catch-Up',
+    description: 'Integrated interactive Electronic Program Guide (EPG) allows you to check TV schedules and review missed games or shows with on-demand catch-up functionality.',
+    badge: 'Smart EPG'
+  },
+  {
+    icon: CreditCard,
+    title: 'Interac e-Transfer & Major Payments',
+    description: 'Pay securely using Canada’s most trusted payment standard—Interac e-Transfer—alongside major Credit Cards and Cryptocurrency. No auto-renew traps, surprise fees, or hidden charges.',
+    badge: 'Trusted Payments'
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Zero Contracts & 24h Money-Back Policy',
+    description: 'Cut ties with expensive $150+/month cable contracts. Enjoy complete freedom with month-to-month flexibility and a strict 24-hour satisfaction guarantee.',
+    badge: 'Risk-Free'
+  },
+  {
+    icon: Headphones,
+    title: 'Live Priority Canadian Support',
+    description: 'Our customer care team is available 7 days a week via WhatsApp and Telegram to assist with rapid remote setup, app recommendations, and technical inquiries.',
+    badge: '24/7 Support'
+  }
+];
+---
+
+<section id="features" class="py-20 lg:py-28 relative overflow-hidden bg-[#07090E]">
+  <!-- Decorative background radial lines -->
+  <div class="absolute inset-0 pointer-events-none opacity-20" aria-hidden="true">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-red-600/10 rounded-full blur-[160px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header with SEO H2 -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+        <Sparkles class="w-3.5 h-3.5" />
+        <span>{isFr ? 'Excellence du Service IPTV au Québec & Canada' : 'Canadian IPTV Service Excellence'}</span>
+      </div>
+      
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+        {title}
+      </h2>
+      
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- Grid of High-Performance Features -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {features.map((item) => (
+        <div class="group relative rounded-2xl p-6 bg-gradient-to-b from-white/[0.07] to-white/[0.02] border border-white/10 hover:border-red-500/40 shadow-lg hover:shadow-2xl hover:shadow-red-600/10 transition-all duration-300 hover:-translate-y-1 backdrop-blur-xl flex flex-col justify-between">
+          
+          <div>
+            <!-- Top Card Meta -->
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300 shadow-md">
+                <item.icon class="w-6 h-6 transition-transform duration-300 group-hover:scale-110" />
+              </div>
+              <span class="text-[11px] font-semibold text-slate-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/5">
+                {item.badge}
+              </span>
+            </div>
+
+            <!-- Card Content -->
+            <h3 class="text-lg font-bold text-white mb-2.5 group-hover:text-red-400 transition-colors">
+              {item.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-xs font-semibold text-red-400 group-hover:text-white transition-colors">
+            <span>{isFr ? 'Optimisé pour le Québec' : 'Canada Optimized'}</span>
+            <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <!-- Cable Comparison Callout Strip -->
+    <div class="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-red-950/40 via-slate-900 to-slate-900 border border-red-500/20 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-red-600/20 border border-red-500/30 flex items-center justify-center shrink-0">
+          <Flame class="w-6 h-6 text-red-400" />
+        </div>
+        <div>
+          <h4 class="text-base sm:text-lg font-bold text-white mb-1">
+            {isFr ? 'Pourquoi payer de 120 $ à 180 $/mois pour le câble traditionnel ?' : 'Why Pay $120 – $180/Month for Traditional Canadian Cable?'}
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-300">
+            {isFr 
+              ? 'Passez à IPTV Canada et économisez jusqu\'à 1 400 $ par an. Profitez de plus de diffusions sportives, de la qualité 4K et d\'une activation instantanée sur tous vos écrans.'
+              : 'Switch to IPTV Canada and save up to $1,400 per year. Enjoy more sports feeds, 4K quality, and instant activation across all family screens.'}
+          </p>
+        </div>
+      </div>
+      <a 
+        href="#pricing" 
+        class="shrink-0 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-md hover:scale-105 transition-all"
+      >
+        {isFr ? 'Voir les forfaits dès 13 $ CAD' : 'View Pricing from $13 CAD'}
+      </a>
+    </div>
+
+  </div>
+</section>

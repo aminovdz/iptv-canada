@@ -1,0 +1,140 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { ShieldCheck, Lock, EyeOff, FileText, ChevronRight, Mail, Server } from 'lucide-astro';
+
+const title = "Privacy Policy — IPTV Canada | PIPEDA Compliant Data Security";
+const description = "Learn how IPTV Canada safeguards Canadian subscriber privacy under PIPEDA standards. We operate an encrypted network with strict zero-activity logging policies.";
+const canonicalUrl = "https://iptvcanada.online/privacy";
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <StickyHeader />
+
+  <main class="py-16 sm:py-24 bg-[#07090E] relative overflow-hidden flex-1">
+    <!-- Glow Backdrop -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-red-600/10 rounded-full blur-[160px]"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb Navigation -->
+      <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <ChevronRight class="w-3.5 h-3.5" />
+        <span class="text-red-400 font-semibold">Privacy Policy</span>
+      </nav>
+
+      <!-- Page Header -->
+      <div class="mb-12 pb-8 border-b border-white/10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <ShieldCheck class="w-3.5 h-3.5" />
+          <span>PIPEDA Compliant Canadian Standard</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Privacy Policy
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Last Updated & Validated: <strong>September 2026</strong> • Operating under Canadian Federal PIPEDA guidelines
+        </p>
+      </div>
+
+      <!-- Policy Content Blocks -->
+      <div class="space-y-10 text-slate-300 text-sm sm:text-base leading-relaxed">
+        
+        <!-- Summary Callout -->
+        <div class="p-6 rounded-2xl bg-gradient-to-r from-red-950/40 via-slate-900 to-slate-900 border border-red-500/30 flex items-start gap-4">
+          <Lock class="w-6 h-6 text-red-400 shrink-0 mt-1" />
+          <div>
+            <h2 class="text-base font-bold text-white mb-1">Our Privacy Commitment to Canadians</h2>
+            <p class="text-xs sm:text-sm text-slate-300">
+              IPTV Canada values your privacy above all else. We strictly adhere to the Personal Information Protection and Electronic Documents Act (PIPEDA). We maintain a rigorous zero-logs policy regarding your television viewing habits, stream history, and personal browsing activity.
+            </p>
+          </div>
+        </div>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            1. Information We Collect
+          </h2>
+          <p>
+            To provide uninterrupted IPTV streaming subscriptions across Canada, we collect only the minimal data necessary to fulfill your service order:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li><strong>Contact Details:</strong> Your primary email address and optional WhatsApp contact number to dispatch your M3U playlist credentials and technical setup instructions.</li>
+            <li><strong>Payment Transaction Identifiers:</strong> Confirmation reference numbers from Interac e-Transfer, credit card processor tokens, or blockchain transaction hashes. <em>We never store credit card numbers or banking passwords on our servers.</em></li>
+            <li><strong>Technical Hardware Type:</strong> Information regarding your streaming device model (e.g., Firestick 4K, Samsung Smart TV, Apple TV) to deliver accurate application configuration guides.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            2. Strict No-Logs Viewing Policy
+          </h2>
+          <p>
+            Unlike traditional Canadian cable monopolies (such as Bell and Rogers) that collect and monetize consumer viewing data, IPTV Canada does <strong>not</strong> track, log, or monitor:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li>Specific channels, live sports games, or shows you watch</li>
+            <li>Timestamps of your personal viewing sessions</li>
+            <li>DNS queries routed through our Anti-Freeze™ encrypted network</li>
+            <li>Your physical residential IP address history</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            3. Interac e-Transfer & Payment Security
+          </h2>
+          <p>
+            All financial transactions processed on <strong>iptvcanada.online</strong> utilize end-to-end TLS 1.3 encryption. For Interac e-Transfer payments, transactions occur directly within your Canadian financial institution’s secure online banking portal, guaranteeing that your banking credentials never interface with our platform.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            4. Cookie Usage & LocalStorage Session Capping
+          </h2>
+          <p>
+            We utilize localized browser storage (<code>localStorage</code>) strictly to enhance your website navigation and prevent disruptive marketing notifications. In compliance with Canadian anti-spam standards:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li>Promotional alerts (such as the Exit Discount and Community Popups) are throttled via timestamp tokens and shown <strong>strictly once per 24-hour period per user</strong>.</li>
+            <li>We do not utilize third-party cross-site tracking cookies to advertise products across external platforms.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            5. Data Retention & Right to Erasure
+          </h2>
+          <p>
+            Under PIPEDA regulations, you maintain the right to inspect, correct, or request the permanent erasure of your account details at any point. If you choose not to renew your subscription, your associated contact credentials can be purged from our active customer records upon request to our privacy desk.
+          </p>
+        </section>
+
+        <section class="space-y-4 pt-6 border-t border-white/10">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            6. Contact Our Privacy Officer
+          </h2>
+          <p>
+            For inquiries regarding our data handling procedures or to exercise your privacy rights, please reach out to our legal and customer protection officers:
+          </p>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs sm:text-sm font-mono text-slate-300">
+            <p><strong>Primary Administrative Email:</strong> contact@iptvcanada.online</p>
+            <p><strong>Security & Technical Support:</strong> support@castvera.com</p>
+            <p><strong>Direct Customer Service (WhatsApp):</strong> +1 (803) 658-2620</p>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

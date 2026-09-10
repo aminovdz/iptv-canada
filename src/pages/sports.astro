@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Hero from '../components/Hero.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import CitiesList from '../components/CitiesList.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import LiveScores from '../components/LiveScores.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+
+const title = "Best Canada IPTV for Sports — Watch NHL, CFL & Cricket in 4K";
+const description = "Stream every live NHL hockey game, CFL, NBA, and international cricket with zero regional blackouts. Best Canada IPTV sports edition with anti-freeze servers.";
+const canonicalUrl = "https://iptvcanada.online/sports";
+
+const v2Schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "IPTV Canada Sports Edition",
+  "description": description,
+  "brand": {
+    "@type": "Brand",
+    "name": "IPTV Canada"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "892",
+    "bestRating": "5"
+  }
+};
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} pageSchema={v2Schema}>
+  <StickyHeader />
+
+  <main>
+    <!-- 1. Hero Section (Sports Focused) -->
+    <Hero 
+      headline="Best Canada IPTV for Sports Fans — Stream Every Game in 4K"
+      subheadline="Never miss another goal, buzzer-beater, or cricket wicket due to frustrating Canadian regional blackouts. Experience the best Canada IPTV sports package with low-latency CDN routing, true 60 FPS fluidity, and complete regional sports coverage from Vancouver to Montreal."
+      badge="🏒 Live Canadian Sports • Zero Regional Blackouts"
+    />
+
+    <!-- Dedicated 4K Sports Arena Broadcast Action Showcase -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-red-950/40 via-slate-900 to-slate-900 border border-red-500/30 shadow-2xl relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+              <span>Uncompressed 60FPS Sports Streaming</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
+              Watch Every Big Canadian Match in Pristine 4K Detail
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+              Never suffer from motion blur, pixelation, or audio delay during overtime hockey or high-stakes cricket overs. Our Canadian fiber edge nodes deliver unthrottled 22+ Mbps HEVC bitrates so you feel like you are sitting on the glass at Scotiabank Arena or the Bell Centre.
+            </p>
+            <div class="grid grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <span class="font-bold text-white block mb-0.5">True 60 FPS Bitrate</span>
+                <span class="text-slate-400">Silky smooth puck motion tracking</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <span class="font-bold text-emerald-400 block mb-0.5">&lt; 4ms CDN Latency</span>
+                <span class="text-slate-400">Zero broadcast delay with live radio</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl group">
+            <picture>
+              <source srcset="/images/canadian-sports-stream.webp" type="image/webp" />
+              <img 
+                src="/images/canadian-sports-stream.jpg" 
+                alt="Live 4K 60FPS Canadian ice hockey broadcast streaming with zero buffering on IPTV Canada" 
+                width="1280" 
+                height="720" 
+                loading="lazy" 
+                decoding="async" 
+                class="w-full h-auto object-cover rounded-2xl transform group-hover:scale-[1.02] transition-transform duration-500"
+              />
+            </picture>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-black uppercase tracking-wider shadow-md">
+              Live Arena 4K Feed
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Features Section (FeatureGrid) -->
+    <FeatureGrid 
+      title="Engineered Specifically for Fast-Paced Canadian Sports Action"
+      subtitle="Standard cable streams compress sports feeds to save bandwidth, causing motion blur on rapid puck movement. Our dedicated Canadian servers deliver true 60 FPS unthrottled video feeds."
+      secondaryKeyword="Best IPTV Canada Sports"
+    />
+
+    <!-- 3. Pricing Section (PricingCard - 12 Months Prominently First) -->
+    <PricingCard 
+      id="pricing"
+      title="All Sports Plans Include Full Canadian Feeds (CAD Pricing)"
+      subtitle="Get complete hockey coverage for all 82 regular season games plus playoffs. No seasonal blackout traps, no cable contracts. Pay safely via Interac e-Transfer."
+    />
+
+    <!-- 4. Referrer Section (ReferralBanner) -->
+    <ReferralBanner 
+      title="Know Other Sports Fans? Refer and Get 1 Month FREE"
+      subtitle="Invite your friends from your hockey league, cricket club, or office pool. When they start streaming with IPTV Canada, you both receive an extra 30 days of 4K streaming completely free."
+    />
+
+    <!-- 5. Testimonials Section (UserReviewsSection) -->
+    <UserReviewsSection 
+      title="What Canadian Sports Fans Are Saying"
+      subtitle="Verified reviews from passionate fans in Toronto, Montreal, Vancouver, Calgary, and Brampton streaming live hockey and cricket on IPTV Canada."
+    />
+
+    <!-- 6. How to Process Section (ProcessSteps) -->
+    <ProcessSteps 
+      title="Start Watching Live Sports in Less Than 5 Minutes"
+      subtitle="Setup is completely straightforward on your Firestick, Smart TV, or Apple TV. Follow our four simple steps and be ready for tonight's game."
+    />
+
+    <!-- 7. Supported Devices Section (SupportedDevices) -->
+    <SupportedDevices 
+      title="Watch Tonight's Game on Any Screen in Your House"
+      subtitle="From 75-inch living room Smart TVs to tablets and mobile phones on Canadian 5G, our platform works seamlessly across all your favorite streaming hardware."
+    />
+
+    <!-- 8. Cities Section (CitiesList) -->
+    <CitiesList 
+      title="Regional Sports Server Nodes Across Canadian Provinces"
+      subtitle="Connect directly to local edge caching points in Ontario, Quebec, Alberta, and British Columbia for the lowest ping times during championship events."
+    />
+
+    <!-- 9. Contact Section (ContactForm) -->
+    <ContactForm 
+      title="Have Sports Inquiries? Chat with Our Canadian Support Team"
+      subtitle="Ask us about specific tournament coverage, bilingual French feeds for Canadiens games, or get help installing on your Firestick."
+    />
+
+    <!-- 10. FAQ Section (FAQSection with JSON-LD) -->
+    <FAQSection 
+      title="Sports & Streaming FAQs — Best Canada IPTV"
+      subtitle="Clear answers about live NHL blackouts, 4K sports bitrates, Interac payments, device compatibility, and account setup."
+    />
+
+    <!-- Sports Live Scores Interactive Engagement Strip (Bottom) -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <LiveScores 
+        title="Live Match Center — NHL Hockey, Eredivisie & Premier League"
+        subtitle="Watch every match live in native 4K UHD with anti-freeze server acceleration"
+      />
+    </section>
+
+    <!-- 11. CTA Section (CTASection) -->
+    <CTASection 
+      title="Ready for Puck Drop? Stream the Best Canada IPTV Right Now"
+      description="Don't miss tonight's NHL games or international tournaments. Activate your 4K subscription in 5 minutes with instant automated delivery."
+      buttonText="Choose Your Sports Plan (from $13 CAD)"
+      buttonLink="#pricing"
+      secondaryText="Chat with Sports Support on WhatsApp"
+      secondaryLink="https://wa.me/18036582620?text=Hello,%20I%20want%20to%20watch%20live%20Canadian%20sports%20with%20IPTV%20Canada"
+    />
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+  <ExitPopup />
+  <GroupsPopup />
+  <SocialPopup />
+</Layout>

@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { AlertCircle, ShieldAlert, ChevronRight, CheckCircle2, HelpCircle } from 'lucide-astro';
+
+const title = "Disclaimer & Regulatory Disclosures — IPTV Canada";
+const description = "Review the official legal disclosures, technical transmission caveats, trademark fair use notices, and hardware compatibility terms for IPTV Canada.";
+const canonicalUrl = "https://iptvcanada.online/disclaimer";
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <StickyHeader />
+
+  <main class="py-16 sm:py-24 bg-[#07090E] relative overflow-hidden flex-1">
+    <!-- Glow Backdrop -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-red-600/10 rounded-full blur-[160px]"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <ChevronRight class="w-3.5 h-3.5" />
+        <span class="text-red-400 font-semibold">Disclaimer</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="mb-12 pb-8 border-b border-white/10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <AlertCircle class="w-3.5 h-3.5" />
+          <span>Regulatory & Technical Disclosures</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Website & Service Disclaimer
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Effective: <strong>September 2026</strong> • Public disclosures for users of <strong>iptvcanada.online</strong>
+        </p>
+      </div>
+
+      <!-- Disclaimer Body -->
+      <div class="space-y-10 text-slate-300 text-sm sm:text-base leading-relaxed">
+        
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
+          <ShieldAlert class="w-6 h-6 text-yellow-400 shrink-0 mt-1" />
+          <div>
+            <h2 class="text-base font-bold text-white mb-1">Important Consumer Notice</h2>
+            <p class="text-xs sm:text-sm text-slate-300">
+              The information, software guides, and subscription plans offered across <strong>iptvcanada.online</strong> are subject to the following technical and legal boundaries. Please read these disclaimers carefully prior to purchasing a plan.
+            </p>
+          </div>
+        </div>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            1. Channel Lineup Variations & Upstream Relays
+          </h2>
+          <p>
+            While IPTV Canada makes every reasonable engineering effort to maintain 99.99% server availability and zero-buffering connections across all regional nodes, channel line-ups, electronic program guides, and live video feeds are subject to periodic modifications, maintenance outages, or upstream broadcaster reallocations without prior notice.
+          </p>
+          <p>
+            IPTV Canada does not warrant that any single specific channel or sporting event will be broadcast perpetually without interruption. Our service includes a <a href="/refund" class="text-red-400 font-semibold underline">strict 24-hour refund window</a> to allow new users to evaluate channel availability firsthand on their own hardware.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            2. Trademark & Third-Party Brand Disclaimers
+          </h2>
+          <p>
+            All third-party product names, logos, trademarks, and registered marks displayed on this website—including but not limited to <em>Amazon, Firestick, Apple, Apple TV, Google, Android, Samsung, LG, Windows, TiviMate, and IPTV Smarters</em>—are the property of their respective trademark holders.
+          </p>
+          <p>
+            Their mention on this website is strictly descriptive and utilized under the Canadian Fair Dealing doctrine to signify hardware and application software compatibility. IPTV Canada is an independent service provider and is not affiliated with, sponsored by, or endorsed by these corporate entities.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            3. Canadian Telecommunications & CRTC Context
+          </h2>
+          <p>
+            The Canadian Radio-television and Telecommunications Commission (CRTC) establishes broad regulatory parameters for licensed broadcasting undertakings. IPTV Canada functions as an international technology routing protocol and digital playlist indexer rather than a conventional terrestrial cable distribution undertaking. Subscribers are personally responsible for verifying that their use of private streaming technology complies with local provincial and federal statutes.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            4. User Internet Connection & Performance Caveat
+          </h2>
+          <p>
+            Stream quality, buffering rates, and latency are heavily dependent on your local residential internet configuration, domestic Wi-Fi signal interference, router quality, and ISP throttling practices. While our Anti-Freeze™ servers provide high throughput, IPTV Canada cannot guarantee 4K Ultra HD playback on connections delivering less than 35 Mbps download speeds.
+          </p>
+        </section>
+
+        <section class="space-y-4 pt-6 border-t border-white/10">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            5. Inquiries & Assistance
+          </h2>
+          <p>
+            For any questions regarding technical disclosures or service terms, contact our support desk:
+          </p>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs sm:text-sm font-mono text-slate-300">
+            <p><strong>Email Contacts:</strong> contact@iptvcanada.online & support@castvera.com</p>
+            <p><strong>WhatsApp Support Line:</strong> +1 (803) 658-2620</p>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

@@ -1,0 +1,125 @@
+---
+import { CheckCircle2, X } from 'lucide-astro';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const isFrench = lang.startsWith('fr');
+---
+
+<aside 
+  id="social-proof-toast" 
+  class="fixed bottom-6 left-6 z-40 transform translate-y-28 opacity-0 transition-all duration-500 pointer-events-none max-w-sm"
+  aria-live="polite"
+  data-lang={lang}
+>
+  <div class="pointer-events-auto bg-[#0E1326]/95 border border-white/15 rounded-2xl shadow-2xl p-4 flex items-center gap-3.5 backdrop-blur-xl relative">
+    
+    <!-- Close mini-button -->
+    <button 
+      id="toast-close" 
+      type="button" 
+      aria-label={isFrench ? "Fermer la notification" : "Dismiss notification"} 
+      class="absolute top-2 right-2 text-slate-500 hover:text-slate-300 p-1 rounded-md"
+    >
+      <X class="w-3.5 h-3.5" />
+    </button>
+
+    <!-- Pulsing Verified Check Icon -->
+    <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+      <CheckCircle2 class="w-5 h-5" />
+    </div>
+
+    <!-- Notification Content -->
+    <div class="pr-3">
+      <p class="text-xs text-slate-300">
+        <strong class="text-white font-bold" id="toast-name">{isFrench ? 'Alexandre B.' : 'Alexandre B.'}</strong> {isFrench ? 'de' : 'from'} <strong class="text-slate-200" id="toast-city">{isFrench ? 'Montréal, QC' : 'Montreal, QC'}</strong>
+      </p>
+      <p class="text-[11px] font-semibold text-emerald-400 mt-0.5" id="toast-plan">
+        {isFrench ? 'Vient d’activer le Forfait 12 Mois (90 $ CAD)' : 'Just activated 12-Month Plan ($90 CAD)'}
+      </p>
+      <span class="text-[10px] text-slate-500 block mt-0.5" id="toast-time">{isFrench ? 'il y a 3 minutes' : '3 minutes ago'}</span>
+    </div>
+
+  </div>
+</aside>
+
+<script>
+  const STORAGE_KEY = 'iptv_canada_social_toast_dismissed';
+  const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+
+  const activitiesEn = [
+    { name: 'Alexandre B.', city: 'Montreal, QC', plan: 'Just activated 12-Month Plan ($90 CAD)', time: '2 minutes ago' },
+    { name: 'Navjot S.', city: 'Brampton, ON', plan: 'Just renewed 12-Month Plan ($90 CAD)', time: '4 minutes ago' },
+    { name: 'Michael T.', city: 'Toronto, ON', plan: 'Just joined 12-Month Plan ($90 CAD)', time: '6 minutes ago' },
+    { name: 'Sarah & Dave', city: 'Calgary, AB', plan: 'Just activated 6-Month Plan ($50 CAD)', time: '8 minutes ago' },
+    { name: 'Liam P.', city: 'Vancouver, BC', plan: 'Requested 24-Hour Free Trial', time: '12 minutes ago' },
+    { name: 'Jean-François G.', city: 'Quebec City, QC', plan: 'Just renewed 12-Month Plan ($90 CAD)', time: '15 minutes ago' },
+    { name: 'Patrick O.', city: 'Ottawa, ON', plan: 'Just activated 3-Month Plan ($33 CAD)', time: '18 minutes ago' }
+  ];
+
+  const activitiesFr = [
+    { name: 'Alexandre B.', city: 'Montréal, QC', plan: 'Vient d’activer le Forfait 12 Mois (90 $ CAD)', time: 'il y a 2 minutes' },
+    { name: 'Jean-François G.', city: 'Ville de Québec, QC', plan: 'Vient de renouveler le Forfait 12 Mois (90 $ CAD)', time: 'il y a 4 minutes' },
+    { name: 'Mathieu T.', city: 'Laval, QC', plan: 'Vient de rejoindre le Forfait 12 Mois (90 $ CAD)', time: 'il y a 6 minutes' },
+    { name: 'Sophie & Marc', city: 'Gatineau, QC', plan: 'Vient d’activer le Forfait 6 Mois (50 $ CAD)', time: 'il y a 8 minutes' },
+    { name: 'Guillaume L.', city: 'Sherbrooke, QC', plan: 'A demandé un essai gratuit de 24h', time: 'il y a 12 minutes' },
+    { name: 'Émilie P.', city: 'Trois-Rivières, QC', plan: 'Vient d’activer le Forfait 3 Mois (33 $ CAD)', time: 'il y a 15 minutes' }
+  ];
+
+  const toast = document.getElementById('social-proof-toast');
+  const isFr = document.documentElement.lang.startsWith('fr') || toast?.getAttribute('data-lang') === 'fr';
+  const activities = isFr ? activitiesFr : activitiesEn;
+
+  const nameEl = document.getElementById('toast-name');
+  const cityEl = document.getElementById('toast-city');
+  const planEl = document.getElementById('toast-plan');
+  const timeEl = document.getElementById('toast-time');
+  const closeBtn = document.getElementById('toast-close');
+
+  let isDismissed = false;
+
+  const isSuppressed = () => {
+    const val = localStorage.getItem(STORAGE_KEY);
+    if (!val) return false;
+    return (Date.now() - parseInt(val, 10)) < TWENTY_FOUR_HOURS_MS;
+  };
+
+  const showToast = () => {
+    if (isDismissed || isSuppressed() || !toast || !nameEl || !cityEl || !planEl || !timeEl) return;
+
+    const item = activities[Math.floor(Math.random() * activities.length)];
+    nameEl.textContent = item.name;
+    cityEl.textContent = item.city;
+    planEl.textContent = item.plan;
+    timeEl.textContent = item.time;
+
+    toast.classList.remove('translate-y-28', 'opacity-0');
+
+    // Auto-hide after 5 seconds
+    setTimeout(() => {
+      hideToast();
+    }, 5000);
+  };
+
+  const hideToast = () => {
+    if (!toast) return;
+    toast.classList.add('translate-y-28', 'opacity-0');
+  };
+
+  closeBtn?.addEventListener('click', () => {
+    isDismissed = true;
+    localStorage.setItem(STORAGE_KEY, Date.now().toString());
+    hideToast();
+  });
+
+  // Display initial toast after 7 seconds, then every 40 seconds
+  if (!isSuppressed()) {
+    setTimeout(() => {
+      showToast();
+      setInterval(showToast, 40000);
+    }, 7000);
+  }
+</script>

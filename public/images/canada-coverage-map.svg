@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="100%" height="100%">
+  <defs>
+    <radialGradient id="mapGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="fiberLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#EF4444" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="900" height="480" rx="24" fill="#0A0F1D" />
+  <rect width="900" height="480" rx="24" fill="url(#mapGlow)" />
+  <rect width="900" height="480" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+
+  <!-- Title & Legend -->
+  <g transform="translate(40, 45)">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#EF4444" letter-spacing="1.5">MAPLE STREAM CDN ARCHITECTURE</text>
+    <text y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">Direct In-Country Canadian Edge Relay</text>
+    <text y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">Coast-to-coast fiber backbones peered at Equinix TR2, Cologix &amp; Harbour Centre</text>
+  </g>
+
+  <!-- Status Indicator in Top Right -->
+  <g transform="translate(700, 45)">
+    <rect width="160" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.05" stroke="#10B981" stroke-opacity="0.4" />
+    <circle cx="20" cy="17" r="4" fill="#10B981" />
+    <text x="32" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#34D399">99.99% CDN UPTIME</text>
+  </g>
+
+  <!-- Stylized Canadian Geographic Topology / Nodes -->
+  <!-- Fiber Optic Connections -->
+  <g stroke="url(#fiberLine)" stroke-width="2" stroke-dasharray="6,4">
+    <!-- Vancouver to Calgary -->
+    <line x1="160" y1="260" x2="320" y2="240" />
+    <!-- Calgary to Toronto -->
+    <line x1="320" y1="240" x2="620" y2="330" />
+    <!-- Toronto to Brampton -->
+    <line x1="620" y1="330" x2="590" y2="310" />
+    <!-- Toronto to Ottawa -->
+    <line x1="620" y1="330" x2="690" y2="280" />
+    <!-- Ottawa to Montreal -->
+    <line x1="690" y1="280" x2="740" y2="270" />
+    <!-- Montreal to Quebec City -->
+    <line x1="740" y1="270" x2="800" y2="230" />
+  </g>
+
+  <!-- City Node 1: Vancouver -->
+  <g transform="translate(160, 260)">
+    <circle r="22" fill="#DC2626" fill-opacity="0.2" />
+    <circle r="7" fill="#EF4444" />
+    <circle r="3" fill="#FFFFFF" />
+    <text x="-40" y="-18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Vancouver</text>
+    <rect x="-40" y="14" width="72" height="22" rx="6" fill="#0E1326" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="-32" y="29" font-family="monospace" font-size="11" font-weight="700" fill="#34D399">&lt; 8ms ping</text>
+  </g>
+
+  <!-- City Node 2: Calgary -->
+  <g transform="translate(320, 240)">
+    <circle r="20" fill="#DC2626" fill-opacity="0.2" />
+    <circle r="7" fill="#EF4444" />
+    <circle r="3" fill="#FFFFFF" />
+    <text x="-25" y="-16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Calgary</text>
+    <rect x="-25" y="14" width="72" height="22" rx="6" fill="#0E1326" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="-17" y="29" font-family="monospace" font-size="11" font-weight="700" fill="#34D399">&lt; 7ms ping</text>
+  </g>
+
+  <!-- City Node 3: Brampton -->
+  <g transform="translate(590, 310)">
+    <circle r="18" fill="#DC2626" fill-opacity="0.25" />
+    <circle r="6" fill="#EF4444" />
+    <circle r="2.5" fill="#FFFFFF" />
+    <text x="-75" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Brampton</text>
+    <rect x="-75" y="12" width="68" height="20" rx="5" fill="#0E1326" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="-68" y="26" font-family="monospace" font-size="10" font-weight="700" fill="#34D399">&lt; 4ms</text>
+  </g>
+
+  <!-- City Node 4: Toronto (Main Central Hub) -->
+  <g transform="translate(620, 330)">
+    <!-- Extra Large Pulse for Toronto Central Hub -->
+    <circle r="32" fill="#DC2626" fill-opacity="0.2" />
+    <circle r="20" fill="#DC2626" fill-opacity="0.4" />
+    <circle r="9" fill="#EF4444" />
+    <circle r="4" fill="#FFFFFF" />
+    <text x="16" y="5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">Toronto</text>
+    <text x="16" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#EF4444">Primary Hub</text>
+    <rect x="16" y="26" width="76" height="22" rx="6" fill="#0E1326" stroke="#10B981" stroke-opacity="0.5" />
+    <text x="24" y="41" font-family="monospace" font-size="11" font-weight="700" fill="#34D399">&lt; 4ms ping</text>
+  </g>
+
+  <!-- City Node 5: Ottawa -->
+  <g transform="translate(690, 280)">
+    <circle r="18" fill="#DC2626" fill-opacity="0.2" />
+    <circle r="6" fill="#EF4444" />
+    <circle r="2.5" fill="#FFFFFF" />
+    <text x="-20" y="-14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Ottawa</text>
+    <rect x="-20" y="12" width="68" height="20" rx="5" fill="#0E1326" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="-13" y="26" font-family="monospace" font-size="10" font-weight="700" fill="#34D399">&lt; 5ms</text>
+  </g>
+
+  <!-- City Node 6: Montreal -->
+  <g transform="translate(740, 270)">
+    <circle r="26" fill="#DC2626" fill-opacity="0.25" />
+    <circle r="8" fill="#EF4444" />
+    <circle r="3" fill="#FFFFFF" />
+    <text x="14" y="-8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Montréal</text>
+    <text x="14" y="7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#60A5FA">Hub Bilingue</text>
+    <rect x="14" y="14" width="72" height="22" rx="6" fill="#0E1326" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="22" y="29" font-family="monospace" font-size="11" font-weight="700" fill="#34D399">&lt; 6ms ping</text>
+  </g>
+
+  <!-- City Node 7: Quebec City -->
+  <g transform="translate(800, 230)">
+    <circle r="20" fill="#DC2626" fill-opacity="0.2" />
+    <circle r="7" fill="#EF4444" />
+    <circle r="3" fill="#FFFFFF" />
+    <text x="12" y="-10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Québec</text>
+    <rect x="12" y="10" width="70" height="20" rx="5" fill="#0E1326" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="19" y="24" font-family="monospace" font-size="10" font-weight="700" fill="#34D399">&lt; 7ms</text>
+  </g>
+
+  <!-- Bottom Metric Summary Bar -->
+  <g transform="translate(40, 410)">
+    <rect width="820" height="42" rx="14" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <text x="24" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#CBD5E1">
+      ⚡ Peerings: <tspan fill="#FFFFFF">Bell Fibe, Rogers Ignite, Telus PureFibre, Vidéotron Hélix</tspan> · <tspan fill="#34D399">0% Packet Loss</tspan> · <tspan fill="#EF4444">100% Anti-Freeze Guaranteed</tspan>
+    </text>
+  </g>
+</svg>

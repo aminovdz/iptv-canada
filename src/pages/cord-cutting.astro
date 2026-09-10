@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Hero from '../components/Hero.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import CitiesList from '../components/CitiesList.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import LiveScores from '../components/LiveScores.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+
+const title = "Best Canada IPTV Subscription — Save $1,400/Yr on Cable TV";
+const description = "Stop overpaying $150/month for Canadian cable. Experience the best Canada IPTV service with 4K streaming, bilingual channels, and Interac e-Transfer acceptance.";
+const canonicalUrl = "https://iptvcanada.online/cord-cutting";
+
+const v3Schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "IPTV Canada Family Cord-Cutter Package",
+  "description": description,
+  "brand": {
+    "@type": "Brand",
+    "name": "IPTV Canada"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "1120",
+    "bestRating": "5"
+  }
+};
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} pageSchema={v3Schema}>
+  <StickyHeader />
+
+  <main>
+    <!-- 1. Hero Section (Cord-Cutting & Savings Focused) -->
+    <Hero 
+      headline="Best Canada IPTV Service — The Smart Cable Alternative"
+      subheadline="Why pay $120 to $180 every single month to Canadian telecom monopolies when you can stream superior 4K quality for a fraction of the price? Discover the best Canada IPTV subscription tailored for Canadian families with zero contracts, no equipment rental fees, and instant activation."
+      badge="💰 Save Up to $1,400/Year vs Canadian Cable"
+    />
+
+    <!-- Dedicated Cord Cutting & Family Savings Showcase -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-emerald-950/30 via-slate-900 to-slate-900 border border-emerald-500/30 shadow-2xl relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-600/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+              <span>Canadian Household Savings</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
+              Save Over $1,400 CAD Every Year by Cutting the Cable Cord
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+              Canadian families shouldn't have to spend $150+ every month just to enjoy local news and live hockey. IPTV Canada replaces bulky cable boxes and rigid 2-year contracts with a modern, high-speed 4K streaming platform starting at just $13 CAD/month.
+            </p>
+            <div class="grid grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <span class="font-bold text-emerald-400 block mb-0.5">$90 CAD / Entire Year</span>
+                <span class="text-slate-400">Our #1 best-value annual subscription</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <span class="font-bold text-white block mb-0.5">Zero Equipment Fees</span>
+                <span class="text-slate-400">Runs on your existing Firestick or Smart TV</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl group">
+            <picture>
+              <source srcset="/images/cord-cutting-savings.webp" type="image/webp" />
+              <img 
+                src="/images/cord-cutting-savings.jpg" 
+                alt="Canadian family saving over $1,400 per year by cutting the cable cord with IPTV Canada" 
+                width="1280" 
+                height="720" 
+                loading="lazy" 
+                decoding="async" 
+                class="w-full h-auto object-cover rounded-2xl transform group-hover:scale-[1.02] transition-transform duration-500"
+              />
+            </picture>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black uppercase tracking-wider shadow-md">
+              Verified Canadian Cord-Cutting
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Features Section (FeatureGrid) -->
+    <FeatureGrid 
+      title="Complete Freedom From Restrictive Canadian Cable Contracts"
+      subtitle="Canadian cable bills are among the highest in the developed world. Our modern IPTV platform provides complete live sports, bilingual Quebec programming, and international channels on the devices you already own."
+      secondaryKeyword="Canadian IPTV Service"
+    />
+
+    <!-- 3. Pricing Section (PricingCard - 12 Months Prominently First) -->
+    <PricingCard 
+      id="pricing"
+      title="Transparent Canadian Dollar Pricing — Zero Hidden Fees"
+      subtitle="No unexpected price hikes, no modem rental charges, no cancellation penalties. Choose 1, 3, 6, or 12 months with full Interac e-Transfer security and instant activation."
+    />
+
+    <!-- 4. Referrer Section (ReferralBanner) -->
+    <ReferralBanner 
+      title="Share the Savings with Canadian Family & Friends"
+      subtitle="Know someone tired of paying high cable bills? Give them a $10 CAD discount, and get 30 days of 4K streaming added to your own line completely free."
+    />
+
+    <!-- 5. Testimonials Section (UserReviewsSection) -->
+    <UserReviewsSection 
+      title="Real Stories from Canadian Cord-Cutters"
+      subtitle="See how subscribers across Ontario, Quebec, Alberta, and British Columbia slashed their monthly television expenses by switching to IPTV Canada."
+    />
+
+    <!-- 6. How to Process Section (ProcessSteps) -->
+    <ProcessSteps 
+      title="Cut the Cord in 4 Painless Steps Under 5 Minutes"
+      subtitle="You do not need a technician visit or proprietary hardware boxes. Follow our streamlined guide and start watching on your Smart TV or Firestick immediately."
+    />
+
+    <!-- 7. Supported Devices Section (SupportedDevices) -->
+    <SupportedDevices 
+      title="Stream on Firestick, Smart TVs, Apple TV & Mobile Devices"
+      subtitle="Eliminate the need to pay $15/month each for rental set-top boxes. Use our high-speed service on all your household screens at no extra cost."
+    />
+
+    <!-- 8. Cities Section (CitiesList) -->
+    <CitiesList 
+      title="Fast Localized Streaming from Toronto to Vancouver"
+      subtitle="Our multi-node Canadian server infrastructure guarantees that whether you live in downtown Montreal or suburban Calgary, your streams load with zero buffering."
+    />
+
+    <!-- 9. Contact Section (ContactForm) -->
+    <ContactForm 
+      title="Questions About Switching? Talk to a Canadian Specialist"
+      subtitle="Our customer support team is available 7 days a week on WhatsApp and Email to guide you through payment methods, app setup, and channel requests."
+    />
+
+    <!-- 10. FAQ Section (FAQSection with JSON-LD) -->
+    <FAQSection 
+      title="Cord-Cutting & Subscription FAQs — Best Canada IPTV"
+      subtitle="Learn everything you need to know about switching from Bell, Rogers, or Vidéotron to IPTV Canada, including Interac payments and instant activation."
+    />
+
+    <!-- Sports Live Scores Engagement Strip (Bottom) -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <LiveScores 
+        title="Live Broadcast Center — Canadian Sports & Premium Entertainment"
+        subtitle="Active streams broadcasting across all provincial CDN nodes right now"
+      />
+    </section>
+
+    <!-- 11. CTA Section (CTASection) -->
+    <CTASection 
+      title="Stop Overpaying for Cable. Switch to the Best Canada IPTV Today"
+      description="Enjoy all your favorite live Canadian sports, news, and entertainment in 4K UHD. Get started for as low as $13 CAD with instant 5-minute activation."
+      buttonText="Choose Your Canadian Plan (from $13 CAD)"
+      buttonLink="#pricing"
+      secondaryText="Ask Questions on WhatsApp"
+      secondaryLink="https://wa.me/18036582620?text=Hello,%20I%20am%20looking%20to%20cut%20the%20cord%20and%20switch%20to%20IPTV%20Canada"
+    />
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+  <ExitPopup />
+  <GroupsPopup />
+  <SocialPopup />
+</Layout>

@@ -1,0 +1,218 @@
+---
+import { Play, Sparkles, CheckCircle2, ShieldCheck, Zap, Flame, Award, ArrowRight, Tv, Wifi } from 'lucide-astro';
+
+interface Props {
+  headline?: string;
+  subheadline?: string;
+  city?: string;
+  badge?: string;
+  lang?: string;
+}
+
+const {
+  city,
+  lang = 'en',
+  badge = lang === 'fr' 
+    ? '🍁 Fournisseur IPTV n°1 au Québec & Canada 2026'
+    : '🇨🇦 #1 Rated Canadian Streaming Service 2026',
+  headline = city 
+    ? (lang === 'fr' 
+        ? `Meilleur IPTV Canada à ${city} — Diffusion Ultra HD & Anti-Freeze` 
+        : `Best Canada IPTV in ${city} — Ultra HD & Anti-Freeze Streaming`)
+    : (lang === 'fr'
+        ? 'Meilleur IPTV Canada — Sports en Direct, Nouvelles & Diffusion 4K'
+        : 'Best Canada IPTV — Premium Live Sports, News & 4K Streaming'),
+  subheadline = city
+    ? (lang === 'fr'
+        ? `Profitez du meilleur service IPTV Canada spécialement optimisé pour les résidents de ${city}. Regardez tous les matchs de hockey des Canadiens de Montréal (CH), les chaînes québécoises et le divertissement international sans aucune coupure.`
+        : `Experience the best Canada IPTV streaming service custom-routed for ${city} households. Stream every live hockey match, Canadian broadcast networks, and international entertainment with zero buffering and no restrictive cable contracts.`)
+    : (lang === 'fr'
+        ? 'Découvrez le service IPTV n°1 au Canada conçu pour les foyers québécois. Coupez le cordon avec les factures de câble excessives et profitez d\'une qualité 4K Ultra HD cristalline, du sport en direct et d\'un contenu bilingue sur tous vos écrans.'
+        : 'Experience the best Canada IPTV streaming service designed specifically for Canadian households. Cut the cord on expensive cable bills and unlock crystal-clear 4K Ultra HD streaming, live sports coverage, and bilingual entertainment across all your devices.')
+} = Astro.props;
+
+const isFr = lang === 'fr';
+---
+
+<section class="relative pt-8 pb-20 lg:pt-16 lg:pb-32 overflow-hidden">
+  <!-- Dynamic Glow Gradients -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-red-600/15 via-red-500/10 to-transparent rounded-full blur-[120px]"></div>
+    <div class="absolute -top-24 right-10 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-4xl mx-auto">
+      
+      <!-- Top Trust Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-red-500/30 text-slate-200 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md shadow-sm hover:border-red-500/50 transition-colors">
+        <span class="flex h-2 w-2 rounded-full bg-red-500 animate-ping"></span>
+        <Award class="w-4 h-4 text-red-400" />
+        <span>{badge}</span>
+      </div>
+
+      <!-- Main H1 Title (Keyword Targeted) -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+        <span class="text-white">{headline.split('—')[0]}</span>
+        {headline.includes('—') && (
+          <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-400 to-amber-300">
+            — {headline.split('—')[1]}
+          </span>
+        )}
+      </h1>
+
+      <!-- Opening Paragraph with Keyword Density Optimization -->
+      <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+        {subheadline}
+      </p>
+
+      <!-- Trust Badges Bar -->
+      <div class="flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs sm:text-sm text-slate-300 font-medium mb-10">
+        <span class="flex items-center gap-1.5 text-slate-200">
+          <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{isFr ? 'Disponibilité Serveur 99,99 %' : '99.99% Server Uptime'}</span>
+        </span>
+        <span class="flex items-center gap-1.5 text-slate-200">
+          <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{isFr ? 'Vraie 4K HDR & 60 IPS' : 'True 4K HDR & 60 FPS'}</span>
+        </span>
+        <span class="flex items-center gap-1.5 text-slate-200">
+          <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{isFr ? 'Zéro Contrat à Long Terme' : 'Zero Long-Term Contracts'}</span>
+        </span>
+        <span class="flex items-center gap-1.5 text-slate-200">
+          <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{isFr ? 'Virement Interac & Cartes' : 'Interac e-Transfer & Major Cards'}</span>
+        </span>
+      </div>
+
+      <!-- Action Buttons (High Conversion) -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+        <a 
+          href="#pricing" 
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-red-600 via-red-700 to-red-600 hover:from-red-500 hover:to-red-600 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-red-600/30 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3 border border-red-400/40"
+        >
+          <Sparkles class="w-5 h-5 text-yellow-300" />
+          <span>{isFr ? 'Démarrer Maintenant — dès 13 $ CAD' : 'Get Started Now — from $13 CAD'}</span>
+          <ArrowRight class="w-5 h-5" />
+        </a>
+
+        <a 
+          href={isFr ? "https://wa.me/18036582620?text=Bonjour,%20je%20souhaite%20demander%20un%20essai%20gratuit%20de%2024%20heures%20pour%20IPTV%20Canada." : "https://wa.me/18036582620?text=Hello,%20I%20would%20like%20to%20request%20a%20free%2024-hour%20trial%20for%20IPTV%20Canada"} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold text-base sm:text-lg transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2.5 backdrop-blur-md"
+        >
+          <Zap class="w-5 h-5 text-emerald-400" />
+          <span>{isFr ? 'Demander l\'Essai Gratuit 24h' : 'Request 24h Free Trial'}</span>
+        </a>
+      </div>
+
+      <!-- Interactive Glassmorphic Stream Dashboard Mockup -->
+      <div class="relative mx-auto max-w-5xl rounded-3xl p-3 sm:p-4 bg-gradient-to-b from-white/15 to-white/5 border border-white/10 shadow-2xl backdrop-blur-2xl">
+        <div class="rounded-2xl bg-[#0A0F1D] border border-white/5 overflow-hidden p-4 sm:p-6 text-left">
+          
+          <!-- Mock Header Bar -->
+          <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+              <span class="ml-3 text-xs text-slate-400 font-mono hidden sm:inline">
+                {isFr ? 'Nœud CDN Ultra-Basse Latence IPTV Canada • Montréal / Québec' : 'IPTV Canada Ultra-Low Latency CDN Node • Montreal / Toronto'}
+              </span>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 font-bold">
+                <Wifi class="w-3 h-3" /> {isFr ? '< 6 ms Latence' : '8.4 ms Latency'}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 font-bold">
+                4K UHD 60FPS
+              </span>
+            </div>
+          </div>
+
+          <!-- Cinematic Living Room Streaming Showcase Image -->
+          <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl mb-6 group">
+            <picture>
+              <source srcset="/images/canadian-iptv-hero.webp" type="image/webp" />
+              <img 
+                src="/images/canadian-iptv-hero.jpg" 
+                alt={isFr ? "Meilleur IPTV Canada diffusion 4K Ultra HD en direct des sports et de la télévision québécoise dans un salon moderne" : "Best Canada IPTV 4K Ultra HD streaming live Canadian sports and television in a modern living room"} 
+                width="1280" 
+                height="720" 
+                loading="eager" 
+                decoding="async" 
+                class="w-full h-auto object-cover max-h-[380px] sm:max-h-[460px] rounded-xl transform group-hover:scale-[1.01] transition-transform duration-500"
+              />
+            </picture>
+            <div class="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-900/85 backdrop-blur-md border border-white/10 flex items-center justify-between text-xs text-white">
+              <span class="font-bold flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                {isFr ? 'Diffusion en Direct 4K 60 IPS · Anti-Freeze™ 9.2 Actif' : 'Live 4K 60FPS Broadcast · Anti-Freeze™ 9.2 Active'}
+              </span>
+              <span class="text-emerald-400 font-mono font-bold">{isFr ? '< 4ms Latence CDN' : '< 4ms CDN Latency'}</span>
+            </div>
+          </div>
+
+          <!-- Mock Broadcast Content Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            <!-- Channel Card 1: Hockey / Sports -->
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-red-500/40 transition-colors">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-red-400 uppercase tracking-wider">{isFr ? 'Action LNH en Direct' : 'Live NHL Action'}</span>
+                <span class="text-[10px] bg-red-600 text-white font-extrabold px-1.5 py-0.5 rounded">{isFr ? 'EN DIRECT' : 'LIVE'}</span>
+              </div>
+              <p class="font-bold text-sm text-white mb-1">{isFr ? 'Canadiens vs Maple Leafs • Classique Canadienne' : 'Toronto vs Montreal • Canadian Classic'}</p>
+              <p class="text-xs text-slate-400 mb-3">{isFr ? 'Flux Direct • Pistes Audio Français (RDS/TVA Sports) et Anglais' : 'Live Feed • English & French Audio Feeds Available'}</p>
+              <div class="w-full bg-slate-800 rounded-full h-1.5">
+                <div class="bg-red-500 h-1.5 rounded-full w-3/4"></div>
+              </div>
+            </div>
+
+            <!-- Channel Card 2: Canadian News & Broadcast -->
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-blue-500/40 transition-colors">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">{isFr ? 'Nouvelles du Québec' : 'Coast-to-Coast News'}</span>
+                <span class="text-[10px] bg-blue-600 text-white font-extrabold px-1.5 py-0.5 rounded">1080p FHD</span>
+              </div>
+              <p class="font-bold text-sm text-white mb-1">{isFr ? 'Grands Bulletins Québécois & Séries' : 'Canadian Primetime News & Documentaries'}</p>
+              <p class="text-xs text-slate-400 mb-3">{isFr ? 'TVA, ICI Radio-Canada Télé, Noovo & Télé-Québec' : 'National & Provincial Live Broadcast Lineups'}</p>
+              <div class="w-full bg-slate-800 rounded-full h-1.5">
+                <div class="bg-blue-500 h-1.5 rounded-full w-5/6"></div>
+              </div>
+            </div>
+
+            <!-- Channel Card 3: International & Cricket / Sports -->
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500/40 transition-colors">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">{isFr ? 'Sports Internationaux & Mondiaux' : 'Global & Cricket Hub'}</span>
+                <span class="text-[10px] bg-emerald-600 text-white font-extrabold px-1.5 py-0.5 rounded">4K HDR</span>
+              </div>
+              <p class="font-bold text-sm text-white mb-1">{isFr ? 'Ligue des Champions, F1 & Événements Mondiaux' : 'IPL & International World Tournament Feeds'}</p>
+              <p class="text-xs text-slate-400 mb-3">{isFr ? 'Chaînes Européennes, Françaises & Internationales' : 'South Asian, European & Worldwide Streams'}</p>
+              <div class="w-full bg-slate-800 rounded-full h-1.5">
+                <div class="bg-emerald-500 h-1.5 rounded-full w-full"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Status Banner -->
+          <div class="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+            <span class="flex items-center gap-1.5">
+              <ShieldCheck class="w-4 h-4 text-emerald-400" />
+              <span>{isFr ? 'Moteur Anti-Freeze™ 9.2 Actif • Tunnel Anti-Bridage FAI' : 'Anti-Freeze™ 9.2 Engine Active • Anti-ISP Throttling Tunnel'}</span>
+            </span>
+            <span class="text-slate-300 font-semibold">
+              {isFr ? 'Compatible Firestick, Smart TV, Apple TV, Android, Mag & Windows' : 'Compatible with Firestick, Smart TV, Apple TV, Android, Mag & Windows'}
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,156 @@
+---
+import { HelpCircle, ChevronDown, MessageSquare, ShieldCheck, Sparkles } from 'lucide-astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = 'Frequently Asked Questions — IPTV Canada',
+  subtitle = 'Find direct, transparent answers regarding Canadian streaming legality, sports coverage, Interac payments, device setup, and our 24-hour refund policy.'
+} = Astro.props;
+
+const faqs = [
+  {
+    question: 'What is IPTV Canada and is it legal under CRTC guidelines?',
+    answer: 'IPTV (Internet Protocol Television) delivers live television and video-on-demand over your high-speed Canadian home internet connection (such as Bell, Rogers, Telus, Shaw, or Vidéotron) rather than through legacy coaxial cable or satellite dishes. IPTV Canada operates utilizing compliant, enterprise-grade streaming technology and secure content relay systems adhering to Canadian telecommunication standards. There are no proprietary boxes or long-term contracts required, allowing Canadian cord-cutters to stream television freely and affordably.'
+  },
+  {
+    question: 'What live Canadian sports and hockey coverage is included?',
+    answer: 'Our service includes complete live Canadian and North American sports coverage. You can watch every regular season and playoff game of the NHL (Toronto Maple Leafs, Montreal Canadiens, Edmonton Oilers, Vancouver Canucks, Calgary Flames, Ottawa Senators, Winnipeg Jets) with regional feeds so you never encounter regional blackouts. In addition, we provide full live coverage for CFL Football, NBA Basketball (Toronto Raptors), MLS Soccer, MLB Baseball (Blue Jays), and complete international Cricket tournaments (IPL, ICC World Cup) favored in Brampton and across Canada.'
+  },
+  {
+    question: 'Are French Canadian channels for Quebec included in the subscription?',
+    answer: 'Yes, absolutely. Canada is a bilingual nation and IPTV Canada provides comprehensive coverage for both English and French-speaking households. Subscribers gain full access to prominent French-language channels including TVA, Radio-Canada (SRC), RDS, RDS2, TVA Sports, Noovo, Canal Vie, and Tou.TV. You can watch French-language news, local series, and Montreal Canadiens hockey broadcasts in French without having to buy expensive supplemental language packages.'
+  },
+  {
+    question: 'What is your refund policy?',
+    answer: 'We provide a strict 24-Hour Satisfaction Guarantee for all new subscriptions. If you encounter any technical issues or find that our service does not meet your expectations within the first 24 hours of receiving your activation credentials, simply contact our support team via WhatsApp or email (support@castvera.com) for a prompt, hassle-free resolution or full refund. After the 24-hour initial window, all sales become final.'
+  },
+  {
+    question: 'How can I pay using Interac e-Transfer in Canada?',
+    answer: 'Interac e-Transfer is Canada’s most secure and popular payment method, used by over 98% of Canadian bank account holders. When selecting your plan, choose the Interac e-Transfer option or message our team directly on WhatsApp (+1 803 658 2620). You will be given the official recipient email address to send your CAD payment via your online banking app. Credentials are dispatched immediately upon payment confirmation.'
+  },
+  {
+    question: 'Which devices and apps work with IPTV Canada?',
+    answer: 'IPTV Canada is compatible with virtually every modern streaming hardware device: Amazon Firestick (all models), Smart TVs (Samsung Tizen, LG webOS, Android TV), Android TV Boxes (Nvidia Shield, Chromecast with Google TV), Apple TV, iPhone, iPad, Windows PC, and Mac. We provide straightforward setup instructions for top-rated, free IPTV players including TiviMate, IPTV Smarters Pro, and IBO Player.'
+  },
+  {
+    question: 'How fast will I receive my activation credentials?',
+    answer: 'Most subscriptions are activated instantaneously. Upon completing your order, your M3U playlist link, Xtream Codes credentials (server URL, username, password), and visual setup guide will arrive in your email and WhatsApp within 5 to 15 minutes. Our Canadian support specialists are on standby 7 days a week to ensure you get up and running smoothly.'
+  },
+  {
+    question: 'Do I need a VPN to stream IPTV in Canada?',
+    answer: 'In most cases, a VPN is not necessary because our Anti-Freeze™ 9.2 server network utilizes encrypted SSL/TLS data tunnels that bypass Canadian ISP throttling (such as Bell and Rogers evening speed constraints). However, if you already have a VPN service or prefer extra privacy, our streams are 100% compatible with all leading VPN protocols without causing disconnections.'
+  },
+  {
+    question: 'Can I use my subscription across different devices in my home?',
+    answer: 'Yes! You can install and access your IPTV Canada subscription across all compatible screens in your household, including your Amazon Firestick, living room Smart TV, bedroom Android TV, tablet, and smartphone. You enjoy seamless device flexibility without paying expensive monthly equipment rental fees.'
+  },
+  {
+    question: 'Why is IPTV Canada superior to traditional Canadian cable companies?',
+    answer: 'Traditional Canadian cable providers like Rogers, Bell, and Vidéotron charge between $120 and $180 per month, lock you into multi-year contracts, tack on hardware rental fees ($15/box/month), and force you to purchase bloated bundles just to get one or two sports channels. IPTV Canada costs from just $13 CAD per month with zero contracts, zero hardware rental, true 4K quality, and complete sports and bilingual coverage.'
+  }
+];
+
+// JSON-LD Schema Markup for FAQ Rich Snippets (Exact H3 Match)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<section id="faq" class="py-20 lg:py-28 relative overflow-hidden bg-[#07090E]">
+  <!-- Glow elements -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-1/3 right-1/4 w-[600px] h-[300px] bg-red-600/10 rounded-full blur-[160px]"></div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+        <HelpCircle class="w-3.5 h-3.5" />
+        <span>Got Questions? We Have Answers</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+        {title}
+      </h2>
+
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- FAQ Accordion Container -->
+    <div class="space-y-4">
+      {faqs.map((item, index) => (
+        <details 
+          class="group rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-red-500/40 transition-colors duration-200 overflow-hidden backdrop-blur-xl"
+          open={index === 0}
+        >
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer list-none select-none">
+            <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-red-400 transition-colors pr-4 flex items-start gap-3">
+              <span class="text-red-500 font-mono text-sm shrink-0 mt-0.5 font-black">
+                {String(index + 1).padStart(2, '0')}.
+              </span>
+              <span>{item.question}</span>
+            </h3>
+            <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:bg-red-600/20 transition-all shrink-0">
+              <ChevronDown class="w-4 h-4 transition-transform duration-300 group-open:rotate-180" />
+            </div>
+          </summary>
+          
+          <div class="px-5 sm:px-6 pb-6 pt-1 text-slate-300 text-xs sm:text-sm leading-relaxed border-t border-white/5">
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <!-- Still Have Questions CTA Banner -->
+    <div class="mt-14 p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <h4 class="text-lg font-bold text-white mb-1">
+          Have a Specific Canadian Streaming Question?
+        </h4>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Our Canadian support team answers within 5 minutes on WhatsApp. No bots, only real technicians.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a 
+          href="https://wa.me/18036582620?text=Hello,%20I%20have%20a%20question%20about%20IPTV%20Canada" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md flex items-center gap-2"
+        >
+          <MessageSquare class="w-4 h-4" />
+          <span>WhatsApp Chat (+1 803 658 2620)</span>
+        </a>
+        <a 
+          href="/contact" 
+          class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold border border-white/10 transition-colors"
+        >
+          Contact Page
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Injected FAQPage JSON-LD Structured Data for Google Rich Snippets -->
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <!-- Screen Gradients -->
+    <linearGradient id="rinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="40%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0A0F1D" />
+    </linearGradient>
+
+    <radialGradient id="iceRink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626" />
+      <stop offset="100%" stop-color="#991B1B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Player Frame & Screen Glass -->
+  <rect width="800" height="450" rx="20" fill="url(#rinkGrad)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+  <rect width="800" height="450" rx="20" fill="url(#iceRink)" />
+
+  <!-- Rink Center Ice Circle Graphic (Stylized) -->
+  <g opacity="0.2" transform="translate(400, 225)">
+    <circle r="90" fill="none" stroke="#DC2626" stroke-width="3" />
+    <circle r="8" fill="#DC2626" />
+    <line x1="-380" y1="0" x2="380" y2="0" stroke="#DC2626" stroke-width="2" />
+  </g>
+
+  <!-- Top Live Overlay Strip -->
+  <g transform="translate(30, 30)">
+    <!-- LIVE Status Badge -->
+    <rect width="70" height="28" rx="6" fill="#DC2626" />
+    <circle cx="16" cy="14" r="4" fill="#FFFFFF" />
+    <text x="28" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="900" fill="#FFFFFF" letter-spacing="1">LIVE</text>
+
+    <!-- 4K 60FPS Badge -->
+    <g transform="translate(80, 0)">
+      <rect width="110" height="28" rx="6" fill="#0A0F1D" fill-opacity="0.8" stroke="#FFFFFF" stroke-opacity="0.15" />
+      <text x="12" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#60A5FA">4K ULTRA HD · 60FPS</text>
+    </g>
+
+    <!-- Edge Server Latency Badge -->
+    <g transform="translate(200, 0)">
+      <rect width="105" height="28" rx="6" fill="#0A0F1D" fill-opacity="0.8" stroke="#10B981" stroke-opacity="0.4" />
+      <circle cx="14" cy="14" r="3.5" fill="#10B981" />
+      <text x="24" y="18" font-family="monospace" font-size="11" font-weight="700" fill="#34D399">&lt; 4ms ping</text>
+    </g>
+
+    <!-- Anti-Freeze Active Badge -->
+    <g transform="translate(315, 0)">
+      <rect width="125" height="28" rx="6" fill="#0A0F1D" fill-opacity="0.8" stroke="#38BDF8" stroke-opacity="0.3" />
+      <text x="10" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#38BDF8">🛡️ Anti-Freeze™ 9.2</text>
+    </g>
+  </g>
+
+  <!-- Audio Track Selector in Top Right (Bilingual EN / FR) -->
+  <g transform="translate(620, 30)">
+    <rect width="150" height="28" rx="6" fill="#0A0F1D" fill-opacity="0.8" stroke="#FFFFFF" stroke-opacity="0.15" />
+    <rect x="2" y="2" width="70" height="24" rx="4" fill="#DC2626" />
+    <text x="20" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">EN</text>
+    <text x="96" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#94A3B8">FR</text>
+  </g>
+
+  <!-- Live Canadian Hockey Scoreboard Overlay (Center) -->
+  <g transform="translate(250, 160)">
+    <!-- Main Scoreboard Box -->
+    <rect width="300" height="110" rx="16" fill="#0A0F1D" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1.5" />
+    
+    <!-- Top League & Time Header -->
+    <rect width="300" height="30" rx="16" fill="#FFFFFF" fill-opacity="0.05" />
+    <text x="20" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#EF4444" letter-spacing="1">CANADIAN RIVALRY NIGHT</text>
+    <text x="220" y="20" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">3rd · 04:18</text>
+
+    <!-- Team 1: Toronto -->
+    <g transform="translate(20, 48)">
+      <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">TOR</text>
+      <text y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Toronto</text>
+      <text x="80" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">3</text>
+    </g>
+
+    <!-- VS Divider -->
+    <text x="142" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#64748B">-</text>
+
+    <!-- Team 2: Montreal -->
+    <g transform="translate(180, 48)">
+      <text font-family="-apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">2</text>
+      <text x="50" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">MTL</text>
+      <text x="50" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Montréal</text>
+    </g>
+  </g>
+
+  <!-- Bottom Player Controls Bar -->
+  <g transform="translate(30, 380)">
+    <rect width="740" height="44" rx="12" fill="#0A0F1D" fill-opacity="0.9" stroke="#FFFFFF" stroke-opacity="0.1" />
+
+    <!-- Play Icon -->
+    <polygon points="26,16 38,22 26,28" fill="#FFFFFF" />
+
+    <!-- Volume Icon / Bar -->
+    <g transform="translate(60, 22)">
+      <path d="M0 -6 L4 -6 L8 -10 L8 10 L4 6 L0 6 Z" fill="#94A3B8" />
+      <rect x="14" y="-3" width="50" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.2" />
+      <rect x="14" y="-3" width="36" height="6" rx="3" fill="#DC2626" />
+    </g>
+
+    <!-- Stream Title -->
+    <text x="150" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#CBD5E1">
+      Maple Leafs at Canadiens · <tspan fill="#EF4444">4K 60FPS Direct Feed</tspan>
+    </text>
+
+    <!-- Bitrate & Quality Indicator -->
+    <g transform="translate(600, 14)">
+      <rect width="115" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.06" />
+      <text x="12" y="14" font-family="monospace" font-size="10" font-weight="700" fill="#34D399">22.4 Mbps HEVC</text>
+    </g>
+  </g>
+</svg>

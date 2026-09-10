@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { ShieldCheck, Clock, AlertTriangle, CheckCircle2, ChevronRight, MessageSquare, Mail, RefreshCw } from 'lucide-astro';
+
+const title = "Refund Policy — IPTV Canada | Strict 24-Hour Money-Back Guarantee";
+const description = "Review IPTV Canada's official refund terms. Every new Canadian subscription includes a strict 24-hour evaluation window and full satisfaction guarantee.";
+const canonicalUrl = "https://iptvcanada.online/refund";
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <StickyHeader />
+
+  <main class="py-16 sm:py-24 bg-[#07090E] relative overflow-hidden flex-1">
+    <!-- Glow Backdrop -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-red-600/10 rounded-full blur-[160px]"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <ChevronRight class="w-3.5 h-3.5" />
+        <span class="text-red-400 font-semibold">Refund Policy</span>
+      </nav>
+
+      <!-- Page Header -->
+      <div class="mb-12 pb-8 border-b border-white/10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <Clock class="w-3.5 h-3.5" />
+          <span>Strict 24-Hour Evaluation Window</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Refund Policy
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Last Updated: <strong>September 2026</strong> • Clear, transparent rules for all Canadian subscribers
+        </p>
+      </div>
+
+      <!-- Critical 24-Hour Policy Alert Callout -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-red-950/50 via-slate-900 to-slate-900 border-2 border-red-500/50 shadow-2xl mb-12">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-red-600/20 border border-red-500/30 flex items-center justify-center text-red-500 shrink-0">
+            <AlertTriangle class="w-6 h-6" />
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white mb-2">
+              Mandatory Notice: Strict 24-Hour Refund Window Only
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              At IPTV Canada, we stand behind the stability and 4K quality of our servers. Every new customer is granted a <strong>strict 24-hour money-back satisfaction guarantee</strong> beginning from the exact timestamp your activation credentials are dispatched. If our service fails to meet your expectations or cannot be configured on your device within those first 24 hours, you are entitled to a 100% full refund.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Policy Details -->
+      <div class="space-y-10 text-slate-300 text-sm sm:text-base leading-relaxed">
+        
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            1. Eligibility Requirements for a Full Refund
+          </h2>
+          <p>
+            To receive a full refund under our 24-Hour Satisfaction Guarantee, you must satisfy the following conditions:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li><strong>Submission within 24 Hours:</strong> Your formal refund request must be received by our team within <strong>24 hours</strong> of your welcome email timestamp.</li>
+            <li><strong>Account Verification:</strong> You must supply the email address used during purchase and the payment transaction confirmation (Interac e-Transfer reference or invoice ID).</li>
+            <li><strong>Initial Support Consultation:</strong> You allow our Canadian technical support team an opportunity to troubleshoot basic application settings or suggest an optimized player (such as TiviMate or IPTV Smarters) before cancellation.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            2. Situations Not Eligible for Refund
+          </h2>
+          <p>
+            Due to the real-time server provisioning costs incurred upon activation, refunds cannot be granted under the following circumstances:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li><strong>Requests made after 24 hours:</strong> After 24 hours have elapsed, all sales are permanent and final.</li>
+            <li><strong>Customer internet limitations:</strong> Issues stemming from local ISP outages, defective Wi-Fi routers, or download speeds below 15 Mbps are outside our control.</li>
+            <li><strong>Credential sharing violations:</strong> Distributing or reselling credentials outside your primary household or unauthorized commercial re-streaming.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            3. How to Request Your Refund Step-by-Step
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 font-bold text-white text-sm mb-2">
+                  <MessageSquare class="w-4 h-4 text-emerald-400" />
+                  <span>Option A: WhatsApp (Fastest)</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-4">
+                  Send a message to our live support line at <strong>+1 (803) 658-2620</strong> with the text: <em>"Refund Request within 24 Hours"</em> and your account email.
+                </p>
+              </div>
+              <a 
+                href="https://wa.me/18036582620?text=Hello,%20I%20am%20requesting%20a%20refund%20within%20my%20initial%2024-hour%20window.%20My%20email%20is:" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="w-full py-2.5 px-4 rounded-xl bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold text-center hover:bg-emerald-600/30 transition-colors"
+              >
+                Open WhatsApp Support →
+              </a>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 font-bold text-white text-sm mb-2">
+                  <Mail class="w-4 h-4 text-red-400" />
+                  <span>Option B: Email Support</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-4">
+                  Email both <strong>support@castvera.com</strong> and <strong>contact@iptvcanada.online</strong> with your transaction receipt number and reason for cancellation.
+                </p>
+              </div>
+              <a 
+                href="mailto:support@castvera.com?subject=IPTV%20Canada%2024h%20Refund%20Request" 
+                class="w-full py-2.5 px-4 rounded-xl bg-white/10 text-white border border-white/10 text-xs font-bold text-center hover:bg-white/15 transition-colors"
+              >
+                Send Email to Support →
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            4. Refund Processing Timeframes
+          </h2>
+          <p>
+            Once verified and authorized by our billing desk:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li><strong>Interac e-Transfer refunds:</strong> Returned via Interac e-Transfer back to your Canadian bank account within <strong>24 to 48 business hours</strong>.</li>
+            <li><strong>Credit Card payments:</strong> Reversals are initiated immediately; financial institutions typically post the funds back to your statement within <strong>3 to 5 business days</strong>.</li>
+            <li><strong>Cryptocurrency transactions:</strong> Reimbursed to your provided wallet address (minus nominal network gas fees).</li>
+          </ul>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

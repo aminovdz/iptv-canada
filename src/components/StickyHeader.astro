@@ -1,0 +1,254 @@
+---
+import { Menu, X, Play, Globe, MessageSquare, ShieldCheck, Sparkles, ChevronDown } from 'lucide-astro';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
+
+const navLinks = [
+  { name: isFr ? 'Fonctionnalités' : 'Features', href: '/#features' },
+  { name: isFr ? 'Tarifs' : 'Pricing', href: '#pricing' },
+  { name: isFr ? 'Appareils' : 'Devices', href: '#devices' },
+  { name: isFr ? 'Villes' : 'Cities', href: '#cities' },
+  { name: isFr ? 'Comparatif' : 'Compare', href: '/compare/iptv-canada-vs-competitors' },
+  { name: isFr ? 'Guides' : 'Guides', href: '/guides' },
+  { name: isFr ? 'Contact' : 'Contact', href: '/contact' }
+];
+
+const cityLinks = [
+  { name: 'Toronto', href: '/locations/toronto' },
+  { name: 'Vancouver', href: '/locations/vancouver' },
+  { name: isFr ? 'Montréal (QC)' : 'Montreal (QC)', href: '/locations/montreal' },
+  { name: 'Calgary', href: '/locations/calgary' },
+  { name: 'Ottawa', href: '/locations/ottawa' },
+  { name: 'Brampton', href: '/locations/brampton' },
+  { name: isFr ? 'Ville de Québec' : 'Quebec City', href: '/locations/quebec' }
+];
+---
+
+<header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#0A0F1D]/90 border-b border-white/10 transition-all duration-300" id="main-header">
+  <!-- Top Micro Notice Bar for Trust -->
+  <div class="bg-gradient-to-r from-red-600/90 via-red-700 to-slate-900 text-white text-xs font-medium py-1.5 px-4 text-center border-b border-red-500/20">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <span class="flex items-center gap-1.5 mx-auto md:mx-0">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>🍁 <strong>{isFr ? 'Serveurs Optimisés pour le Québec & Canada :' : 'Canada-Optimized Servers Active:'}</strong> {isFr ? 'Zéro coupure sur la LNH, LCF et nouvelles québécoises' : 'Zero Freezing on Live NHL, CFL, & Local News'}</span>
+      </span>
+      <div class="hidden md:flex items-center gap-4 text-[11px] text-slate-200">
+        <span class="flex items-center gap-1"><ShieldCheck class="w-3.5 h-3.5 text-emerald-400" /> {isFr ? 'Sans Contrat Ni Frais Cachés' : 'Zero Contracts & No Hidden Fees'}</span>
+        <span>|</span>
+        <a href="https://wa.me/18036582620" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1">
+          <MessageSquare class="w-3 h-3 text-emerald-400" /> {isFr ? 'Soutien WhatsApp Disponible' : 'WhatsApp Support Available'}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-3 group" aria-label="IPTV Canada Homepage">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center text-white shadow-lg shadow-red-600/30 group-hover:scale-105 transition-transform duration-200 border border-red-400/30">
+          <!-- Stylized Maple Leaf + Play Mark -->
+          <svg class="w-6 h-6 fill-white" viewBox="0 0 24 24">
+            <path d="M12 2L13.5 6.5L18 5L16.5 9.5L21 11L17.5 14L20 18L15 16.5L12 22L9 16.5L4 18L6.5 14L3 11L7.5 9.5L6 5L10.5 6.5L12 2Z"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold text-2xl tracking-tight text-white flex items-center">
+            IPTV<span class="text-red-500 ml-1">CANADA</span>
+          </span>
+          <span class="text-[10px] text-slate-400 tracking-wider uppercase font-semibold">{isFr ? 'Diffusion Premium' : 'Premium Streaming'}</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Main Navigation">
+        {navLinks.map((link) => (
+          (link.name === 'Cities' || link.name === 'Villes') ? (
+            <div class="relative group">
+              <button 
+                type="button"
+                class="text-slate-300 hover:text-white px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1 group-hover:bg-white/5"
+                aria-expanded="false"
+              >
+                <span>{link.name}</span>
+                <ChevronDown class="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
+              </button>
+              <div class="absolute left-0 mt-1 w-48 rounded-xl bg-[#0E1326] border border-white/10 shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 backdrop-blur-xl">
+                {cityLinks.map((city) => (
+                  <a 
+                    href={city.href} 
+                    class="block px-4 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-red-600/20 transition-colors"
+                  >
+                    IPTV {city.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a 
+              href={link.href} 
+              class="text-slate-300 hover:text-white px-3 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/5"
+            >
+              {link.name}
+            </a>
+          )
+        ))}
+      </nav>
+
+      <!-- Desktop Right CTAs & Language Switcher -->
+      <div class="hidden lg:flex items-center gap-3">
+        <!-- Language Switcher Anchor -->
+        <a 
+          href={isFr ? "/" : "/locations/quebec"} 
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-xs text-slate-300 hover:text-white hover:border-red-500/40 transition-colors"
+          title={isFr ? "Switch to English version" : "Consultez notre offre IPTV pour le Québec en Français"}
+        >
+          <Globe class="w-3.5 h-3.5 text-red-400" />
+          <span class="font-semibold">{isFr ? 'EN (CA)' : 'FR (QC)'}</span>
+        </a>
+
+        <!-- WhatsApp Quick Chat -->
+        <a 
+          href={isFr ? "https://wa.me/18036582620?text=Bonjour,%20je%20souhaite%20des%20renseignements%20sur%20IPTV%20Canada" : "https://wa.me/18036582620"} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition-all hover:scale-105"
+          aria-label={isFr ? "Clavardage direct sur WhatsApp" : "Direct WhatsApp Consultation"}
+        >
+          <MessageSquare class="w-3.5 h-3.5 fill-current" />
+          <span>{isFr ? 'Clavardage' : 'Live Chat'}</span>
+        </a>
+
+        <!-- Primary Conversion Button -->
+        <a 
+          href="#pricing" 
+          class="relative group overflow-hidden rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-5 py-2.5 text-sm font-bold shadow-lg shadow-red-600/30 transition-all duration-200 hover:scale-105 flex items-center gap-2 border border-red-400/40"
+        >
+          <Sparkles class="w-4 h-4 text-yellow-300 animate-pulse" />
+          <span>{isFr ? 'Démarrer (dès 13 $ CAD)' : 'Get Started (from $13)'}</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Hamburger Button -->
+      <div class="lg:hidden flex items-center gap-2">
+        <a 
+          href="#pricing"
+          class="bg-red-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-md hover:bg-red-500"
+        >
+          {isFr ? 'Forfaits' : 'Plans'}
+        </a>
+        <button 
+          id="mobile-menu-btn" 
+          type="button"
+          aria-label={isFr ? "Ouvrir le menu de navigation" : "Open Navigation Menu"}
+          aria-expanded="false" 
+          class="p-2.5 rounded-xl bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/10 transition-colors focus:outline-none"
+        >
+          <Menu class="w-6 h-6" id="menu-icon-open" />
+          <X class="w-6 h-6 hidden" id="menu-icon-close" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Collapsible Menu -->
+  <div 
+    id="mobile-menu" 
+    class="hidden lg:hidden bg-[#0A0F1D]/98 border-t border-white/10 shadow-2xl backdrop-blur-2xl transition-all duration-300 max-h-[85vh] overflow-y-auto"
+  >
+    <div class="px-4 pt-4 pb-6 space-y-3">
+      {navLinks.map((link) => (
+        <a 
+          href={link.href} 
+          class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+        >
+          {link.name}
+        </a>
+      ))}
+
+      <!-- Cities Accordion / Sublinks on Mobile -->
+      <div class="pt-2 border-t border-white/10">
+        <span class="text-xs uppercase tracking-wider text-slate-400 font-bold px-3 block mb-2">{isFr ? 'Villes Canadiennes & Québécoises' : 'Local Canadian Cities'}</span>
+        <div class="grid grid-cols-2 gap-1.5 px-1">
+          {cityLinks.map((city) => (
+            <a 
+              href={city.href}
+              class="px-2.5 py-1.5 rounded-lg bg-white/5 text-xs text-slate-300 hover:text-white hover:bg-red-600/20"
+            >
+              IPTV {city.name}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-col gap-2.5">
+        <a 
+          href={isFr ? "/" : "/locations/quebec"}
+          class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-200"
+        >
+          <Globe class="w-4 h-4 text-red-400" />
+          <span>{isFr ? 'English Version (Canada)' : 'Version Française (Québec)'}</span>
+        </a>
+        <a 
+          href={isFr ? "https://wa.me/18036582620?text=Bonjour,%20je%20souhaite%20des%20renseignements%20sur%20IPTV%20Canada" : "https://wa.me/18036582620"} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 font-bold text-sm"
+        >
+          <MessageSquare class="w-4 h-4" />
+          <span>{isFr ? 'Clavarder sur WhatsApp (+1 803 658 2620)' : 'Chat on WhatsApp (+1 803 658 2620)'}</span>
+        </a>
+        <a 
+          href="#pricing" 
+          class="block w-full text-center py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-base shadow-lg shadow-red-600/30"
+        >
+          {isFr ? 'Voir les Forfaits (dès 13 $ CAD)' : 'View Canadian Plans (from $13 CAD)'}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('main-header');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  // Header elevation shadow on scroll
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header?.classList.add('shadow-xl', 'bg-[#0A0F1D]/95');
+    } else {
+      header?.classList.remove('shadow-xl');
+    }
+  });
+
+  // Mobile menu toggle
+  mobileBtn?.addEventListener('click', () => {
+    const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+    mobileBtn.setAttribute('aria-expanded', (!isExpanded).toString());
+    mobileMenu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+
+  // Close menu on link click
+  const mobileLinks = mobileMenu?.querySelectorAll('a');
+  mobileLinks?.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+      mobileBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

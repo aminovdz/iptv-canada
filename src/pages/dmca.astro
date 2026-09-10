@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { ShieldCheck, FileCheck, ChevronRight, Mail, AlertCircle } from 'lucide-astro';
+
+const title = "DMCA & Copyright Notice — IPTV Canada | Intellectual Property Policy";
+const description = "Learn about IPTV Canada's copyright compliance, adherence to the Canadian Copyright Modernization Act, and how to submit intellectual property notices.";
+const canonicalUrl = "https://iptvcanada.online/dmca";
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <StickyHeader />
+
+  <main class="py-16 sm:py-24 bg-[#07090E] relative overflow-hidden flex-1">
+    <!-- Glow Backdrop -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-red-600/10 rounded-full blur-[160px]"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <ChevronRight class="w-3.5 h-3.5" />
+        <span class="text-red-400 font-semibold">DMCA & Copyright</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="mb-12 pb-8 border-b border-white/10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <ShieldCheck class="w-3.5 h-3.5" />
+          <span>Canadian Copyright Act Compliance</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          DMCA & Copyright Compliance
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Last Reviewed: <strong>September 2026</strong> • Fully compliant with the Canadian Notice and Notice Regime
+        </p>
+      </div>
+
+      <!-- DMCA Body -->
+      <div class="space-y-10 text-slate-300 text-sm sm:text-base leading-relaxed">
+        
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
+          <FileCheck class="w-6 h-6 text-red-400 shrink-0 mt-1" />
+          <div>
+            <h2 class="text-base font-bold text-white mb-1">Our Intellectual Property Standard</h2>
+            <p class="text-xs sm:text-sm text-slate-300">
+              IPTV Canada respects the intellectual property rights of broadcasters, studios, and creators worldwide. We operate within the provisions of the Digital Millennium Copyright Act (DMCA) and Canada's Copyright Modernization Act (Notice and Notice Regime).
+            </p>
+          </div>
+        </div>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            1. Intermediary Telecommunications Status
+          </h2>
+          <p>
+            IPTV Canada does <strong>not</strong> maintain physical broadcasting transmission towers, nor do we host, store, or upload media files, video files, or copyrighted broadcasts on servers owned or controlled by IPTV Canada. 
+          </p>
+          <p>
+            Our technology functions strictly as a conduit routing service and index locator, allowing consumers to interface their third-party client media software with remote streaming endpoints across public internet backbones.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            2. Notice and Notice Regime Compliance (Canada)
+          </h2>
+          <p>
+            Under Section 41.25 of the Canadian Copyright Act, copyright owners who suspect unauthorized dissemination of their work may submit a formal notification to designated internet service intermediaries. IPTV Canada processes all formal legal inquiries expeditiously.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            3. Requirements for Filing an Infringement Notice
+          </h2>
+          <p>
+            To enable our compliance desk to take immediate investigative action, a notice must include:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-slate-400 pl-2">
+            <li>Physical or electronic signature of the authorized copyright holder or authorized representative.</li>
+            <li>Identification of the copyrighted work claimed to have been infringed.</li>
+            <li>Specific URL or data feed identifier alleged to be transmitting the content.</li>
+            <li>Direct contact details of the complaining party (name, physical address, telephone number, and email address).</li>
+            <li>A good-faith statement that use of the material is not authorized by the copyright owner, its agent, or the law.</li>
+            <li>A declaration under penalty of perjury that the information provided in the notice is accurate.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4 pt-6 border-t border-white/10">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2 border-l-2 border-red-500 pl-3">
+            4. Designated Copyright Agent Contact
+          </h2>
+          <p>
+            All formal intellectual property inquiries and infringement notices must be directed to our dedicated legal desk:
+          </p>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs sm:text-sm font-mono text-slate-300">
+            <p><strong>Designated Agent:</strong> Legal & Copyright Officer</p>
+            <p><strong>Primary Legal Intake:</strong> support@castvera.com</p>
+            <p><strong>Administrative Desk:</strong> contact@iptvcanada.online</p>
+            <p><strong>Customer Operations Line:</strong> +1 (803) 658-2620</p>
+          </div>
+          <p class="text-xs text-slate-500">
+            Upon receipt of a valid notice complying with statutory guidelines, our engineering department will disable or restrict access to the offending stream identifier within 24–48 business hours.
+          </p>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

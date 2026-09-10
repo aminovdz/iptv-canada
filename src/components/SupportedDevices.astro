@@ -1,0 +1,226 @@
+---
+import { Tv, Smartphone, Laptop, MonitorPlay, Wifi, ShieldCheck, CheckCircle2, MessageSquare, Download } from 'lucide-astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  lang?: string;
+}
+
+const {
+  lang = 'en',
+  title = lang === 'fr'
+    ? 'Visionnez sur N\'importe Quel Appareil — 100 % Compatible'
+    : 'Watch on Any Device — 100% Hardware Compatibility',
+  subtitle = lang === 'fr'
+    ? 'Dites adieu aux frais de location de récepteurs à plus de 15 $/mois. IPTV Canada fonctionne avec tous les écrans que vous possédez déjà.'
+    : 'Say goodbye to renting bulky cable boxes for $15/month each. IPTV Canada works seamlessly with the devices you already own.'
+} = Astro.props;
+
+const isFr = lang === 'fr';
+
+const deviceCategories = isFr ? [
+  {
+    icon: Tv,
+    name: 'Amazon Fire TV & Firestick',
+    badge: 'Le Plus Populaire au Québec',
+    models: 'Fire TV Stick 4K, 4K Max, Fire TV Cube, Téléviseurs Fire Edition',
+    apps: ['TiviMate', 'IPTV Smarters Pro', 'IBO Player', 'XCIPTV'],
+    setupTime: '3 Minutes'
+  },
+  {
+    icon: MonitorPlay,
+    name: 'Téléviseurs Intelligents (Samsung, LG, Sony)',
+    badge: 'Applications Directes',
+    models: 'Samsung Tizen (2018+), LG webOS (2018+), Sony Bravia, Hisense & TCL',
+    apps: ['IBO Player', 'Hot Player', 'Smart IPTV', 'Nanomid'],
+    setupTime: '4 Minutes'
+  },
+  {
+    icon: Tv,
+    name: 'Boîtiers Android TV & Boîtes Multimédia',
+    badge: 'Ultra HD 4K 60 IPS',
+    models: 'Nvidia Shield TV, Chromecast avec Google TV, Xiaomi Mi Box, MAG & Formuler',
+    apps: ['TiviMate IPTV', 'Televizo', 'OTT Navigator', 'Sparkle TV'],
+    setupTime: '2 Minutes'
+  },
+  {
+    icon: Smartphone,
+    name: 'Apple TV, iPhone & iPad',
+    badge: 'Diffusion Fluide sur iOS',
+    models: 'Apple TV 4K, iPhone 11-16, iPad Pro/Air/Mini, Mac Apple Silicon',
+    apps: ['IPTV Smarters Pro', 'GSE Smart IPTV', 'UHF Player', 'Smarters Lite'],
+    setupTime: '3 Minutes'
+  },
+  {
+    icon: Laptop,
+    name: 'Ordinateurs PC Windows & Mac',
+    badge: 'Diffusion sur Ordinateur',
+    models: 'Portables & PC Windows 10/11, macOS Monterey à Sequoia',
+    apps: ['VLC Media Player', 'IPTV Smarters Desktop', 'MyIPTV Player'],
+    setupTime: '3 Minutes'
+  },
+  {
+    icon: Smartphone,
+    name: 'Téléphones & Tablettes Android',
+    badge: 'Visionnez Partout',
+    models: 'Samsung Galaxy, Google Pixel, Motorola, OnePlus, Tablettes Lenovo',
+    apps: ['IPTV Smarters', 'TiviMate', 'XCIPTV Player'],
+    setupTime: '2 Minutes'
+  }
+] : [
+  {
+    icon: Tv,
+    name: 'Amazon Fire TV & Firestick',
+    badge: 'Most Popular in Canada',
+    models: 'Fire TV Stick 4K, 4K Max, Fire TV Cube, Fire Edition Smart TVs',
+    apps: ['TiviMate', 'IPTV Smarters Pro', 'IBO Player', 'XCIPTV'],
+    setupTime: '3 Minutes'
+  },
+  {
+    icon: MonitorPlay,
+    name: 'Smart TVs (Samsung, LG, Sony)',
+    badge: 'Direct TV Apps',
+    models: 'Samsung Tizen (2018+), LG webOS (2018+), Sony Bravia, Hisense & TCL',
+    apps: ['IBO Player', 'Hot Player', 'Smart IPTV', 'Nanomid'],
+    setupTime: '4 Minutes'
+  },
+  {
+    icon: Tv,
+    name: 'Android TV & Media Boxes',
+    badge: 'Ultra HD 4K 60FPS',
+    models: 'Nvidia Shield TV, Chromecast with Google TV, Xiaomi Mi Box, MAG & Formuler',
+    apps: ['TiviMate IPTV', 'Televizo', 'OTT Navigator', 'Sparkle TV'],
+    setupTime: '2 Minutes'
+  },
+  {
+    icon: Smartphone,
+    name: 'Apple TV, iPhone & iPad',
+    badge: 'Seamless iOS Streaming',
+    models: 'Apple TV 4K, iPhone 11-16, iPad Pro/Air/Mini, Apple Silicon Macs',
+    apps: ['IPTV Smarters Pro', 'GSE Smart IPTV', 'UHF Player', 'Smarters Lite'],
+    setupTime: '3 Minutes'
+  },
+  {
+    icon: Laptop,
+    name: 'Windows PC & Mac Computers',
+    badge: 'Desktop Streaming',
+    models: 'Windows 10/11 laptops and PCs, macOS Monterey to Sequoia',
+    apps: ['VLC Media Player', 'IPTV Smarters Desktop', 'MyIPTV Player'],
+    setupTime: '3 Minutes'
+  },
+  {
+    icon: Smartphone,
+    name: 'Android Phones & Tablets',
+    badge: 'Stream on the Go',
+    models: 'Samsung Galaxy, Google Pixel, Motorola, OnePlus, Lenovo Tablets',
+    apps: ['IPTV Smarters', 'TiviMate', 'XCIPTV Player'],
+    setupTime: '2 Minutes'
+  }
+];
+---
+
+<section id="devices" class="py-20 lg:py-28 relative overflow-hidden bg-[#07090E]">
+  <!-- Glow Backdrop -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-1/2 right-10 w-96 h-96 bg-red-600/8 rounded-full blur-[150px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider mb-4">
+        <MonitorPlay class="w-3.5 h-3.5 text-red-500" />
+        <span>{isFr ? 'Compatibilité Matérielle Universelle' : 'Universal Hardware Support'}</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+        {title}
+      </h2>
+
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- Device Categories Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {deviceCategories.map((dev) => (
+        <div class="group relative rounded-3xl p-7 bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-red-500/40 shadow-xl transition-all duration-300 hover:-translate-y-1 backdrop-blur-xl flex flex-col justify-between">
+          
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300 shadow-md">
+                <dev.icon class="w-6 h-6" />
+              </div>
+              <span class="text-[11px] font-bold text-slate-300 bg-white/5 border border-white/5 px-2.5 py-1 rounded-full">
+                {dev.badge}
+              </span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-red-400 transition-colors">
+              {dev.name}
+            </h3>
+            
+            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+              <strong>{isFr ? 'Compatible :' : 'Supported:'}</strong> {dev.models}
+            </p>
+
+            <div class="mb-4">
+              <span class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider block mb-2">{isFr ? 'Applications Gratuites Recommandées :' : 'Recommended Free Apps:'}</span>
+              <div class="flex flex-wrap gap-1.5">
+                {dev.apps.map((app) => (
+                  <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/5 text-[11px] text-slate-300">
+                    {app}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+            <span class="flex items-center gap-1 text-emerald-400 font-semibold">
+              <CheckCircle2 class="w-3.5 h-3.5" />
+              {isFr ? `Inst. estimée : ${dev.setupTime}` : `Est. Setup: ${dev.setupTime}`}
+            </span>
+            <a 
+              href={isFr ? "https://wa.me/18036582620?text=Bonjour,%20pouvez-vous%20m%27envoyer%20le%20guide%20d%27installation%20pour%20mon%20appareil%20?" : "https://wa.me/18036582620?text=Hello,%20can%20you%20send%20me%20the%20setup%20guide%20for%20my%20device?"} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="text-red-400 hover:text-white font-medium flex items-center gap-1 transition-colors"
+            >
+              <span>{isFr ? 'Guide Gratuit' : 'Get Guide'}</span>
+              <span>→</span>
+            </a>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <!-- Multi-Screen Benefit Banner -->
+    <div class="mt-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-red-950/30 via-slate-900 to-slate-900 border border-red-500/20 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <h4 class="text-lg font-bold text-white mb-1">
+          {isFr ? 'Diffusez Facilement sur Tous Vos Écrans à la Maison' : 'Stream Across All Household Screens with Ease'}
+        </h4>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+          {isFr ? (
+            <>Notre forfait vedette <strong class="text-white font-bold">12 Mois (90 $ CAD)</strong> vous offre une flexibilité totale. Regardez les matchs des Canadiens de Montréal (CH) sur votre grand écran tout en profitant de vos séries et films sur votre tablette ou votre mobile.</>
+          ) : (
+            <>Our popular <strong class="text-white font-bold">12-Month Plan ($90 CAD)</strong> gives your household complete streaming flexibility. Enjoy live NHL hockey on the big screen while family members stream entertainment on their tablet or mobile.</>
+          )}
+        </p>
+      </div>
+
+      <a 
+        href="/#pricing" 
+        class="shrink-0 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/30 hover:scale-105 transition-all"
+      >
+        {isFr ? 'Choisir le Forfait 12 Mois (90 $ CAD)' : 'Choose 12-Month Plan ($90 CAD)'}
+      </a>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,173 @@
+---
+import { ShoppingCart, KeyRound, Download, Tv2, Clock, CheckCircle2, ArrowRight, MessageSquare } from 'lucide-astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  lang?: string;
+}
+
+const {
+  lang = 'en',
+  title = lang === 'fr'
+    ? 'Fonctionnement — Installation en 4 Étapes Simples et Moins de 5 Minutes'
+    : 'How It Works — Setup in 4 Easy Steps Under 5 Minutes',
+  subtitle = lang === 'fr'
+    ? 'Aucune compétence technique ni antenne requise. L\'installation est 100 % numérique, rapide et fonctionne sur tous vos écrans existants.'
+    : 'You don’t need special technical skills or satellite dishes. Setup is 100% digital, fast, and works on all your existing Canadian screens.'
+} = Astro.props;
+
+const isFr = lang === 'fr';
+
+const steps = isFr ? [
+  {
+    number: '01',
+    icon: ShoppingCart,
+    title: 'Choisissez Votre Forfait en CAD',
+    duration: '1 Minute',
+    description: 'Sélectionnez la durée d\'abonnement souhaitée (12, 6, 3 ou 1 mois) avec tarifs clairs en dollars canadiens. Réglez en toute sécurité par Virement Interac, carte ou crypto sans frais cachés.'
+  },
+  {
+    number: '02',
+    icon: KeyRound,
+    title: 'Réception Immédiate des Accès',
+    duration: '< 5 Minutes',
+    description: 'Notre système automatisé génère votre lien de liste M3U sécurisé et vos accès Xtream Codes, transmis instantanément par courriel et WhatsApp en quelques minutes.'
+  },
+  {
+    number: '03',
+    icon: Download,
+    title: 'Installez Votre Application',
+    duration: '2 Minutes',
+    description: 'Téléchargez votre lecteur IPTV favori (TiviMate, IPTV Smarters Pro, IBO Player, XCIPTV) sur Amazon Firestick, Smart TV, Apple TV, boîtier Android ou téléphone.'
+  },
+  {
+    number: '04',
+    icon: Tv2,
+    title: 'Diffusez Immédiatement en 4K',
+    duration: 'Instantané',
+    description: 'Entrez vos identifiants et commencez instantanément à regarder tous les matchs du Canadien, les chaînes québécoises et internationales avec stabilité Anti-Freeze™.'
+  }
+] : [
+  {
+    number: '01',
+    icon: ShoppingCart,
+    title: 'Select Your Canadian Plan',
+    duration: '1 Minute',
+    description: 'Choose your desired subscription duration (12, 6, 3, or 1 Month) priced in Canadian Dollars. Pay securely via Interac e-Transfer, Credit Card, or Crypto with zero hidden fees.'
+  },
+  {
+    number: '02',
+    icon: KeyRound,
+    title: 'Instant Credential Dispatch',
+    duration: '< 5 Minutes',
+    description: 'Our automated system generates your secure M3U playlist link and Xtream Codes login credentials, delivered directly to your inbox and WhatsApp within minutes.'
+  },
+  {
+    number: '03',
+    icon: Download,
+    title: 'Install Your Favorite App',
+    duration: '2 Minutes',
+    description: 'Download any top IPTV player (TiviMate, IPTV Smarters Pro, IBO Player, XCIPTV) on your Amazon Firestick, Smart TV, Apple TV, Android box, or mobile phone.'
+  },
+  {
+    number: '04',
+    icon: Tv2,
+    title: 'Start Streaming in 4K UHD',
+    duration: 'Instant',
+    description: 'Input your login credentials and immediately start watching live Canadian sports, regional news, and bilingual entertainment with Anti-Freeze™ stability.'
+  }
+];
+---
+
+<section id="process" class="py-20 lg:py-28 relative overflow-hidden bg-[#0A0F1D]">
+  <!-- Glow Accents -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute bottom-10 left-10 w-96 h-96 bg-red-600/10 rounded-full blur-[140px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+        <Clock class="w-3.5 h-3.5" />
+        <span>{isFr ? 'Processus d\'Activation Simple' : 'Simple Activation Process'}</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+        {title}
+      </h2>
+
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- 4 Step Interactive Timeline -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+      {steps.map((step, idx) => (
+        <div class="group relative rounded-3xl p-7 bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-red-500/40 shadow-xl transition-all duration-300 hover:-translate-y-1 backdrop-blur-xl flex flex-col justify-between">
+          
+          <div>
+            <!-- Top Step Indicator & Time -->
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-3xl font-black text-white/20 group-hover:text-red-500/50 transition-colors font-mono">
+                {step.number}
+              </span>
+              <span class="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                ⏱️ {step.duration}
+              </span>
+            </div>
+
+            <!-- Icon -->
+            <div class="w-14 h-14 rounded-2xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300 shadow-md">
+              <step.icon class="w-7 h-7" />
+            </div>
+
+            <!-- Title & Body -->
+            <h3 class="text-xl font-bold text-white mb-3 group-hover:text-red-400 transition-colors">
+              {step.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              {step.description}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+            <span class="flex items-center gap-1 text-slate-300 font-medium">
+              <CheckCircle2 class="w-3.5 h-3.5 text-emerald-400" />
+              {isFr ? 'Étape Validée' : 'Verified Step'}
+            </span>
+            <span class="text-red-400 font-bold group-hover:translate-x-1 transition-transform">
+              {isFr ? 'Suivant →' : 'Next →'}
+            </span>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <!-- Assistance Callout Banner -->
+    <div class="mt-14 p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+          <MessageSquare class="w-5 h-5" />
+        </div>
+        <div>
+          <p class="text-sm font-bold text-white">{isFr ? 'Besoin d\'aide personnalisée pour l\'installation ?' : 'Need 1-on-1 Remote Setup Help?'}</p>
+          <p class="text-xs text-slate-400">{isFr ? 'Notre équipe québécoise et canadienne vous guide pas à pas sur WhatsApp pour configurer vos chaînes rapidement.' : 'Our Canadian support team can guide you step-by-step over WhatsApp until your channels are streaming smoothly.'}</p>
+        </div>
+      </div>
+      <a 
+        href={isFr ? "https://wa.me/18036582620?text=Bonjour,%20j%27ai%20besoin%20d%27aide%20pour%20installer%20IPTV%20Canada%20sur%20mon%20appareil" : "https://wa.me/18036582620?text=Hello,%20I%20need%20help%20setting%20up%20IPTV%20Canada%20on%20my%20device"} 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="shrink-0 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+      >
+        {isFr ? 'Clavarder sur WhatsApp (+1 803 658 2620)' : 'Chat on WhatsApp (+1 803 658 2620)'}
+      </a>
+    </div>
+
+  </div>
+</section>

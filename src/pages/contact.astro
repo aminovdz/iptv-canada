@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { MessageSquare, Phone, Mail, Send, Clock, ShieldCheck, ChevronRight, Sparkles, MapPin } from 'lucide-astro';
+
+const title = "Contact Us — IPTV Canada | 24/7 Canadian Support & Instant Activation";
+const description = "Contact IPTV Canada technical support via WhatsApp (+1 803 658 2620), Telegram, or Email. Canadian technicians available 7 days a week for instant assistance.";
+const canonicalUrl = "https://iptvcanada.online/contact";
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <StickyHeader />
+
+  <main class="bg-[#07090E] relative overflow-hidden flex-1">
+    
+    <!-- Hero Header for Contact Page -->
+    <div class="pt-16 pb-12 sm:pt-20 sm:pb-16 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        
+        <!-- Breadcrumb -->
+        <nav class="flex items-center justify-center gap-2 text-xs text-slate-400 mb-6" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <ChevronRight class="w-3.5 h-3.5" />
+          <span class="text-red-400 font-semibold">Contact Support</span>
+        </nav>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <Sparkles class="w-3.5 h-3.5 text-yellow-400" />
+          <span>Coast-to-Coast Assistance</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-4">
+          Connect with Canadian Support
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Need remote setup assistance, have questions regarding Interac e-Transfer, or want to request a free 24-hour test on your device? Our bilingual Canadian team is standing by.
+        </p>
+
+        <!-- Response Metrics Strip -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-300">
+          <span class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>WhatsApp Response: &lt; 5 Minutes</span>
+          </span>
+          <span class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">
+            <Clock class="w-3.5 h-3.5 text-yellow-400" />
+            <span>Support Hours: 24/7/365</span>
+          </span>
+          <span class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">
+            <ShieldCheck class="w-3.5 h-3.5 text-emerald-400" />
+            <span>Official Helpdesk Desk: Bilingual (EN & FR)</span>
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CDN Topology & Support Latency Graphic -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+        <img 
+          src="/images/canada-coverage-map.svg" 
+          alt="Interactive Canadian CDN coverage and provincial technical support latency map" 
+          width="900" 
+          height="480" 
+          loading="eager" 
+          decoding="async" 
+          class="w-full h-auto object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Contact Form & Complete Directory Section -->
+    <ContactForm 
+      title="Send a Message to Our Canadian Help Desk"
+      subtitle="Fill in your inquiry below or choose one of our instant direct messaging options for faster same-hour resolution."
+    />
+
+    <!-- Regional Canadian Support Coverage Grid -->
+    <section class="py-16 bg-[#0A0F1D] border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+            Dedicated Provincial Support Coverage
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Engineers available across all Canadian time zones (Eastern, Central, Mountain, Pacific, and Atlantic).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/5 text-left">
+            <div class="flex items-center gap-2 font-bold text-white text-sm mb-1">
+              <MapPin class="w-4 h-4 text-red-500" />
+              <span>Ontario & National Capital</span>
+            </div>
+            <p class="text-xs text-slate-400">Toronto, Ottawa, Brampton, Mississauga (Eastern Time support team active)</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/5 text-left">
+            <div class="flex items-center gap-2 font-bold text-white text-sm mb-1">
+              <MapPin class="w-4 h-4 text-red-500" />
+              <span>Québec (Soutien Francophone)</span>
+            </div>
+            <p class="text-xs text-slate-400">Montréal, Québec, Laval, Gatineau (Agents francophones bilingues)</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/5 text-left">
+            <div class="flex items-center gap-2 font-bold text-white text-sm mb-1">
+              <MapPin class="w-4 h-4 text-red-500" />
+              <span>Western Canada</span>
+            </div>
+            <p class="text-xs text-slate-400">Vancouver, Calgary, Edmonton, Victoria (Pacific & Mountain coverage)</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/5 text-left">
+            <div class="flex items-center gap-2 font-bold text-white text-sm mb-1">
+              <MapPin class="w-4 h-4 text-red-500" />
+              <span>Prairies & Atlantic</span>
+            </div>
+            <p class="text-xs text-slate-400">Winnipeg, Regina, Halifax, St. John's (Coast-to-coast active monitoring)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

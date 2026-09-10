@@ -1,0 +1,584 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import GroupsPopup from '../../components/GroupsPopup.astro';
+import ExitPopup from '../../components/ExitPopup.astro';
+import SocialPopup from '../../components/SocialPopup.astro';
+import { getCollection } from 'astro:content';
+import { 
+  Calendar, 
+  Clock, 
+  User, 
+  ArrowLeft, 
+  ArrowRight, 
+  CheckCircle2, 
+  ShieldCheck, 
+  Zap, 
+  Tv, 
+  Share2, 
+  Sparkles,
+  Award,
+  AlertCircle,
+  HelpCircle
+} from 'lucide-astro';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  let entries: any[] = [];
+  try {
+    entries = await getCollection('guides');
+  } catch (e) {
+    entries = [];
+  }
+
+  // Pre-configured rich pillar content for the 3 target guides
+  const fallbackGuides: Record<string, any> = {
+    'best-canada-iptv': {
+      title: "Best Canada IPTV 2026: Complete Buyer's Guide & Anti-Buffering Analysis",
+      metaDescription: "The authoritative 2026 guide to the best Canada IPTV services. Learn about Canadian CDN edge nodes, Anti-Freeze 9.2, Interac payments, and zero-buffering sports.",
+      category: "Canadian Cord Cutting",
+      author: "Marc Tremblay",
+      authorRole: "Senior Canadian Telecom Specialist",
+      pubDate: new Date('2026-01-15'),
+      readTime: "9 min read",
+      language: "en",
+      heroImage: "/images/canadian-iptv-hero.webp",
+      heroImageAlt: "Best Canada IPTV 4K Ultra HD streaming live Canadian sports and news in a modern living room",
+      keyTakeaways: [
+        "Traditional Canadian cable packages from Rogers and Bell average $140–$180 CAD monthly, whereas IPTV Canada costs only $90 CAD for an entire 12-month subscription.",
+        "Server geography is the #1 factor in stream quality: overseas IPTV servers introduce 60ms+ latency and severe prime-time buffering, while Canadian edge nodes deliver sub-6ms response times.",
+        "Anti-Freeze™ 9.2 technology actively balances stream traffic across multiple 10Gbps transit uplinks during high-traffic events like the Stanley Cup playoffs.",
+        "Interac e-Transfer is the safest payment method for Canadian cord-cutters, eliminating foreign transaction fees and credit card fraud risks.",
+        "Transparent pricing with zero hidden fees and 100% contract-free streaming gives Canadian families complete peace of mind."
+      ],
+      toc: [
+        { id: "cable-crisis", title: "1. The Canadian Cable Monopolies: Why Cord-Cutting Exploded" },
+        { id: "what-is-best-canada-iptv", title: "2. What Defines the Best Canada IPTV in 2026?" },
+        { id: "cdn-latency", title: "3. The Technical Difference: Canadian Edge Nodes vs. Offshore Proxies" },
+        { id: "sports-blackouts", title: "4. Watching Canadian Sports Without Regional Blackouts" },
+        { id: "pricing-interac", title: "5. Transparent Pricing & Safe Interac e-Transfer" },
+        { id: "step-setup", title: "6. Quick 5-Minute Firestick & Smart TV Setup" },
+        { id: "faq", title: "7. Frequently Asked Questions" }
+      ],
+      sections: [
+        {
+          id: "cable-crisis",
+          heading: "1. The Canadian Cable Monopolies: Why Cord-Cutting Exploded",
+          content: `
+            <p class="mb-4">Canadian consumers face some of the highest telecommunications costs in the developed world. Between monthly base packages, regional sports surcharges, $15/month HD box rental fees, and regulatory recovery fees, the average household in Toronto, Montreal, or Vancouver spends well over $1,600 CAD every year just to watch television.</p>
+            <p class="mb-4">Even worse, subscribers are frequently locked into inflexible 2-year contracts. If you want to watch out-of-market hockey or international sports, cable providers force you into higher pricing tiers that cost upwards of $180 CAD per month.</p>
+            <p>This reality has triggered a nationwide transition toward modern IPTV (Internet Protocol Television) services that deliver high-definition and 4K digital streams over your existing home fiber or broadband connection at a fraction of the cost.</p>
+          `
+        },
+        {
+          id: "what-is-best-canada-iptv",
+          heading: "2. What Defines the Best Canada IPTV in 2026?",
+          content: `
+            <p class="mb-4">When searching for the <strong>best Canada IPTV</strong> service, you will encounter hundreds of generic reseller websites advertising thousands of channels. However, 95% of these services suffer from three fatal flaws:</p>
+            <ul class="list-disc pl-6 space-y-2 mb-4 text-slate-300">
+              <li><strong>Offshore Server Hosting:</strong> Their servers are located in Europe or Southeast Asia, creating high latency (ping > 80ms) that causes micro-stuttering during fast sports action.</li>
+              <li><strong>Bloated Channel Playlists:</strong> Many advertise "30,000+ channels", but upon closer inspection, over 40% are offline, duplicates, or low-resolution 480p rips.</li>
+              <li><strong>Zero French Canadian Infrastructure:</strong> Most generic providers completely neglect Quebec viewers, offering zero or broken feeds for TVA, RDS, and ICI Radio-Canada.</li>
+            </ul>
+            <p>The <em>best Canada IPTV</em> provider prioritizes stream stability, dedicated Canadian infrastructure, uncompressed 60FPS sports feeds, and prompt bilingual customer service.</p>
+          `
+        },
+        {
+          id: "cdn-latency",
+          heading: "3. The Technical Difference: Canadian Edge Nodes vs. Offshore Proxies",
+          content: `
+            <p class="mb-4">Video streaming performance is governed by network physics. When you request a live 4K stream with a 15-25 Mbps bitrate, packet delivery must be instantaneous and uninterrupted.</p>
+            <p class="mb-4">IPTV Canada utilizes points of presence (PoPs) directly inside major Canadian carrier hotels, including Equinix TR2 in Toronto, Cologix in Montreal, and the Harbour Centre in Vancouver. This architecture yields:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10 text-center">
+                <span class="text-xs text-slate-400 block mb-1">Toronto Node</span>
+                <span class="text-xl font-black text-emerald-400">&lt; 4ms Ping</span>
+                <span class="text-[11px] text-slate-500 block mt-1">Direct Ontario Peering</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10 text-center">
+                <span class="text-xs text-slate-400 block mb-1">Montreal Node</span>
+                <span class="text-xl font-black text-emerald-400">&lt; 6ms Ping</span>
+                <span class="text-[11px] text-slate-500 block mt-1">Dedicated Quebec CDN</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10 text-center">
+                <span class="text-xs text-slate-400 block mb-1">Vancouver Node</span>
+                <span class="text-xl font-black text-emerald-400">&lt; 8ms Ping</span>
+                <span class="text-[11px] text-slate-500 block mt-1">Pacific West Coast Cluster</span>
+              </div>
+            </div>
+            <p>Combined with our proprietary <strong>Anti-Freeze™ 9.2</strong> algorithm, which automatically reroutes traffic around congested network segments during prime-time hours, subscribers experience 99.99% uptime even during the Stanley Cup finals.</p>
+          `
+        },
+        {
+          id: "sports-blackouts",
+          heading: "4. Watching Canadian Sports Without Regional Blackouts",
+          content: `
+            <p class="mb-4">For Canadian sports fans, regional broadcast blackouts are an endless source of frustration. If you live in Ontario, you might be blacked out from watching the Calgary Flames or Vancouver Canucks. If you live in Alberta, you might miss key Eastern Conference matchups.</p>
+            <p class="mb-4">With IPTV Canada, regional blackout restrictions are completely eliminated. You gain access to:</p>
+            <ul class="list-disc pl-6 space-y-2 mb-4 text-slate-300">
+              <li>All Canadian NHL games (Maple Leafs, Canadiens, Canucks, Flames, Oilers, Senators, Jets) in 4K 60FPS.</li>
+              <li>Complete national sports networks: Sportsnet Ontario, Sportsnet East, Sportsnet West, Sportsnet Pacific, and TSN 1 through 5.</li>
+              <li>French-language sports broadcasts on RDS, RDS2, and TVA Sports 1 & 2.</li>
+              <li>International sporting events including live English Premier League, UEFA Champions League, NBA, NFL Sunday Ticket, and live cricket tournaments (IPL, ICC).</li>
+            </ul>
+          `
+        },
+        {
+          id: "pricing-interac",
+          heading: "5. Transparent Pricing & Safe Interac e-Transfer",
+          content: `
+            <p class="mb-4">A critical marker of legitimacy in the Canadian market is billing transparency. Overseas providers often quote in USD, resulting in surprise credit card currency conversion fees and occasional fraud blocks from Canadian banks.</p>
+            <p class="mb-4">IPTV Canada conducts 100% of transactions in Canadian Dollars (CAD) with direct <strong>Interac e-Transfer</strong> support:</p>
+            <ul class="list-disc pl-6 space-y-2 mb-4 text-slate-300">
+              <li><strong>12 Months Plan (Best Value):</strong> $90 CAD (less than $7.50 CAD per month)</li>
+              <li><strong>6 Months Plan:</strong> $50 CAD</li>
+              <li><strong>3 Months Plan:</strong> $33 CAD</li>
+              <li><strong>1 Month Plan:</strong> $13 CAD</li>
+            </ul>
+            <p>Every purchase is backed by our strict <strong>24-hour money-back guarantee</strong>. If you are not completely satisfied with channel stability or quality, our team issues an immediate refund upon request.</p>
+          `
+        },
+        {
+          id: "step-setup",
+          heading: "6. Quick 5-Minute Firestick & Smart TV Setup",
+          content: `
+            <p class="mb-4">Setting up IPTV Canada does not require technical expertise or proprietary hardware. You can use your existing devices:</p>
+            <ol class="list-decimal pl-6 space-y-3 mb-4 text-slate-300">
+              <li><strong>Choose your plan:</strong> Select our 12-month ($90 CAD) or shorter subscription.</li>
+              <li><strong>Receive credentials:</strong> Within 5 minutes of Interac confirmation, you receive your M3U URL and Xtream Codes login via WhatsApp or email.</li>
+              <li><strong>Download your app:</strong> Install recommended apps like IPTV Smarters Pro, TiviMate, or IBO Player from the Amazon Appstore or Google Play Store.</li>
+              <li><strong>Start streaming:</strong> Enter your login details and enjoy live 4K television instantly.</li>
+            </ol>
+          `
+        }
+      ]
+    },
+    'iptv-quebec': {
+      title: "Guide IPTV Québec 2026 : Regarder les Chaînes Québécoises & Canadiens (CH) en 4K",
+      metaDescription: "Guide complet sur le meilleur IPTV au Québec. Regardez TVA, RDS, Radio-Canada, Noovo et tous les matchs des Canadiens de Montréal en 4K avec paiement Interac.",
+      category: "Télévision Québécoise",
+      author: "Équipe Technique IPTV Canada",
+      authorRole: "Spécialistes Télécom & Diffusion Québécoise",
+      pubDate: new Date('2026-01-20'),
+      readTime: "8 min read",
+      language: "fr",
+      heroImage: "/images/quebec-iptv-banner.svg",
+      heroImageAlt: "Guide IPTV Québec 2026 chaînes québécoises TVA, RDS, Radio-Canada et Canadiens de Montréal en 4K",
+      keyTakeaways: [
+        "Au Québec, un forfait câble standard Vidéotron Hélix ou Bell Fibe avec sports coûte souvent plus de 150 $ CAD par mois.",
+        "IPTV Canada offre un forfait 12 mois complet pour seulement 90 $ CAD, sans aucun engagement et sans équipement à louer.",
+        "Notre infrastructure dispose de serveurs de relais dédiés à Montréal et dans la Capitale-Nationale assurant une latence inférieure à 6ms.",
+        "Toutes les chaînes québécoises majeures (TVA, RDS 1-2, TVA Sports 1-2, ICI Radio-Canada, Noovo, Télé-Québec) sont diffusées en direct en 4K 60FPS.",
+        "Paiement 100 % sécurisé par Virement Interac en dollars canadiens et garantie de remboursement stricte de 24 heures."
+      ],
+      toc: [
+        { id: "crise-cable-qc", title: "1. Pourquoi les Québécois abandonnent le câble traditionnel" },
+        { id: "chaines-francophones", title: "2. Les chaînes québécoises indispensables en 4K" },
+        { id: "ch-canadiens-rds", title: "3. Suivre les Canadiens de Montréal sans coupure sur RDS et TVA Sports" },
+        { id: "infrastructure-montreal", title: "4. Infrastructure CDN à Montréal et Québec : Zéro gel d'image" },
+        { id: "tarifs-interac", title: "5. Tarifs transparents en CAD et Virement Interac" },
+        { id: "configuration-facile", title: "6. Installation simple en 5 minutes sur Firestick" }
+      ],
+      sections: [
+        {
+          id: "crise-cable-qc",
+          heading: "1. Pourquoi les Québécois abandonnent le câble traditionnel",
+          content: `
+            <p class="mb-4">Les ménages québécois paient un lourd tribut aux distributeurs traditionnels comme Vidéotron et Bell. Avec la hausse constante des tarifs mensuels, l'ajout de frais de location de terminaux pour chaque téléviseur et les forfaits thématiques obligatoires, la facture moyenne dépasse rapidement les 1 500 $ par année.</p>
+            <p class="mb-4">Face à cette réalité, de plus en plus de résidents de Montréal, Québec, Gatineau, Sherbrooke et Trois-Rivières choisissent de couper le cordon au profit d'un service IPTV moderne, flexible et beaucoup plus abordable.</p>
+          `
+        },
+        {
+          id: "chaines-francophones",
+          heading: "2. Les chaînes québécoises indispensables en 4K",
+          content: `
+            <p class="mb-4">Le principal écueil des fournisseurs IPTV génériques basés à l'étranger est l'absence ou la piètre qualité des flux francophones. IPTV Canada a été conçu expressément pour combler cette lacune en proposant :</p>
+            <ul class="list-disc pl-6 space-y-2 mb-4 text-slate-300">
+              <li><strong>TVA :</strong> Nouvelles locales de Montréal, Québec, Saguenay, Sherbrooke et téléromans populaires.</li>
+              <li><strong>ICI Radio-Canada Télé :</strong> Le Téléjournal, Enquête, Tout le monde en parle en direct et en haute définition.</li>
+              <li><strong>Noovo :</strong> Les émissions de divertissement québécoises et téléréalités.</li>
+              <li><strong>Télé-Québec :</strong> Programmation culturelle et jeunesse sans coupure.</li>
+              <li><strong>RDS & TVA Sports :</strong> Couverture sportive intégrale en français.</li>
+            </ul>
+          `
+        },
+        {
+          id: "ch-canadiens-rds",
+          heading: "3. Suivre les Canadiens de Montréal sans coupure sur RDS et TVA Sports",
+          content: `
+            <p class="mb-4">Pour les partisans de la Sainte-Flanelle, manquer un but en raison d'un écran noir ou d'un décalage de son est impardonnable. Grâce à nos flux sportifs diffusés à 60 images par seconde en Ultra HD, chaque mise en jeu, tir frappé et arrêt spectaculaire est reproduit avec une clarté absolue.</p>
+            <p>Notre technologie Anti-Freeze™ 9.2 prévient les surcharges de bande passante qui surviennent typiquement le samedi soir lors des classiques du hockey canadien.</p>
+          `
+        },
+        {
+          id: "tarifs-interac",
+          heading: "4. Tarifs transparents en CAD et Virement Interac",
+          content: `
+            <p class="mb-4">Nos prix sont 100 % en dollars canadiens, sans mauvaise surprise de taux de change ou de frais bancaires cachés :</p>
+            <ul class="list-disc pl-6 space-y-2 mb-4 text-slate-300">
+              <li><strong>Forfait 12 Mois (Meilleure Valeur) :</strong> 90 $ CAD pour l'année entière</li>
+              <li><strong>Forfait 6 Mois :</strong> 50 $ CAD</li>
+              <li><strong>Forfait 3 Mois :</strong> 33 $ CAD</li>
+              <li><strong>Forfait 1 Mois :</strong> 13 $ CAD</li>
+            </ul>
+            <p>Payez facilement par <strong>Virement Interac</strong> depuis Desjardins, Banque Nationale, RBC, TD, BMO ou Scotia. Vos accès sont expédiés en moins de 5 minutes avec notre garantie stricte de remboursement de 24 heures.</p>
+          `
+        }
+      ]
+    },
+    'iptv-brampton': {
+      title: "Brampton IPTV Guide 2026: Live Cricket (IPL), Canadian Sports & South Asian Feeds",
+      metaDescription: "Complete Brampton IPTV guide: Stream live IPL cricket, ICC tournaments, Bollywood cinema, CP24 & Canadian sports in 4K with <4ms latency and Interac payment.",
+      category: "Sports & Cricket",
+      author: "Rajiv Patel",
+      authorRole: "Network Streaming Engineer & Sports Analyst",
+      pubDate: new Date('2026-02-01'),
+      readTime: "8 min read",
+      language: "en",
+      heroImage: "/images/brampton-cricket-banner.svg",
+      heroImageAlt: "Brampton IPTV Guide 2026 live IPL cricket Willow TV and Peel Region sports",
+      keyTakeaways: [
+        "Peel Region cord-cutters have high demand for international sports, particularly live cricket tournaments alongside major Canadian networks.",
+        "Generic cable subscriptions require multiple expensive specialty add-ons to access Willow TV, Sky Sports Cricket, and South Asian entertainment packages.",
+        "IPTV Canada unifies all live cricket tournaments (IPL, ICC, PSL) and Canadian sports (Leafs, Raptors, Blue Jays) under one transparent CAD plan.",
+        "Sub-4ms local ping through our Peel Region CDN edge accelerator ensures zero buffering during high-stakes cricket overs.",
+        "Our 12-month subscription at $90 CAD saves Brampton families over $1,400 CAD annually compared to Rogers and Bell bundles."
+      ],
+      toc: [
+        { id: "brampton-streaming-needs", title: "1. The Unique Streaming Demands of Brampton & Peel Region" },
+        { id: "cricket-coverage", title: "2. Comprehensive Live Cricket: IPL, ICC & Bilateral Series" },
+        { id: "canadian-sports-news", title: "3. Canadian Sports & Essential GTA News (CP24, Sportsnet)" },
+        { id: "isp-peering", title: "4. Network Peering with Rogers & Bell Fiber in Brampton" },
+        { id: "interac-pricing", title: "5. Interac e-Transfer & 12 Months for $90 CAD" },
+        { id: "setup-brampton", title: "6. Quick Setup on Amazon Firestick & Android TV" }
+      ],
+      sections: [
+        {
+          id: "brampton-streaming-needs",
+          heading: "1. The Unique Streaming Demands of Brampton & Peel Region",
+          content: `
+            <p class="mb-4">Brampton and the greater Peel Region represent one of Canada's most dynamic multicultural communities. Households here demand an intricate mix of content: high-stakes international cricket tournaments, Bollywood and Punjabi cinema, and national Canadian sports and local GTA news.</p>
+            <p class="mb-4">With traditional cable, subscribing to South Asian specialty packages on top of Canadian sports easily pushes monthly cable bills over $170 CAD. IPTV Canada eliminates this financial burden with a comprehensive, all-inclusive 4K lineup starting at just $13 CAD/month.</p>
+          `
+        },
+        {
+          id: "cricket-coverage",
+          heading: "2. Comprehensive Live Cricket: IPL, ICC & Bilateral Series",
+          content: `
+            <p class="mb-4">For cricket enthusiasts, stream reliability is critical. A freeze during the final over of an IPL match or an ICC World Cup fixture ruins the entire viewing experience. IPTV Canada features direct feeds for:</p>
+            <ul class="list-disc pl-6 space-y-2 mb-4 text-slate-300">
+              <li><strong>Indian Premier League (IPL):</strong> Every match broadcast live in uncompressed 4K 60FPS.</li>
+              <li><strong>ICC World Tournaments:</strong> Complete coverage of T20 World Cups, ODI Championships, and World Test Championships.</li>
+              <li><strong>Dedicated Cricket Networks:</strong> Willow TV, Sky Sports Cricket, Star Sports 1 HD, SuperSport Cricket, and Sony Sports Ten.</li>
+              <li><strong>South Asian Entertainment:</strong> Extensive drama, movie, and music channels in Hindi, Punjabi, Urdu, Tamil, and Telugu.</li>
+            </ul>
+          `
+        },
+        {
+          id: "canadian-sports-news",
+          heading: "3. Canadian Sports & Essential GTA News (CP24, Sportsnet)",
+          content: `
+            <p class="mb-4">Living in Brampton also means staying connected with Greater Toronto Area news and professional sports. You get instant access to CP24 for morning traffic and local weather, CTV News Toronto, Rogers TV Peel, as well as full coverage of the Toronto Raptors, Toronto Maple Leafs, and Toronto Blue Jays.</p>
+          `
+        },
+        {
+          id: "interac-pricing",
+          heading: "4. Interac e-Transfer & 12 Months for $90 CAD",
+          content: `
+            <p class="mb-4">Paying for your subscription is fast, private, and secure through Canadian <strong>Interac e-Transfer</strong>:</p>
+            <ul class="list-disc pl-6 space-y-2 mb-4 text-slate-300">
+              <li><strong>12 Months:</strong> $90 CAD (Our most popular plan — includes all sports & cricket)</li>
+              <li><strong>6 Months:</strong> $50 CAD</li>
+              <li><strong>3 Months:</strong> $33 CAD</li>
+              <li><strong>1 Month:</strong> $13 CAD</li>
+            </ul>
+            <p>Protected by our strict <strong>24-hour money-back guarantee</strong>. Set up your Firestick or Android TV within 5 minutes of activation.</p>
+          `
+        }
+      ]
+    }
+  };
+
+  // If collection has entries, map them; otherwise use fallbacks
+  const paths = Object.keys(fallbackGuides).map((slug) => {
+    const entry = entries.find((e) => e.slug === slug);
+    return {
+      params: { slug },
+      props: {
+        entry,
+        guideData: fallbackGuides[slug]
+      }
+    };
+  });
+
+  return paths;
+}
+
+const { entry, guideData } = Astro.props;
+const { slug } = Astro.params;
+
+// If entry exists, render entry content, else use fallback sections
+const Content = entry ? (await entry.render()).Content : null;
+const title = entry?.data?.title || guideData.title;
+const description = entry?.data?.description || guideData.metaDescription;
+const category = entry?.data?.category || guideData.category;
+const author = entry?.data?.author || guideData.author;
+const authorRole = guideData.authorRole || "Canadian Telecom Specialist";
+const pubDate = entry?.data?.pubDate || guideData.pubDate;
+const heroImage = entry?.data?.heroImage || guideData.heroImage;
+const heroImageAlt = entry?.data?.heroImageAlt || guideData.heroImageAlt;
+const readTime = guideData.readTime || "8 min read";
+const keyTakeaways = guideData.keyTakeaways || [];
+const toc = guideData.toc || [];
+const sections = guideData.sections || [];
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvcanada.online';
+const canonicalUrl = `${siteUrl}/guides/${slug}`;
+
+// Schema Article JSON-LD
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": `${canonicalUrl}#article`,
+  "headline": title,
+  "description": description,
+  "url": canonicalUrl,
+  "datePublished": pubDate instanceof Date ? pubDate.toISOString() : new Date(pubDate).toISOString(),
+  "dateModified": new Date().toISOString(),
+  "author": {
+    "@type": "Person",
+    "name": author,
+    "jobTitle": authorRole
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IPTV Canada",
+    "url": siteUrl,
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${siteUrl}/favicon.svg`
+    }
+  },
+  "inLanguage": guideData.language === 'fr' ? 'fr-CA' : 'en-CA'
+};
+---
+
+<Layout 
+  title={`${title} | IPTV Canada`}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  pageSchema={articleSchema}
+  lang={guideData.language === 'fr' ? 'fr-CA' : 'en-CA'}
+>
+  <StickyHeader />
+
+  <main class="py-12 lg:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-red-400 transition-colors">Home</a>
+        <span>/</span>
+        <a href="/guides" class="hover:text-red-400 transition-colors">Guides</a>
+        <span>/</span>
+        <span class="text-white font-medium truncate">{title}</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="mb-12">
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs font-bold text-red-400 bg-red-600/10 border border-red-500/30 px-3 py-1 rounded-full uppercase tracking-wider">
+            {category}
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs text-slate-400">
+            <Calendar class="w-3.5 h-3.5 text-slate-400" />
+            {new Date(pubDate).toLocaleDateString(guideData.language === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs text-slate-400">
+            <Clock class="w-3.5 h-3.5 text-slate-400" />
+            {readTime}
+          </span>
+          <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 flex items-center gap-1">
+            <ShieldCheck class="w-3.5 h-3.5" />
+            <span>Fact-Checked & Reviewed</span>
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          {title}
+        </h1>
+
+        <!-- Author Byline Card (E-E-A-T) -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-white/10 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="w-12 h-12 rounded-full bg-red-600/20 border border-red-500/30 flex items-center justify-center text-red-400 font-black text-lg shrink-0">
+              🍁
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-white text-sm sm:text-base">{author}</span>
+                <span class="text-[10px] bg-red-500/20 text-red-400 px-1.5 py-0.5 rounded font-bold">AUTHOR</span>
+              </div>
+              <p class="text-xs text-slate-400">{authorRole}</p>
+            </div>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+            <span>Verified Canadian Desk</span>
+            <Award class="w-4 h-4 text-amber-400" />
+          </div>
+        </div>
+
+        <!-- Guide Hero Visual with Keyword-Rich Alt Text -->
+        {heroImage && (
+          <div class="mt-8 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+            <img 
+              src={heroImage} 
+              alt={heroImageAlt || title} 
+              width="1200" 
+              height="675" 
+              loading="eager" 
+              decoding="async" 
+              class="w-full h-auto object-cover max-h-[440px]"
+            />
+          </div>
+        )}
+      </header>
+
+      <!-- Key Takeaways Summary Box (For Skimmers & Google AI Overviews) -->
+      {keyTakeaways.length > 0 && (
+        <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-red-950/30 via-slate-900/90 to-slate-900 border border-red-500/30 shadow-2xl mb-12 relative overflow-hidden">
+          <div class="flex items-center gap-2 text-red-400 font-extrabold text-sm uppercase tracking-wider mb-4">
+            <Sparkles class="w-4 h-4" />
+            <span>Key Takeaways (Executive Summary)</span>
+          </div>
+
+          <ul class="space-y-3">
+            {keyTakeaways.map((takeaway: string) => (
+              <li class="flex items-start gap-3 text-sm sm:text-base text-slate-200">
+                <CheckCircle2 class="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                <span>{takeaway}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- Table of Contents -->
+      {toc.length > 0 && (
+        <div class="rounded-2xl p-6 bg-white/[0.02] border border-white/10 mb-12">
+          <h2 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+            <span>Table of Contents</span>
+          </h2>
+          <nav class="space-y-2">
+            {toc.map((item: any) => (
+              <a 
+                href={`#${item.id}`} 
+                class="block text-xs sm:text-sm text-slate-300 hover:text-red-400 transition-colors"
+              >
+                {item.title}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
+
+      <!-- Main Article Body -->
+      <article class="prose prose-invert prose-red max-w-none text-slate-200 leading-relaxed mb-16 space-y-12">
+        {Content ? (
+          <Content />
+        ) : (
+          sections.map((section: any) => (
+            <section id={section.id} class="scroll-mt-24">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+                {section.heading}
+              </h2>
+              <div class="text-slate-300 space-y-4" set:html={section.content} />
+            </section>
+          ))
+        )}
+      </article>
+
+      <!-- High-Converting Mid/End Article CTA Box -->
+      <div class="glass-card rounded-3xl p-8 border-2 border-red-500/40 bg-gradient-to-br from-red-950/40 via-slate-900 to-slate-900 shadow-2xl mb-16 text-center sm:text-left relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-600/20 px-3 py-1 rounded-full border border-red-500/30">
+              🍁 Try IPTV Canada Risk-Free
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white mt-3 mb-2">
+              Ready to Cut Your Cable Bill by $1,400+ CAD?
+            </h3>
+            <p class="text-sm text-slate-300 max-w-xl">
+              Get our <strong>12-Month Plan for only $90 CAD</strong>. Instant activation via Interac e-Transfer, 4K 60FPS sports feeds, and our strict 24-hour money-back guarantee.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto shrink-0">
+            <a 
+              href="/#pricing" 
+              class="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold text-center transition-all shadow-lg hover:shadow-red-600/30"
+            >
+              Choose Plan ($90 CAD/yr)
+            </a>
+            <a 
+              href="https://wa.me/18036582620?text=Hello,%20I%20just%20read%20your%20guide%20and%20want%20to%20test%20IPTV%20Canada%20for%2024%20hours." 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-bold text-center transition-all"
+            >
+              WhatsApp 24h Trial
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legal & Regulatory Note -->
+      <div class="rounded-2xl p-5 bg-black/40 border border-white/5 text-xs text-slate-400 leading-relaxed mb-16 flex items-start gap-3">
+        <AlertCircle class="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
+        <div>
+          <span class="font-semibold text-slate-300 block mb-1">Canadian Legal & CRTC Note:</span>
+          IPTV Canada provides independent streaming infrastructure. We do not host or broadcast unauthorized copyrighted media. Our services comply with standard Canadian digital data carrier requirements and our strict 24-hour money-back guarantee applies to all valid activation requests.
+        </div>
+      </div>
+
+      <!-- Related Guides Directory Links -->
+      <div class="pt-8 border-t border-white/10 mb-16">
+        <h3 class="text-xl font-bold text-white mb-6">Explore Other Canadian Guides</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a 
+            href="/guides/best-canada-iptv" 
+            class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
+          >
+            <span class="text-xs text-red-400 font-bold block mb-1">Pillar Guide</span>
+            <span class="text-sm font-bold text-white group-hover:text-red-400 transition-colors block">
+              Best Canada IPTV 2026: Buyer's Guide & Anti-Buffering
+            </span>
+          </a>
+          <a 
+            href="/guides/iptv-quebec" 
+            class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
+          >
+            <span class="text-xs text-red-400 font-bold block mb-1">Guide Francophone</span>
+            <span class="text-sm font-bold text-white group-hover:text-red-400 transition-colors block">
+              Guide IPTV Québec : Regarder TVA, RDS & Canadiens en 4K
+            </span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+
+  <FloatingWhatsApp />
+  <ExitPopup />
+  <GroupsPopup />
+  <SocialPopup />
+</Layout>

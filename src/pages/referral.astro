@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { Users, Gift, Share2, CheckCircle2, ArrowRight, MessageSquare, Sparkles, ChevronRight, Trophy, DollarSign } from 'lucide-astro';
+
+const title = "Referral Program — IPTV Canada | Earn Free 4K Streaming Months";
+const description = "Join the IPTV Canada Referral Program. Invite friends and family to cut the cord: give $10 CAD discount, get 1 month of 4K streaming free with every referral.";
+const canonicalUrl = "https://iptvcanada.online/referral";
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <StickyHeader />
+
+  <main class="py-16 sm:py-24 bg-[#07090E] relative overflow-hidden flex-1">
+    <!-- Glow Backdrop -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-red-600/15 rounded-full blur-[160px]"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <ChevronRight class="w-3.5 h-3.5" />
+        <span class="text-red-400 font-semibold">Referral Rewards</span>
+      </nav>
+
+      <!-- Hero Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <Gift class="w-3.5 h-3.5" />
+          <span>Canada-Wide Growth Rewards</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-4">
+          Refer a Canadian Friend. <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-400 to-amber-300">
+            Get 1 Month of 4K Streaming FREE.
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Help your friends and family cut ties with expensive $150+/month Canadian cable bills. Every time someone you invite subscribes, you both get rewarded.
+        </p>
+      </div>
+
+      <!-- Visual Lifestyle Referral Graphic -->
+      <div class="mb-12 rounded-3xl overflow-hidden border border-white/10 shadow-2xl max-w-4xl mx-auto group">
+        <picture>
+          <source srcset="/images/cord-cutting-savings.webp" type="image/webp" />
+          <img 
+            src="/images/cord-cutting-savings.jpg" 
+            alt="Happy Canadian family and friends saving money and streaming 4K television together through the IPTV Canada referral program" 
+            width="1280" 
+            height="720" 
+            loading="eager" 
+            decoding="async" 
+            class="w-full h-auto object-cover max-h-[360px] group-hover:scale-[1.01] transition-transform duration-500"
+          />
+        </picture>
+      </div>
+
+      <!-- Two-Sided Reward Banner -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+        
+        <!-- Reward for You -->
+        <div class="rounded-3xl p-8 bg-gradient-to-b from-white/[0.07] to-white/[0.02] border border-white/10 shadow-2xl backdrop-blur-xl flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-red-400 bg-red-600/15 border border-red-500/30 px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
+              Your Reward
+            </span>
+            <h2 class="text-3xl font-extrabold text-white mb-2">1 Month Added Free</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+              For every friend who joins any paid 3, 6, or 12-month Canadian plan, our system automatically tacks an extra 30 days of 4K Ultra HD service onto your existing subscription ($13 CAD value).
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/5 flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+            <CheckCircle2 class="w-4 h-4" />
+            <span>No limit on how many free months you can accumulate</span>
+          </div>
+        </div>
+
+        <!-- Reward for Your Friend -->
+        <div class="rounded-3xl p-8 bg-gradient-to-b from-white/[0.07] to-white/[0.02] border border-white/10 shadow-2xl backdrop-blur-xl flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
+              Their Reward
+            </span>
+            <h2 class="text-3xl font-extrabold text-white mb-2">$10 CAD Off / Bonus Month</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+              Your invited friends receive an instant $10 CAD welcome discount on their first 6 or 12-month plan, or an additional 30 days added to their account upon order.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/5 flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+            <CheckCircle2 class="w-4 h-4" />
+            <span>Includes strict 24-Hour money-back evaluation guarantee</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3-Step Process -->
+      <div class="mb-16">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">How It Works in 3 Simple Steps</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Easy to share on WhatsApp, Facebook, or Email.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/5 text-center">
+            <div class="w-12 h-12 rounded-xl bg-red-600/20 text-red-400 flex items-center justify-center mx-auto mb-4 font-bold text-lg">
+              1
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Share With Friends</h3>
+            <p class="text-xs text-slate-400">
+              Tell your friends in Ontario, Quebec, BC, or anywhere in Canada about IPTV Canada and give them your account email or referral code.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/5 text-center">
+            <div class="w-12 h-12 rounded-xl bg-red-600/20 text-red-400 flex items-center justify-center mx-auto mb-4 font-bold text-lg">
+              2
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">They Subscribe</h3>
+            <p class="text-xs text-slate-400">
+              When ordering their plan, they mention your email or referral code in the WhatsApp order chat or checkout form.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/5 text-center">
+            <div class="w-12 h-12 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center mx-auto mb-4 font-bold text-lg">
+              3
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Free Month Credited</h3>
+            <p class="text-xs text-slate-400">
+              Our automated billing team adds 30 days of free 4K service to your line and applies their welcome discount immediately.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Referral Sharing Generator -->
+      <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-red-950/40 via-slate-900 to-slate-900 border border-red-500/30 text-center">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+          Ready to Start Earning Free Months?
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-6">
+          Message our support team on WhatsApp with your account details to generate your unique referral share link or claim a friend's referral credit.
+        </p>
+
+        <a 
+          href="https://wa.me/18036582620?text=Hello,%20I%20am%20an%20existing%20subscriber%20and%20I%20would%20like%20to%20get%20my%20IPTV%20Canada%20Referral%20Code." 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-600/30 transition-all hover:scale-105"
+        >
+          <MessageSquare class="w-5 h-5" />
+          <span>Get My Referral Link on WhatsApp (+1 803 658 2620)</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>
