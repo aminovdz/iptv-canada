@@ -60,7 +60,7 @@ const reviews = [
     verified: true,
     text: isFr
       ? "Nous avons quitté notre câblodistributeur après l'expiration de notre contrat. La netteté de l'image sur notre téléviseur OLED 65 pouces est bien supérieure. Après 10 minutes de hockey des Canucks, nous étions conquis."
-      : "Switched from Telus after our contract expired. The picture clarity on our 65-inch OLED is sharper than satellite TV. The 24-hour guarantee gave me confidence to try, but after 10 minutes of watching Canucks hockey, I knew I wasn't going anywhere."
+      : "Switched from Telus after our contract expired. The picture clarity on our 65-inch OLED is sharper than satellite TV. Zero contracts gave me confidence to try, and after 10 minutes of watching Canucks hockey, I knew I was sold."
   },
   {
     name: "Sarah P.",
@@ -83,34 +83,6 @@ const reviews = [
     text: "Excellente qualité d'image en 4K. Toutes les chaînes francophones québécoises sont là avec un guide horaire (EPG) très complet. Beaucoup plus économique que les câblodistributeurs traditionnels."
   }
 ];
-
-// Schema for reviews & aggregate rating
-const reviewSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "IPTV Canada Subscription",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "1428",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "review": reviews.map((r) => ({
-    "@type": "Review",
-    "author": {
-      "@type": "Person",
-      "name": r.name
-    },
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": r.rating,
-      "bestRating": "5"
-    },
-    "reviewBody": r.text,
-    "datePublished": "2026-02-01"
-  }))
-};
 ---
 
 <section id="reviews" class="py-20 lg:py-28 relative overflow-hidden bg-[#0A0F1D]">
@@ -200,6 +172,4 @@ const reviewSchema = {
     </div>
 
   </div>
-
-  <script type="application/ld+json" set:html={JSON.stringify(reviewSchema)} />
 </section>

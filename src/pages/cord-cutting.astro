@@ -24,19 +24,25 @@ const description = "Stop overpaying $150/month for Canadian cable. Experience t
 const canonicalUrl = "https://iptvcanada.online/cord-cutting";
 
 const v3Schema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "Service",
+  "@id": `${canonicalUrl}#service`,
   "name": "IPTV Canada Family Cord-Cutter Package",
+  "serviceType": "Canadian Cable Television Alternative",
   "description": description,
-  "brand": {
-    "@type": "Brand",
-    "name": "IPTV Canada"
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://iptvcanada.online/#organization"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
   },
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.9",
     "reviewCount": "1120",
-    "bestRating": "5"
+    "bestRating": "5",
+    "worstRating": "1"
   }
 };
 ---

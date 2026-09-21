@@ -89,8 +89,8 @@ To illustrate the financial impact of choosing the right provider, consider the 
 | **Canadian CDN Nodes** | Proprietary Intranet | None (European / Asian proxies) | **Toronto, Montreal, Vancouver** |
 | **Payment Security** | Direct billing | Foreign credit card gateways | **Direct Interac e-Transfer** |
 | **Contract Required** | 2-Year Mandatory | None | **Zero Contracts (Cancel Anytime)** |
-| **Money-Back Guarantee** | None (Early penalty fees) | Vague / No refunds | **Strict 24-Hour Guarantee** |
-| **Annual Savings** | \$0 (Baseline) | Minor / Risky | **Save \$1,400+ CAD / year** |
+| **Flexibility** | Rigid lock-in | Vague terms | **100% Contract-Free Freedom** |
+| **Annual Savings** | $0 (Baseline) | Minor / Risky | **Save $1,400+ CAD / year** |
 
 ---
 
@@ -98,7 +98,7 @@ To illustrate the financial impact of choosing the right provider, consider the 
 
 Getting started with a top Canadian IPTV service requires no technician visits or drilling through walls. The setup process is 100% digital:
 
-1. **Select Your Subscription:** Choose our **12-Month Best Value plan for \$90 CAD** or a flexible short-term option.
+1. **Select Your Subscription:** Choose our **12-Month Best Value plan for $90 CAD** or a flexible short-term option.
 2. **Complete Interac e-Transfer:** Pay securely directly from your Canadian bank account (RBC, TD, Scotiabank, BMO, CIBC, Desjardins, or Simplii).
 3. **Receive Credentials in Under 5 Minutes:** Your Xtream Codes API login and M3U URL are delivered via WhatsApp or email.
 4. **Download a Media Player:** On your Amazon Firestick 4K, search for and download trusted apps like **IPTV Smarters Pro**, **TiviMate**, or **IBO Player**.
@@ -106,11 +106,11 @@ Getting started with a top Canadian IPTV service requires no technician visits o
 
 ---
 
-## 7. Strict 24-Hour Money-Back Guarantee
+## 7. 100% Contract-Free Streaming Peace of Mind
 
-We believe every Canadian subscriber deserves total peace of mind. Every subscription activated with IPTV Canada is protected by our strict **24-hour money-back guarantee**. 
+We believe every Canadian subscriber deserves total freedom. Unlike traditional cable monopolies that trap families into punitive 2-year lock-in agreements with steep early termination fees, IPTV Canada is 100% contract-free.
 
-If you configure the service on your home internet and streaming hardware, and are not completely satisfied with channel stability, picture sharpness, or zapping speed, contact our Canadian support desk on WhatsApp within 24 hours of purchase for an immediate, hassle-free refund.
+You can subscribe month-to-month or take advantage of our 12-month value plan ($90 CAD) with complete confidence. You retain full control over your subscription with zero hidden fees or automated surprise renewals.
 
 ---
 

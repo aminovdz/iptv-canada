@@ -25,19 +25,24 @@ const canonicalUrl = "https://iptvcanada.online/";
 
 // LocalBusiness & Service schema for Google SERP enhancement
 const homeSchema = {
-  "@context": "https://schema.org",
   "@type": "Service",
-  "serviceType": "IPTV Canada Streaming Service",
+  "@id": "https://iptvcanada.online/#service",
+  "name": "IPTV Canada Streaming Service",
+  "serviceType": "IPTV Television Streaming",
   "provider": {
     "@type": "Organization",
-    "name": "IPTV Canada",
-    "url": "https://iptvcanada.online",
-    "telephone": "+18036582620",
-    "email": "contact@iptvcanada.online"
+    "@id": "https://iptvcanada.online/#organization"
   },
   "areaServed": {
     "@type": "Country",
     "name": "Canada"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "1428",
+    "bestRating": "5",
+    "worstRating": "1"
   },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="tvBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070E1A" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <radialGradient id="tvPurple" cx="25%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="tvTeal" cx="80%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#tvBg)" />
+  <rect width="1200" height="675" fill="url(#tvPurple)" />
+  <rect width="1200" height="675" fill="url(#tvTeal)" />
+  <rect x="30" y="30" width="1140" height="615" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+
+  <!-- Top Badge -->
+  <g transform="translate(60, 60)">
+    <rect width="360" height="38" rx="19" fill="#8B5CF6" fill-opacity="0.2" stroke="#8B5CF6" stroke-opacity="0.5" />
+    <text x="22" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#DDD6FE" letter-spacing="1.5">📺 TOP 5 SMART TV IPTV APPS (2026)</text>
+  </g>
+
+  <!-- Left Headline & Copy -->
+  <g transform="translate(60, 160)">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Space Grotesk', Roboto, sans-serif" font-size="46" font-weight="900" fill="#FFFFFF" letter-spacing="-1">
+      Best IPTV Players for Smart TVs
+    </text>
+    <text y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="800" fill="#A78BFA">
+      Samsung Tizen, LG webOS &amp; Android TV
+    </text>
+    <text y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="500" fill="#94A3B8">
+      TiviMate · IPTV Smarters Pro · IBO Player · XCIPTV · Nanomid
+    </text>
+
+    <!-- Value Pills -->
+    <g transform="translate(0, 160)">
+      <rect width="170" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#8B5CF6" stroke-opacity="0.4" />
+      <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#DDD6FE">✓ No Box Required</text>
+
+      <g transform="translate(185, 0)">
+        <rect width="185" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#06B6D4" stroke-opacity="0.4" />
+        <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#06B6D4">✓ Native EPG TV Guide</text>
+      </g>
+
+      <g transform="translate(385, 0)">
+        <rect width="180" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#34D399" stroke-opacity="0.4" />
+        <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#34D399">✓ 4K HDR Playback</text>
+      </g>
+    </g>
+
+    <!-- Pricing pill -->
+    <g transform="translate(0, 240)">
+      <rect width="360" height="60" rx="16" fill="#0A0F1D" fill-opacity="0.85" stroke="#8B5CF6" stroke-opacity="0.5" stroke-width="1.5" />
+      <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF">12 Months: $90 CAD <tspan font-size="13" font-weight="500" fill="#94A3B8">(All Devices)</tspan></text>
+    </g>
+  </g>
+
+  <!-- Right Graphic: Smart TV App Grid Mockup -->
+  <g transform="translate(680, 110)">
+    <rect width="440" height="440" rx="24" fill="#0E1726" fill-opacity="0.9" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+
+    <!-- App 1: TiviMate -->
+    <g transform="translate(25, 25)">
+      <rect width="390" height="68" rx="12" fill="#1E293B" stroke="#8B5CF6" stroke-opacity="0.4" />
+      <circle cx="36" cy="34" r="18" fill="#8B5CF6" fill-opacity="0.2" />
+      <text x="28" y="40" font-size="16">⭐</text>
+      <text x="68" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">1. TiviMate IPTV Player</text>
+      <text x="68" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#94A3B8">#1 for Android TV &amp; Fire TV · Best Canadian EPG</text>
+      <text x="320" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#34D399">9.9/10</text>
+    </g>
+
+    <!-- App 2: IPTV Smarters Pro -->
+    <g transform="translate(25, 105)">
+      <rect width="390" height="68" rx="12" fill="#1E293B" stroke="#FFFFFF" stroke-opacity="0.08" />
+      <circle cx="36" cy="34" r="18" fill="#3B82F6" fill-opacity="0.2" />
+      <text x="28" y="40" font-size="16">📱</text>
+      <text x="68" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">2. IPTV Smarters Pro</text>
+      <text x="68" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Samsung Tizen &amp; LG webOS · Multi-Screen View</text>
+      <text x="320" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#34D399">9.5/10</text>
+    </g>
+
+    <!-- App 3: IBO Player -->
+    <g transform="translate(25, 185)">
+      <rect width="390" height="68" rx="12" fill="#1E293B" stroke="#FFFFFF" stroke-opacity="0.08" />
+      <circle cx="36" cy="34" r="18" fill="#EC4899" fill-opacity="0.2" />
+      <text x="28" y="40" font-size="16">⚡</text>
+      <text x="68" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">3. IBO Player Pro</text>
+      <text x="68" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#94A3B8">Fast zapping on Samsung/LG TVs · MAC / Key Auth</text>
+      <text x="320" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#34D399">9.4/10</text>
+    </g>
+
+    <!-- Compatible OS Banner -->
+    <g transform="translate(25, 270)">
+      <rect width="390" height="140" rx="14" fill="#FFFFFF" fill-opacity="0.03" />
+      <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#DDD6FE" letter-spacing="1">CANADIAN SMART TV COMPATIBILITY</text>
+      <text x="20" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Samsung Smart Hub (Tizen 2018–2026)</text>
+      <text x="20" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">LG Content Store (webOS 4.0–24)</text>
+      <text x="20" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Sony, TCL &amp; Hisense (Google TV / Android TV)</text>
+    </g>
+  </g>
+</svg>

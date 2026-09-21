@@ -107,11 +107,11 @@ L'activation de votre accès IPTV Québec ne prend que quelques minutes et ne re
 
 ---
 
-## 8. Garantie de remboursement stricte de 24 heures
+## 8. Télévision 100 % Sans Engagement au Québec
 
-Pour vous permettre d'évaluer la stabilité de nos flux en toute confiance, chaque nouvel abonnement est couvert par notre **garantie de remboursement stricte de 24 heures**.
+Pour vous offrir une tranquillité d'esprit absolue, chaque abonnement avec IPTV Canada est 100 % libre de contrat. Contrairement aux distributeurs traditionnels comme Vidéotron ou Bell qui exigent des ententes de 24 mois avec pénalités de départ hâtif, vous gardez le contrôle total.
 
-Si vous installez notre service sur votre équipement et que la fluidité ou la qualité d'image ne répond pas pleinement à vos attentes, écrivez simplement à notre service à la clientèle sur WhatsApp dans les 24 heures suivant votre activation pour obtenir un remboursement intégral et immédiat.
+Profitez de nos tarifs avantageux de 90 $ CAD pour 12 mois complets ou de nos forfaits flexibles de courte durée, sans frais cachés de location de récepteur.
 
 ---
 

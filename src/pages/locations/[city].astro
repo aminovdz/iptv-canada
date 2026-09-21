@@ -252,7 +252,6 @@ const htmlLang = isFrench ? 'fr-CA' : 'en-CA';
 
 // Localized LocalBusiness / Service Schema
 const citySchema = {
-  "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": `${canonicalUrl}#localbusiness`,
   "name": `IPTV Canada - ${city.name}`,
@@ -261,6 +260,13 @@ const citySchema = {
   "telephone": "+18036582620",
   "email": "contact@iptvcanada.online",
   "priceRange": "$13 - $90 CAD",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "1428",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
   "address": {
     "@type": "PostalAddress",
     "addressLocality": city.name,

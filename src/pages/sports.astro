@@ -24,19 +24,25 @@ const description = "Stream every live NHL hockey game, CFL, NBA, and internatio
 const canonicalUrl = "https://iptvcanada.online/sports";
 
 const v2Schema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "IPTV Canada Sports Edition",
+  "@type": "Service",
+  "@id": `${canonicalUrl}#service`,
+  "name": "IPTV Canada Sports Edition - Live NHL & Canadian Sports",
+  "serviceType": "Live Sports IPTV Streaming",
   "description": description,
-  "brand": {
-    "@type": "Brand",
-    "name": "IPTV Canada"
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://iptvcanada.online/#organization"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
   },
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.9",
     "reviewCount": "892",
-    "bestRating": "5"
+    "bestRating": "5",
+    "worstRating": "1"
   }
 };
 ---

@@ -26,7 +26,7 @@ import {
 export const prerender = true;
 
 // Retrieve guides from Content Collection
-let rawGuides = [];
+let rawGuides: any[] = [];
 try {
   rawGuides = await getCollection('guides');
 } catch (e) {
@@ -49,41 +49,16 @@ const defaultGuides = [
       heroImageAlt: 'Best Canada IPTV 4K Ultra HD streaming live Canadian sports and news in a modern living room',
       featured: true
     }
-  },
-  {
-    slug: 'iptv-quebec',
-    data: {
-      title: "Guide IPTV Québec 2026 : Regarder les Chaînes Québécoises & Canadiens (CH) en 4K",
-      description: "Découvrez comment regarder 100% des chaînes québécoises (TVA, RDS, Radio-Canada, Noovo) et tous les matchs des Canadiens de Montréal en 4K sans câble et sans contrat avec paiement Interac.",
-      pubDate: new Date('2026-01-20'),
-      category: 'Télévision Québécoise',
-      author: 'Équipe Technique IPTV Canada',
-      language: 'fr',
-      tags: ['IPTV Québec', 'Canadiens de Montréal', 'RDS', 'TVA Sports', 'Virement Interac'],
-      heroImage: '/images/quebec-iptv-banner.svg',
-      heroImageAlt: 'Guide IPTV Québec 2026 chaînes québécoises TVA, RDS, Radio-Canada et Canadiens de Montréal en 4K',
-      featured: false
-    }
-  },
-  {
-    slug: 'iptv-brampton',
-    data: {
-      title: "Brampton IPTV Guide 2026: Live Cricket (IPL), Canadian Sports & South Asian Feeds",
-      description: "Everything Peel Region cord-cutters need to know: streaming live IPL cricket, ICC tournaments, Bollywood cinema, alongside CP24, Sportsnet, and TSN with zero buffering on Rogers & Bell fiber.",
-      pubDate: new Date('2026-02-01'),
-      category: 'Sports & Cricket',
-      author: 'Rajiv Patel, Network Streaming Engineer',
-      language: 'en',
-      tags: ['IPTV Brampton', 'Live Cricket', 'IPL 2026', 'Willow TV', 'Peel Region'],
-      heroImage: '/images/brampton-cricket-banner.svg',
-      heroImageAlt: 'Brampton IPTV Guide 2026 live IPL cricket Willow TV and Peel Region sports',
-      featured: false
-    }
   }
 ];
 
-// Merge collection guides with default structure if empty
-const guidesList = rawGuides && rawGuides.length > 0 ? rawGuides : defaultGuides;
+// Merge and sort all guides by pubDate descending (newest first)
+const allGuidesList = rawGuides && rawGuides.length > 0 ? rawGuides : defaultGuides;
+const guidesList = allGuidesList.sort((a: any, b: any) => {
+  const dateA = new Date(a.data.pubDate).getTime();
+  const dateB = new Date(b.data.pubDate).getTime();
+  return dateB - dateA;
+});
 
 // Identify featured guide
 const featuredGuide = guidesList.find((g: any) => g.data.featured) || guidesList[0];
@@ -95,7 +70,6 @@ const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https:/
 const canonicalUrl = `${siteUrl}/guides`;
 
 const collectionSchema = {
-  "@context": "https://schema.org",
   "@type": "CollectionPage",
   "@id": `${canonicalUrl}#collection`,
   "name": title,
@@ -335,7 +309,7 @@ const collectionSchema = {
       <!-- Free Trial & Plan CTA Section -->
       <CTASection 
         title="Ready to Put These Guides Into Practice?"
-        description="Experience the highest rated Canadian IPTV service. Watch your favorite teams and shows in 4K with our strict 24-hour money-back guarantee."
+        description="Experience the highest rated Canadian IPTV service. Watch your favorite teams and shows in 4K with 100% contract-free Canadian streaming."
         buttonText="View All Canadian Plans (from $13 CAD)"
         buttonLink="/#pricing"
         secondaryText="Request 24h Free Trial on WhatsApp"

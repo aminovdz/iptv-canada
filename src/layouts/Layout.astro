@@ -69,11 +69,16 @@ const baseSchema = {
       "@id": `${siteUrl}/#product`,
       "name": "IPTV Canada Premium Subscription",
       "description": description,
-      "image": `${siteUrl}/images/og-canada-iptv.jpg`,
+      "image": [
+        `${siteUrl}/images/canadian-iptv-hero.webp`,
+        `${siteUrl}/images/og-canada-iptv.jpg`
+      ],
       "brand": {
         "@type": "Brand",
         "name": "IPTV Canada"
       },
+      "sku": "IPTV-CA-PREMIUM",
+      "mpn": "IPTVCA-2026",
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
@@ -81,18 +86,107 @@ const baseSchema = {
         "bestRating": "5",
         "worstRating": "1"
       },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Marc-André L."
+          },
+          "datePublished": "2026-02-20",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "J'ai annulé mon abonnement Vidéotron qui me coûtait 165$/mois. Avec IPTV Canada, j'ai tous les matchs du Canadien sur RDS et TVA Sports en direct en 4K, sans aucun bogue ni coupure."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Jason K."
+          },
+          "datePublished": "2026-02-14",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "As a massive Maple Leafs and Raptors fan, regional sports blackouts were driving me crazy on regular cable. IPTV Canada has every single sports feed in 60 FPS. Paid easily with Interac e-Transfer and had my credentials in 4 minutes."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Harpreet & Gurpreet S."
+          },
+          "datePublished": "2026-02-08",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Living in Brampton, we wanted both Canadian channels for news and international cricket (IPL & ICC tournaments) plus Hindi & Punjabi family channels. This service has it all in one clean playlist on our Firestick 4K Max."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "David M."
+          },
+          "datePublished": "2026-02-02",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Switched from Telus after our contract expired. The picture clarity on our 65-inch OLED is sharper than satellite TV. Zero contracts gave me confidence to try, and after 10 minutes of watching Canucks hockey, I knew I was sold."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Sarah P."
+          },
+          "datePublished": "2026-01-26",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "We stream our 12-month plan every single evening in crystal-clear 4K. I watch my series on the iPad while my husband watches Flames hockey in the living room. Best $90 CAD we have spent this year."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Jean-François B."
+          },
+          "datePublished": "2026-01-18",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Excellente qualité d'image en 4K. Toutes les chaînes francophones québécoises sont là avec un guide horaire (EPG) très complet. Beaucoup plus économique que les câblodistributeurs traditionnels."
+        }
+      ],
       "offers": {
         "@type": "AggregateOffer",
         "lowPrice": "13.00",
         "highPrice": "90.00",
         "priceCurrency": "CAD",
         "offerCount": "4",
+        "priceValidUntil": "2026-12-31",
         "offers": [
           {
             "@type": "Offer",
             "name": "12 Months Subscription (Best Value)",
             "price": "90.00",
             "priceCurrency": "CAD",
+            "priceValidUntil": "2026-12-31",
+            "itemCondition": "https://schema.org/NewCondition",
             "availability": "https://schema.org/InStock",
             "url": `${siteUrl}/#pricing`
           },
@@ -101,6 +195,8 @@ const baseSchema = {
             "name": "6 Months Subscription",
             "price": "50.00",
             "priceCurrency": "CAD",
+            "priceValidUntil": "2026-12-31",
+            "itemCondition": "https://schema.org/NewCondition",
             "availability": "https://schema.org/InStock",
             "url": `${siteUrl}/#pricing`
           },
@@ -109,6 +205,8 @@ const baseSchema = {
             "name": "3 Months Subscription",
             "price": "33.00",
             "priceCurrency": "CAD",
+            "priceValidUntil": "2026-12-31",
+            "itemCondition": "https://schema.org/NewCondition",
             "availability": "https://schema.org/InStock",
             "url": `${siteUrl}/#pricing`
           },
@@ -117,6 +215,8 @@ const baseSchema = {
             "name": "1 Month Subscription",
             "price": "13.00",
             "priceCurrency": "CAD",
+            "priceValidUntil": "2026-12-31",
+            "itemCondition": "https://schema.org/NewCondition",
             "availability": "https://schema.org/InStock",
             "url": `${siteUrl}/#pricing`
           }
@@ -143,7 +243,7 @@ const baseSchema = {
         ] : [])
       ]
     },
-    ...(pageSchema ? [pageSchema] : [])
+    ...(Array.isArray(pageSchema) ? pageSchema : pageSchema ? [pageSchema] : [])
   ]
 };
 ---

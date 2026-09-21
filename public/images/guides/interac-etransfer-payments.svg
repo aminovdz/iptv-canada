@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="intBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070E1A" />
+      <stop offset="50%" stop-color="#19150B" />
+      <stop offset="100%" stop-color="#0D1A1F" />
+    </linearGradient>
+    <radialGradient id="intYellow" cx="20%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="intEmerald" cx="80%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#intBg)" />
+  <rect width="1200" height="675" fill="url(#intYellow)" />
+  <rect width="1200" height="675" fill="url(#intEmerald)" />
+  <rect x="30" y="30" width="1140" height="615" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+
+  <!-- Top Badge -->
+  <g transform="translate(60, 60)">
+    <rect width="360" height="38" rx="19" fill="#F59E0B" fill-opacity="0.2" stroke="#F59E0B" stroke-opacity="0.5" />
+    <text x="22" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#FDE68A" letter-spacing="1.5">🍁 100% SECURE CANADIAN BANKING</text>
+  </g>
+
+  <!-- Left Headline & Copy -->
+  <g transform="translate(60, 160)">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Space Grotesk', Roboto, sans-serif" font-size="46" font-weight="900" fill="#FFFFFF" letter-spacing="-1">
+      Interac e-Transfer IPTV
+    </text>
+    <text y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="800" fill="#FBBF24">
+      Why Canadian Cord-Cutters Demand It
+    </text>
+    <text y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="500" fill="#94A3B8">
+      Zero Credit Card Risk · No Foreign Conversion Fees · 5-Min Auto Activation
+    </text>
+
+    <!-- Value Pills -->
+    <g transform="translate(0, 160)">
+      <rect width="170" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#F59E0B" stroke-opacity="0.4" />
+      <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FDE68A">✓ 100% Bank Safe</text>
+
+      <g transform="translate(185, 0)">
+        <rect width="185" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#10B981" stroke-opacity="0.4" />
+        <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#34D399">✓ 0% Foreign Fees</text>
+      </g>
+
+      <g transform="translate(385, 0)">
+        <rect width="180" height="42" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.4" />
+        <text x="18" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#38BDF8">✓ Instant Delivery</text>
+      </g>
+    </g>
+
+    <!-- Pricing pill -->
+    <g transform="translate(0, 240)">
+      <rect width="360" height="60" rx="16" fill="#0A0F1D" fill-opacity="0.85" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1.5" />
+      <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF">12 Months: $90 CAD <tspan font-size="13" font-weight="500" fill="#94A3B8">(Exact CAD Total)</tspan></text>
+    </g>
+  </g>
+
+  <!-- Right Graphic: Interac Card Mockup & Banks -->
+  <g transform="translate(680, 110)">
+    <rect width="440" height="440" rx="24" fill="#0E1726" fill-opacity="0.9" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+
+    <!-- Interac Box -->
+    <g transform="translate(25, 25)">
+      <rect width="390" height="130" rx="14" fill="#141F1A" stroke="#F59E0B" stroke-opacity="0.4" />
+      <rect x="25" y="25" width="70" height="35" rx="6" fill="#F59E0B" />
+      <text x="35" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="900" fill="#000000">Interac</text>
+      <text x="110" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">Verified Canadian Merchant</text>
+      <text x="25" y="85" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#34D399">✓ Direct Canadian Dollar Clearing (CAD)</text>
+      <text x="25" y="105" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">Encrypted 256-bit bank-to-bank transfer</text>
+    </g>
+
+    <!-- Supported Banks Grid -->
+    <g transform="translate(25, 175)">
+      <rect width="390" height="235" rx="14" fill="#FFFFFF" fill-opacity="0.03" />
+      <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" fill="#FDE68A" letter-spacing="1">ACCEPTED CANADIAN INSTITUTIONS</text>
+      
+      <g transform="translate(20, 50)">
+        <rect width="165" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.05" />
+        <text x="15" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">🍁 RBC Royal Bank</text>
+      </g>
+      <g transform="translate(195, 50)">
+        <rect width="165" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.05" />
+        <text x="15" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">🍁 TD Canada Trust</text>
+      </g>
+
+      <g transform="translate(20, 100)">
+        <rect width="165" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.05" />
+        <text x="15" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">🍁 Scotiabank</text>
+      </g>
+      <g transform="translate(195, 100)">
+        <rect width="165" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.05" />
+        <text x="15" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">🍁 BMO Bank of MTL</text>
+      </g>
+
+      <g transform="translate(20, 150)">
+        <rect width="165" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.05" />
+        <text x="15" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">🍁 CIBC</text>
+      </g>
+      <g transform="translate(195, 150)">
+        <rect width="165" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.05" />
+        <text x="15" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">⚜️ Desjardins &amp; BNC</text>
+      </g>
+
+      <text x="20" y="215" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#34D399">⚡ Credentials delivered via WhatsApp in 5 minutes</text>
+    </g>
+  </g>
+</svg>

@@ -108,11 +108,11 @@ Setting up IPTV Canada in your Brampton home takes less than 5 minutes on standa
 
 ---
 
-## 8. Strict 24-Hour Money-Back Guarantee
+## 8. 100% Contract-Free Canadian Streaming
 
-We take pride in delivering the most dependable Canadian IPTV infrastructure. To ensure complete confidence, every new subscription is backed by our strict **24-hour money-back guarantee**.
+We take pride in delivering the most dependable Canadian IPTV infrastructure. To ensure complete freedom and peace of mind, every subscription with IPTV Canada is 100% contract-free.
 
-Test the service on your home internet in Brampton. If you encounter any technical buffering or are not 100% satisfied with our stream stability, message our support team on WhatsApp within 24 hours of purchase for an immediate, full refund.
+Test the service on your home internet in Brampton. Enjoy total flexibility with our 12-month value plan ($90 CAD) or flexible short-term options, with zero hidden hardware fees or unexpected recurring charges.
 
 ---
 

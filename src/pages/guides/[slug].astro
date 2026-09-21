@@ -62,8 +62,7 @@ export async function getStaticPaths() {
         { id: "cdn-latency", title: "3. The Technical Difference: Canadian Edge Nodes vs. Offshore Proxies" },
         { id: "sports-blackouts", title: "4. Watching Canadian Sports Without Regional Blackouts" },
         { id: "pricing-interac", title: "5. Transparent Pricing & Safe Interac e-Transfer" },
-        { id: "step-setup", title: "6. Quick 5-Minute Firestick & Smart TV Setup" },
-        { id: "faq", title: "7. Frequently Asked Questions" }
+        { id: "step-setup", title: "6. Quick 5-Minute Firestick & Smart TV Setup" }
       ],
       sections: [
         {
@@ -140,7 +139,7 @@ export async function getStaticPaths() {
               <li><strong>3 Months Plan:</strong> $33 CAD</li>
               <li><strong>1 Month Plan:</strong> $13 CAD</li>
             </ul>
-            <p>Every purchase is backed by our strict <strong>24-hour money-back guarantee</strong>. If you are not completely satisfied with channel stability or quality, our team issues an immediate refund upon request.</p>
+            <p>Enjoy total flexibility with zero contracts, zero equipment rentals, and complete peace of mind with our 100% Canadian-operated network.</p>
           `
         },
         {
@@ -174,7 +173,7 @@ export async function getStaticPaths() {
         "IPTV Canada offre un forfait 12 mois complet pour seulement 90 $ CAD, sans aucun engagement et sans équipement à louer.",
         "Notre infrastructure dispose de serveurs de relais dédiés à Montréal et dans la Capitale-Nationale assurant une latence inférieure à 6ms.",
         "Toutes les chaînes québécoises majeures (TVA, RDS 1-2, TVA Sports 1-2, ICI Radio-Canada, Noovo, Télé-Québec) sont diffusées en direct en 4K 60FPS.",
-        "Paiement 100 % sécurisé par Virement Interac en dollars canadiens et garantie de remboursement stricte de 24 heures."
+        "Paiement 100 % sécurisé par Virement Interac en dollars canadiens et service 100 % libre de tout contrat."
       ],
       toc: [
         { id: "crise-cable-qc", title: "1. Pourquoi les Québécois abandonnent le câble traditionnel" },
@@ -226,7 +225,7 @@ export async function getStaticPaths() {
               <li><strong>Forfait 3 Mois :</strong> 33 $ CAD</li>
               <li><strong>Forfait 1 Mois :</strong> 13 $ CAD</li>
             </ul>
-            <p>Payez facilement par <strong>Virement Interac</strong> depuis Desjardins, Banque Nationale, RBC, TD, BMO ou Scotia. Vos accès sont expédiés en moins de 5 minutes avec notre garantie stricte de remboursement de 24 heures.</p>
+            <p>Payez facilement par <strong>Virement Interac</strong> depuis Desjardins, Banque Nationale, RBC, TD, BMO ou Scotia. Vos accès sont expédiés en moins de 5 minutes avec notre service 100 % sans contrat.</p>
           `
         }
       ]
@@ -297,21 +296,28 @@ export async function getStaticPaths() {
               <li><strong>3 Months:</strong> $33 CAD</li>
               <li><strong>1 Month:</strong> $13 CAD</li>
             </ul>
-            <p>Protected by our strict <strong>24-hour money-back guarantee</strong>. Set up your Firestick or Android TV within 5 minutes of activation.</p>
+            <p>Protected by our 100% contract-free streaming commitment. Set up your Firestick or Android TV within 5 minutes of activation.</p>
           `
         }
       ]
     }
   };
 
-  // If collection has entries, map them; otherwise use fallbacks
-  const paths = Object.keys(fallbackGuides).map((slug) => {
+  // Combine all collection entries and any fallback keys
+  const allSlugs = new Set([
+    ...entries.map((e) => e.slug),
+    ...Object.keys(fallbackGuides)
+  ]);
+
+  const paths = Array.from(allSlugs).map((slug) => {
     const entry = entries.find((e) => e.slug === slug);
+    const guideData = fallbackGuides[slug] || {};
     return {
       params: { slug },
       props: {
         entry,
-        guideData: fallbackGuides[slug]
+        guideData,
+        allGuides: entries
       }
     };
   });
@@ -319,30 +325,35 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { entry, guideData } = Astro.props;
+const { entry, guideData = {}, allGuides = [] } = Astro.props;
 const { slug } = Astro.params;
 
 // If entry exists, render entry content, else use fallback sections
-const Content = entry ? (await entry.render()).Content : null;
-const title = entry?.data?.title || guideData.title;
-const description = entry?.data?.description || guideData.metaDescription;
-const category = entry?.data?.category || guideData.category;
-const author = entry?.data?.author || guideData.author;
-const authorRole = guideData.authorRole || "Canadian Telecom Specialist";
-const pubDate = entry?.data?.pubDate || guideData.pubDate;
+const rendered = entry ? await entry.render() : null;
+const Content = rendered ? rendered.Content : null;
+const title = entry?.data?.title || guideData.title || "Canadian IPTV Guide";
+const description = entry?.data?.description || guideData.metaDescription || "Expert guide for Canadian IPTV cord-cutters.";
+const category = entry?.data?.category || guideData.category || "Streaming Guide";
+const author = entry?.data?.author || guideData.author || "IPTV Canada Technical Team";
+const authorRole = entry?.data?.authorRole || guideData.authorRole || "Canadian Telecom Specialist";
+const pubDate = entry?.data?.pubDate || guideData.pubDate || new Date();
 const heroImage = entry?.data?.heroImage || guideData.heroImage;
-const heroImageAlt = entry?.data?.heroImageAlt || guideData.heroImageAlt;
-const readTime = guideData.readTime || "8 min read";
-const keyTakeaways = guideData.keyTakeaways || [];
+const heroImageAlt = entry?.data?.heroImageAlt || guideData.heroImageAlt || title;
+const readTime = entry?.data?.readTime || guideData.readTime || "9 min read";
+const language = entry?.data?.language || guideData.language || "en";
+const keyTakeaways = entry?.data?.keyTakeaways || guideData.keyTakeaways || [];
 const toc = guideData.toc || [];
 const sections = guideData.sections || [];
+const faqList = entry?.data?.faq || [];
+
+// Other guides for recommendation
+const otherGuides = allGuides.filter((g: any) => g.slug !== slug).slice(0, 4);
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvcanada.online';
 const canonicalUrl = `${siteUrl}/guides/${slug}`;
 
-// Schema Article JSON-LD
-const articleSchema = {
-  "@context": "https://schema.org",
+// Schema Article JSON-LD (Server-Side Rendered)
+const articleSchema: any = {
   "@type": "TechArticle",
   "@id": `${canonicalUrl}#article`,
   "headline": title,
@@ -364,16 +375,38 @@ const articleSchema = {
       "url": `${siteUrl}/favicon.svg`
     }
   },
-  "inLanguage": guideData.language === 'fr' ? 'fr-CA' : 'en-CA'
+  "inLanguage": language === 'fr' ? 'fr-CA' : 'en-CA'
 };
+
+if (heroImage) {
+  articleSchema.image = `${siteUrl}${heroImage}`;
+}
+
+// Server-side FAQPage schema if FAQ items are present
+let pageSchema: any = articleSchema;
+if (faqList && faqList.length > 0) {
+  const faqSchema = {
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    "mainEntity": faqList.map((item: any) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
+      }
+    }))
+  };
+  pageSchema = [articleSchema, faqSchema];
+}
 ---
 
 <Layout 
   title={`${title} | IPTV Canada`}
   description={description}
   canonicalUrl={canonicalUrl}
-  pageSchema={articleSchema}
-  lang={guideData.language === 'fr' ? 'fr-CA' : 'en-CA'}
+  pageSchema={pageSchema}
+  lang={language === 'fr' ? 'fr-CA' : 'en-CA'}
 >
   <StickyHeader />
 
@@ -504,6 +537,29 @@ const articleSchema = {
         )}
       </article>
 
+      <!-- Frequently Asked Questions (Interactive Accordion & FAQ Schema) -->
+      {faqList && faqList.length > 0 && (
+        <section class="mb-16 pt-8 border-t border-white/10" id="faq">
+          <div class="flex items-center gap-2 text-red-400 font-extrabold text-sm uppercase tracking-wider mb-6">
+            <HelpCircle class="w-4 h-4" />
+            <span>Frequently Asked Questions</span>
+          </div>
+          <div class="space-y-4">
+            {faqList.map((item: any) => (
+              <details class="group rounded-2xl bg-white/[0.02] border border-white/10 p-5 open:bg-white/[0.04] transition-all">
+                <summary class="flex items-center justify-between cursor-pointer font-bold text-white text-base list-none">
+                  <span>{item.question}</span>
+                  <span class="text-red-400 font-bold text-lg group-open:rotate-45 transition-transform duration-300 ml-4 shrink-0">+</span>
+                </summary>
+                <p class="mt-4 text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
       <!-- High-Converting Mid/End Article CTA Box -->
       <div class="glass-card rounded-3xl p-8 border-2 border-red-500/40 bg-gradient-to-br from-red-950/40 via-slate-900 to-slate-900 shadow-2xl mb-16 text-center sm:text-left relative overflow-hidden">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -515,7 +571,7 @@ const articleSchema = {
               Ready to Cut Your Cable Bill by $1,400+ CAD?
             </h3>
             <p class="text-sm text-slate-300 max-w-xl">
-              Get our <strong>12-Month Plan for only $90 CAD</strong>. Instant activation via Interac e-Transfer, 4K 60FPS sports feeds, and our strict 24-hour money-back guarantee.
+              Get our <strong>12-Month Plan for only $90 CAD</strong>. Instant activation via Interac e-Transfer, 4K 60FPS sports feeds, and 100% contract-free streaming.
             </p>
           </div>
 
@@ -543,7 +599,7 @@ const articleSchema = {
         <AlertCircle class="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
         <div>
           <span class="font-semibold text-slate-300 block mb-1">Canadian Legal & CRTC Note:</span>
-          IPTV Canada provides independent streaming infrastructure. We do not host or broadcast unauthorized copyrighted media. Our services comply with standard Canadian digital data carrier requirements and our strict 24-hour money-back guarantee applies to all valid activation requests.
+          IPTV Canada provides independent streaming infrastructure. We do not host or broadcast unauthorized copyrighted media. Our services comply with standard Canadian digital data carrier requirements with transparent, contract-free Canadian pricing.
         </div>
       </div>
 
@@ -551,24 +607,40 @@ const articleSchema = {
       <div class="pt-8 border-t border-white/10 mb-16">
         <h3 class="text-xl font-bold text-white mb-6">Explore Other Canadian Guides</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a 
-            href="/guides/best-canada-iptv" 
-            class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
-          >
-            <span class="text-xs text-red-400 font-bold block mb-1">Pillar Guide</span>
-            <span class="text-sm font-bold text-white group-hover:text-red-400 transition-colors block">
-              Best Canada IPTV 2026: Buyer's Guide & Anti-Buffering
-            </span>
-          </a>
-          <a 
-            href="/guides/iptv-quebec" 
-            class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
-          >
-            <span class="text-xs text-red-400 font-bold block mb-1">Guide Francophone</span>
-            <span class="text-sm font-bold text-white group-hover:text-red-400 transition-colors block">
-              Guide IPTV Québec : Regarder TVA, RDS & Canadiens en 4K
-            </span>
-          </a>
+          {otherGuides.length > 0 ? (
+            otherGuides.map((guide: any) => (
+              <a 
+                href={`/guides/${guide.slug}`} 
+                class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
+              >
+                <span class="text-xs text-red-400 font-bold block mb-1">{guide.data.category}</span>
+                <span class="text-sm font-bold text-white group-hover:text-red-400 transition-colors block">
+                  {guide.data.title}
+                </span>
+              </a>
+            ))
+          ) : (
+            <>
+              <a 
+                href="/guides/best-canada-iptv" 
+                class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
+              >
+                <span class="text-xs text-red-400 font-bold block mb-1">Pillar Guide</span>
+                <span class="text-sm font-bold text-white group-hover:text-red-400 transition-colors block">
+                  Best Canada IPTV 2026: Buyer's Guide & Anti-Buffering
+                </span>
+              </a>
+              <a 
+                href="/guides/iptv-quebec" 
+                class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
+              >
+                <span class="text-xs text-red-400 font-bold block mb-1">Guide Francophone</span>
+                <span class="text-sm font-bold text-white group-hover:text-red-400 transition-colors block">
+                  Guide IPTV Québec : Regarder TVA, RDS & Canadiens en 4K
+                </span>
+              </a>
+            </>
+          )}
         </div>
       </div>
 
