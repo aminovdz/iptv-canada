@@ -1,8 +1,8 @@
 ---
-title: "TiviMate IPTV Setup Guide: Configuring Canadian EPG, Catchup & 4K Streams"
-description: "Master TiviMate on Firestick and Android TV in Canada. Complete guide to Xtream Codes setup, Canadian EPG electronic program guide, time-shifting, catchup, and buffer tuning."
+title: "TiviMate Setup Guide Canada: EPG, Catchup & 4K Tuning"
+description: "Master TiviMate on Firestick and Android TV in Canada. Configure Xtream Codes, EST/PST EPG time-shifting, multi-view sports, and buffer settings."
 pubDate: 2026-02-24
-updatedDate: 2026-02-25
+updatedDate: 2026-12-16
 heroImage: "/images/guides/tivimate-setup-guide.svg"
 heroImageAlt: "TiviMate IPTV setup guide Canada configuring Canadian EPG TV guide catchup and 4K streams"
 category: "Hardware Setup"
@@ -28,9 +28,6 @@ faq:
   - question: "Can I use TiviMate on my phone or tablet?"
     answer: "TiviMate is specifically designed for TV screens and remote controls running Android TV or Fire OS. While it can run on some Android tablets, it is heavily optimized for large television navigation."
 ---
-
-# TiviMate IPTV Setup Guide: Configuring Canadian EPG, Catchup & 4K Streams
-
 If you ask any experienced cord-cutter in Canada which application offers the absolute best live television experience on an Amazon Firestick or Android TV, the answer is unanimous: **TiviMate**.
 
 Unlike mobile-ported apps with clunky touchscreen menus, TiviMate was engineered from the ground up specifically for large television displays and handheld remote controls. Its fluid, cable-style **Electronic Program Guide (EPG)**, rapid channel zapping, and advanced video engine deliver an interface that looks and feels significantly more modern than Rogers Ignite or Bell Fibe TV set-top boxes.
@@ -38,7 +35,6 @@ Unlike mobile-ported apps with clunky touchscreen menus, TiviMate was engineered
 In this definitive Canadian setup guide, we walk you through installing TiviMate on your Firestick or Android TV, configuring your subscription using the Xtream Codes API, tuning Canadian EPG schedules, and enabling multi-screen 4K sports playback.
 
 ---
-
 ## 1. Why TiviMate is the #1 IPTV Player for Canadian Viewers
 
 Before diving into configuration, here is what makes TiviMate the undisputed champion for Canadian households:
@@ -50,7 +46,6 @@ Before diving into configuration, here is what makes TiviMate the undisputed cha
 5. **Catch-up TV & Cloud Recording:** Replay sports highlights or prime-time shows that aired over the past 7 days directly from the guide.
 
 ---
-
 ## 2. Step 1: Install TiviMate on Amazon Firestick / Fire TV
 
 Because TiviMate is not hosted on the default Amazon Appstore, we use the trusted **Downloader** application to install it safely:
@@ -65,7 +60,6 @@ Because TiviMate is not hosted on the default Amazon Appstore, we use the truste
 *(Note for Android TV / Google TV users: You can download TiviMate directly from the Google Play Store on your Sony, TCL, Hisense, or Chromecast device).*
 
 ---
-
 ## 3. Step 2: Configure Your Canadian IPTV Playlist (Xtream Codes API)
 
 While TiviMate supports basic M3U playlist URLs, the **Xtream Codes API** method is vastly superior because it updates channel categories, new VOD movies, and EPG schedules dynamically.
@@ -82,7 +76,6 @@ While TiviMate supports basic M3U playlist URLs, the **Xtream Codes API** method
 7. Click **Done** to open your brand-new television guide!
 
 ---
-
 ## 4. Step 3: Calibrating the Canadian Electronic Program Guide (EPG)
 
 Canada spans six distinct time zones. Ensuring that your TV guide shows what is currently airing on Sportsnet, TSN, CBC, and TVA requires correct EPG calibration:
@@ -100,7 +93,6 @@ If the program guide shows a hockey game starting at 4:00 PM when it actually st
 4. Adjust the offset hours (+1, -1, +3, etc.) until the guide timeline matches your local clock exactly (e.g., Eastern Time EST/EDT or Pacific Time PST/PDT).
 
 ---
-
 ## 5. Step 4: Pro Settings for Canadian Sports & 4K Streaming
 
 To squeeze the absolute maximum performance from your hardware and eliminate any potential buffering during peak hockey and sports moments, apply these settings:
@@ -121,7 +113,6 @@ To squeeze the absolute maximum performance from your hardware and eliminate any
 - Toggle **Passthrough** to **ON** if your Firestick is connected to a soundbar or home theater AV receiver to enjoy full Dolby 5.1 crowd atmosphere.
 
 ---
-
 ## 6. How to Use TiviMate Multi-View (Watch 4 Games at Once)
 
 One of TiviMate's most jaw-dropping features is **Multi-View**:
@@ -148,7 +139,6 @@ One of TiviMate's most jaw-dropping features is **Multi-View**:
 5. Use the arrow keys on your remote to highlight any pane and press Select to instantly switch which audio track you are listening to!
 
 ---
-
 ## TiviMate Settings Summary Checklist
 
 | Setting | Recommended Value | Purpose |
@@ -161,7 +151,6 @@ One of TiviMate's most jaw-dropping features is **Multi-View**:
 | **Video Decoder** | Hardware (HW) | delegates decoding to Firestick GPU to prevent overheating |
 
 ---
-
 ## Unlock TiviMate's Full Potential with IPTV Canada
 
 An extraordinary media player like TiviMate requires a lightning-fast, Canadian-optimized stream network to truly shine. 

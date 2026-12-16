@@ -2,692 +2,664 @@
 import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
 import PricingCard from '../../components/PricingCard.astro';
-import ProcessSteps from '../../components/ProcessSteps.astro';
-import SupportedDevices from '../../components/SupportedDevices.astro';
-import CitiesList from '../../components/CitiesList.astro';
-import ContactForm from '../../components/ContactForm.astro';
 import CTASection from '../../components/CTASection.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import GroupsPopup from '../../components/GroupsPopup.astro';
 import ExitPopup from '../../components/ExitPopup.astro';
-import SocialPopup from '../../components/SocialPopup.astro';
-import { 
-  Check, 
-  X, 
-  ShieldCheck, 
-  Zap, 
-  Tv, 
-  DollarSign, 
-  HelpCircle, 
-  ArrowRight, 
-  Award,
-  AlertTriangle,
-  Server,
-  Sparkles
-} from 'lucide-astro';
+import { Check, X, ShieldCheck, ArrowRight, Award, HelpCircle } from 'lucide-astro';
 
 export const prerender = true;
 
 export async function getStaticPaths() {
   const comparisons = [
     {
+      competitorSlug: 'diablo-iptv',
+      competitorName: 'Diablo IPTV',
+      competitorTagline: 'Third-Party Reseller / MAG & Stalker Panel',
+      title: 'Diablo IPTV Review 2027 — IPTV Canada vs Diablo Alternative',
+      metaDescription: 'Honest 2027 Diablo IPTV review & comparison for Canadians. Compare Canadian server stability, Quebec RDS/TVA channels, Interac e-Transfer, and 4K sports.',
+      h1: 'IPTV Canada vs Diablo IPTV (2027 Review & Canadian Alternative)',
+      summary: 'Many Canadian cord-cutters search for Diablo IPTV looking for Quebec French and Canadian channels, but frequently report reseller instability, strict MAC-address lock-ins on older Formuler/MAG boxes, and difficult support when panels go down. IPTV Canada provides a modern Xtream Codes & M3U alternative built on Canadian edge servers with full TiviMate, Firestick, and Smart TV compatibility.',
+      verdict: 'If you are comparing Diablo IPTV against IPTV Canada in 2027, the biggest differences are device freedom (no MAC-locked portals required), transparent CAD Interac billing ($90/yr vs variable reseller pricing), and dedicated Canadian edge peering in Montreal and Toronto that stays online during Saturday NHL games.',
+      tableRows: [
+        { feature: 'Canadian Server Routing', ours: 'Dedicated Montreal & Toronto Edge CDN (<6ms)', theirs: 'Shared reseller clusters; variable evening ping' },
+        { feature: 'Quebec French TV (TVA, RDS, TVA Sports)', ours: 'Full 4K 60FPS Quebec lineup + 7-day EPG', theirs: 'Present on some panels, inconsistent reseller uptime' },
+        { feature: 'Device Flexibility', ours: 'Firestick, TiviMate, Smarters, Apple TV, Smart TVs', theirs: 'Often restricted to MAC/Stalker portal boxes' },
+        { feature: 'Pricing & Billing', ours: '$13 CAD/mo or $90 CAD/year (Interac e-Transfer)', theirs: 'Reseller-dependent pricing, limited refund clarity' },
+        { feature: 'Customer Support', ours: 'Direct WhatsApp & Email Canadian Support 7 days/wk', theirs: 'Dependent on individual third-party resellers' }
+      ],
+      prosIptvCanada: [
+        'Instant Xtream Codes & M3U login—switch between Firestick, TiviMate, and Smart TVs easily',
+        'Dedicated Montreal (QIX) and Toronto (TORIX) fiber routing for zero NHL buffering',
+        'Complete Quebec French suite (TVA, RDS 1–2, TVA Sports 1–2, Radio-Canada, Noovo)',
+        'Transparent $90 CAD annual plan payable via Canadian Interac e-Transfer',
+        '24-hour satisfaction guarantee with direct WhatsApp technician assistance'
+      ],
+      consList: [
+        'Fragmented network of unofficial resellers with wildly inconsistent stream quality',
+        'Legacy Stalker/MAC portal locks make switching devices cumbersome',
+        'Frequent downtime reports during major NHL playoff and PPV weekends',
+        'Unclear official website and hard-to-reach support after payment',
+        'No standardized refund window across third-party sellers'
+      ],
+      pricingComparison: {
+        competitorPrice: '$15 – $22 CAD / month (reseller varies)',
+        competitorYearly: '$120 – $180 CAD / year',
+        iptvCanadaPrice: '$13 CAD / month',
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'Is IPTV Canada a good alternative to Diablo IPTV in Quebec and Ontario?',
+          a: 'Yes. IPTV Canada carries all Canadian English and Quebec French channels (RDS, TVA Sports, TVA, Sportsnet, TSN, CP24) on modern Xtream Codes logins that work seamlessly on Firestick, TiviMate, Nvidia Shield, and Smart TVs without MAC-locking.'
+        },
+        {
+          q: 'Can I keep my existing Formuler box or Firestick if I switch from Diablo IPTV?',
+          a: 'Yes! Your Formuler Z11 (MYTVOnline 3), Firestick 4K, or Android TV box works immediately with IPTV Canada—setup takes under 5 minutes using Xtream Codes.'
+        },
+        {
+          q: 'Does IPTV Canada accept Interac e-Transfer in Canada?',
+          a: 'Yes. Unlike anonymous offshore panels, you can pay cleanly in Canadian Dollars via Interac e-Transfer and receive activation credentials within 5 minutes.'
+        }
+      ]
+    },
+    {
+      competitorSlug: 'sonix-iptv',
+      competitorName: 'Sonix IPTV',
+      competitorTagline: 'International IPTV Service & Reseller',
+      title: 'Sonix IPTV Review 2027 — IPTV Canada vs Sonix Alternative',
+      metaDescription: 'Comparing Sonix IPTV vs IPTV Canada in 2027. Check Canadian NHL 60FPS sports, Quebec French TV, Interac CAD pricing ($90/yr), and Anti-Freeze reliability.',
+      h1: 'IPTV Canada vs Sonix IPTV (2027 Comparison & Best Alternative)',
+      summary: 'Sonix IPTV draws attention from shoppers looking for an all-in-one international subscription, but Canadian households regularly report high latency on European-routed servers, USD billing surcharges, and incomplete regional Canadian feeds (especially Quebec RDS/TVA Sports and regional NHL broadcasts). IPTV Canada is engineered specifically for Canadian ISPs like Bell Fibe, Rogers Ignite, and Vidéotron.',
+      verdict: 'While Sonix IPTV markets a broad global channel count, Canadian viewers get significantly sharper 60FPS sports stability, reliable bilingual French/English EPG guides, and lower annual pricing ($90 CAD vs USD conversions) with IPTV Canada.',
+      tableRows: [
+        { feature: 'Server Geography', ours: 'In-country Canadian PoPs (Toronto, Montreal, Vancouver)', theirs: 'Primarily overseas routing (higher latency to Canada)' },
+        { feature: 'Canadian NHL & Regional Sports', ours: 'All 7 Canadian NHL teams + Sportsnet/TSN/RDS 60FPS', theirs: 'Mixed regional availability & frequent peak buffering' },
+        { feature: 'French Quebec Channels', ours: 'Full Quebec lineup (TVA, RDS, TVA Sports, Noovo)', theirs: 'Limited francophone Canadian prioritization' },
+        { feature: 'Currency & Payments', ours: '100% CAD + Interac e-Transfer ($90 CAD/yr)', theirs: 'Often billed in USD with card conversion fees' },
+        { feature: 'Setup & Trial Support', ours: 'Direct WhatsApp onboarding + 24h evaluation window', theirs: 'Ticket-based overseas support delays' }
+      ],
+      prosIptvCanada: [
+        'Purpose-built Canadian CDN immune to Rogers, Bell, and Vidéotron evening throttling',
+        'Uncompressed 60FPS hockey, NBA, CFL, UFC PPV, and IPL cricket feeds',
+        'Full bilingual Canadian & Quebec EPG aligned to EST, CST, MST, and PST',
+        'No foreign exchange fees — simple $13 CAD/mo or $90 CAD/yr via Interac',
+        'Works natively on TiviMate, IPTV Smarters Pro, IBO Player, and Apple TV'
+      ],
+      consList: [
+        'Offshore infrastructure introduces 60ms+ latency to Canadian broadband connections',
+        'Channel lists inflated with broken or duplicate non-Canadian streams',
+        'Weak coverage of regional Canadian news (CP24, TVA Québec, CHEK BC)',
+        'USD checkout creates extra Canadian bank FX charges',
+        'Slower troubleshooting during North American prime-time games'
+      ],
+      pricingComparison: {
+        competitorPrice: '$15 – $20 USD/mo (~$21 – $28 CAD)',
+        competitorYearly: '$115 – $150 USD (~$160 – $210 CAD)',
+        iptvCanadaPrice: '$13 CAD / month',
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'How does IPTV Canada compare to Sonix IPTV for Canadian sports?',
+          a: 'IPTV Canada delivers dedicated Canadian edge nodes for Sportsnet Ontario/West/Pacific, TSN 1–5, RDS, and TVA Sports at 60FPS—eliminating the buffering common on overseas Sonix IPTV relays during Saturday night NHL games.'
+        },
+        {
+          q: 'Is IPTV Canada cheaper than Sonix IPTV in Canadian Dollars?',
+          a: 'Yes. IPTV Canada is priced transparently in CAD ($90 CAD for a full 12 months), avoiding USD exchange rates and international credit card fees.'
+        },
+        {
+          q: 'Can I test IPTV Canada before switching from Sonix IPTV?',
+          a: 'Yes. Message our team on WhatsApp to request a quick 24-hour evaluation or start with our $13 CAD 1-month no-contract plan.'
+        }
+      ]
+    },
+    {
+      competitorSlug: 'hp-iptv',
+      competitorName: 'HP IPTV',
+      competitorTagline: 'Generic IPTV Panel & Streaming Service',
+      title: 'HP IPTV Review 2027 — IPTV Canada vs HP IPTV Alternative',
+      metaDescription: 'Evaluating HP IPTV in Canada? Compare HP IPTV vs IPTV Canada on Canadian 4K sports, Bell/Rogers ISP stability, bilingual Quebec channels, and CAD Interac.',
+      h1: 'IPTV Canada vs HP IPTV (2027 Canadian Review & Comparison)',
+      summary: 'Canadian cord-cutters researching HP IPTV often discover fragmented clone websites using the same name, making it hard to verify uptime, payment safety, or Canadian channel quality. IPTV Canada offers one consistent, Canada-focused platform with Interac e-Transfer, full bilingual coverage, and verified sub-8ms Canadian servers.',
+      verdict: 'Rather than gambling on unverified HP IPTV reseller clones, Canadian viewers choose IPTV Canada for predictable 4K 60FPS sports, authentic Canadian EPG guides, and direct WhatsApp customer care.',
+      tableRows: [
+        { feature: 'Platform Consistency', ours: 'Single dedicated Canadian platform (iptvcanada.online)', theirs: 'Multiple unrelated reseller sites sharing the name' },
+        { feature: 'Canadian Edge Latency', ours: '<4ms Toronto / <5ms Montreal / <8ms Vancouver', theirs: 'Unverified offshore proxy hosting' },
+        { feature: 'Bilingual Canada + South Asian TV', ours: 'EN Canadian, FR Quebec & Cricket/South Asian included', theirs: 'Inconsistent regional packages' },
+        { feature: 'Payment Safety', ours: 'Canadian Interac e-Transfer in CAD ($90/yr)', theirs: 'High-risk third-party payment links' },
+        { feature: 'App Compatibility', ours: 'TiviMate, Smarters Pro, IBO Player, Formuler, Apple TV', theirs: 'Limited onboarding guides' }
+      ],
+      prosIptvCanada: [
+        'Single transparent platform with verifiable Canadian CAD pricing ($13/mo or $90/yr)',
+        'Zero buffering on Bell Fibe, Rogers Ignite, Vidéotron, and Telus PureFibre',
+        'All Canadian NHL, NBA, CFL, IPL Cricket, and Quebec French stations included',
+        'Direct Interac e-Transfer checkout with instant 5-minute activation',
+        'Human WhatsApp support available 7 days a week'
+      ],
+      consList: [
+        'Numerous lookalike reseller domains using the HP IPTV name',
+        'No guaranteed Canadian server infrastructure or local IXP peering',
+        'Unreliable EPG schedules for Canadian Eastern and Pacific time zones',
+        'Missing or low-bitrate Quebec French channels (RDS, TVA Sports)',
+        'Little recourse if a third-party seller disappears mid-subscription'
+      ],
+      pricingComparison: {
+        competitorPrice: '$16 – $24 CAD / month (varies by clone)',
+        competitorYearly: '$120 – $170 CAD / year',
+        iptvCanadaPrice: '$13 CAD / month',
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'Why do Canadian users switch from HP IPTV to IPTV Canada?',
+          a: 'Most switch for consistent Canadian CDN speed during NHL/NBA prime time, accurate Canadian EPG guides, Interac e-Transfer billing in CAD, and reliable WhatsApp support.'
+        },
+        {
+          q: 'Does IPTV Canada work on the same apps as HP IPTV?',
+          a: 'Yes—any standard IPTV player including TiviMate, IPTV Smarters Pro, IBO Player, and Smart TV apps works seamlessly with our Xtream Codes credentials.'
+        }
+      ]
+    },
+    {
+      competitorSlug: 'ig-iptv',
+      competitorName: 'IG IPTV',
+      competitorTagline: 'International Multi-Region IPTV Service',
+      title: 'IG IPTV Review 2027 — IPTV Canada vs IG IPTV Alternative',
+      metaDescription: 'Comparing IG IPTV vs IPTV Canada for Canadian households in 2027. Test Canadian server speed, 4K NHL streams, Quebec TV, and CAD Interac pricing.',
+      h1: 'IPTV Canada vs IG IPTV (2027 Canadian Comparison)',
+      summary: 'IG IPTV frequently surfaces in Canadian searches, yet generic international panels prioritize European and US playlists while leaving Canadian local news, regional NHL hockey feeds, and Quebec French programming under-maintained. IPTV Canada is tuned from the ground up for Canadian networks and coast-to-coast time zones.',
+      verdict: 'For Canadian households wanting rock-solid Sportsnet, TSN, RDS, TVA, and Willow Cricket without paying USD exchange markups, IPTV Canada outperforms generic IG IPTV lines on speed, channel curation, and price.',
+      tableRows: [
+        { feature: 'Canadian Channel Curation', ours: '100% curated Canadian, Quebec, US & Cricket folders', theirs: 'Cluttered global playlists with dead channels' },
+        { feature: 'Live Sports Frame Rate', ours: 'True 60FPS NHL, NBA, MLB, Premier League & Cricket', theirs: 'Frequently 25/30FPS compressed streams' },
+        { feature: 'Quebec French Lineup', ours: 'Complete TVA, RDS, TVA Sports, Radio-Canada, Noovo', theirs: 'Sparse or offline Canadian French feeds' },
+        { feature: 'Canadian Billing', ours: '$90 CAD/year via Interac e-Transfer', theirs: 'USD billing or crypto-only checkouts' },
+        { feature: 'Time-Zone EPG', ours: 'Synced for EST, CST, MST & PST Canadian schedules', theirs: 'Offset European/UTC guide timings' }
+      ],
+      prosIptvCanada: [
+        'Cleanly organized Canadian, Quebec, Sports, and International categories',
+        'True 60FPS sports bitrates backed by Toronto, Montreal, and Vancouver CDN nodes',
+        'Safe Interac e-Transfer payment in CAD from any Canadian bank',
+        'Complete Firestick, Smart TV, and TiviMate setup support on WhatsApp',
+        'Only $90 CAD for 12 full months with zero contract lock-ins'
+      ],
+      consList: [
+        'Bloated global channel lists make finding Canadian local stations slow',
+        'Frequent 30FPS sports streams that blur during fast hockey action',
+        'Overseas servers prone to Canadian ISP evening throttling',
+        'Lack of native Interac e-Transfer or Canadian CAD pricing',
+        'Inconsistent French Canadian and local GTA news feeds'
+      ],
+      pricingComparison: {
+        competitorPrice: '$15 – $22 USD/mo (~$21 – $30 CAD)',
+        competitorYearly: '$120 – $160 USD (~$165 – $220 CAD)',
+        iptvCanadaPrice: '$13 CAD / month',
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'Is IPTV Canada faster than IG IPTV in Canada?',
+          a: 'Yes. Because IPTV Canada uses local edge servers in Toronto, Montreal, and Vancouver, ping times stay under 8ms across Canadian ISPs—preventing evening buffering.'
+        },
+        {
+          q: 'Are both English Canadian and French Quebec channels included?',
+          a: 'Yes. Every plan includes complete English and French Canadian broadcast networks alongside US, UK, and international cricket channels.'
+        }
+      ]
+    },
+    {
       competitorSlug: 'competitors',
       competitorName: 'Generic IPTV Resellers',
       competitorTagline: 'Unregulated Offshore Reseller Panels',
-      title: 'IPTV Canada vs Generic Resellers — 2026 Comparison & CDN Audit',
-      metaDescription: 'See how IPTV Canada compares to generic overseas IPTV resellers. Real Canadian edge CDN servers, Anti-Freeze 9.2, Interac e-Transfer, and 24h money-back guarantee.',
-      summary: 'Most low-cost IPTV providers operate through shared offshore servers in Europe or Asia, causing devastating buffering during Canadian prime-time hockey broadcasts. IPTV Canada was built specifically for Canadian households with dedicated CDN points of presence in Toronto, Montreal, and Vancouver.',
+      title: 'IPTV Canada vs Generic Resellers — 2027 CDN & Quality Audit',
+      metaDescription: 'See how IPTV Canada beats generic overseas IPTV resellers in 2027. Canadian edge CDN servers, 60FPS sports, Interac e-Transfer, and transparent CAD pricing.',
+      h1: 'IPTV Canada vs Generic Offshore IPTV Resellers (2027 Audit)',
+      summary: 'Most bargain IPTV resellers run on overloaded offshore servers in Europe or Asia, causing heavy buffering during Canadian prime-time NHL games and billing in USD. IPTV Canada operates localized Canadian edge relays in Toronto, Montreal, and Vancouver for zero-freeze 4K streaming.',
+      verdict: 'Paying $90 CAD/year for a Canada-engineered CDN beats wasting money on cheap $5 overseas panels that freeze every Saturday night during Hockey Night in Canada.',
+      tableRows: [
+        { feature: 'Server Location', ours: 'Toronto, Montreal & Vancouver CDN (<8ms)', theirs: 'Europe/Asia shared servers (70–140ms ping)' },
+        { feature: 'Channel Reliability', ours: 'Curated active 4K/FHD feeds with EPG', theirs: '30,000+ claim with 40% dead/duplicate links' },
+        { feature: 'Quebec French TV', ours: 'Full TVA, RDS, TVA Sports, Radio-Canada', theirs: 'Missing or broken francophone feeds' },
+        { feature: 'Payment Method', ours: 'Canadian Interac e-Transfer (CAD)', theirs: 'USD cards with foreign fees & fraud blocks' },
+        { feature: 'Support & Guarantee', ours: '7-day WhatsApp support + 24h guarantee', theirs: 'Unresponsive bots & no refunds' }
+      ],
+      prosIptvCanada: [
+        'Dedicated Canadian fiber nodes in Toronto, Montreal & Vancouver (< 8ms ping)',
+        'Anti-Freeze™ load balancing built for high-concurrency Stanley Cup & UFC nights',
+        '100% transparent Canadian Dollar (CAD) pricing from $13 CAD/mo ($90/yr)',
+        'Direct Interac e-Transfer with instant 5-minute activation',
+        'Full bilingual coverage: CBC, CTV, Sportsnet, TSN, TVA, RDS & Radio-Canada'
+      ],
       consList: [
         'Offshore servers with 60ms+ latency and heavy evening buffering',
         'Misleading "30,000+ channel" claims with 40% broken streams',
         'Billed in USD with surprise credit card foreign transaction fees',
         'Zero local Canadian French programming (missing TVA, RDS)',
-        'No refund policy or unresponsive Telegram support bots'
-      ],
-      prosIptvCanada: [
-        'Dedicated Canadian fiber nodes in Toronto, Montreal & Vancouver (< 6ms ping)',
-        'Anti-Freeze™ 9.2 dynamic load balancing for big sports events',
-        '100% transparent Canadian Dollar (CAD) pricing from $13 CAD/mo',
-        'Direct Interac e-Transfer payments with instant 5-minute setup',
-        'Full bilingual coverage: CBC, CTV, Sportsnet, TSN, TVA, RDS & Radio-Canada',
-        'Strict 24-hour money-back guarantee'
+        'No refund policy or unresponsive Telegram bots'
       ],
       pricingComparison: {
-        competitorPrice: '$15 - $25 USD/mo (approx. $21 - $35 CAD/mo)',
-        competitorYearly: '$120 - $160 USD (approx. $165 - $220 CAD)',
+        competitorPrice: '$15 – $25 USD/mo (~$21 – $35 CAD)',
+        competitorYearly: '$120 – $160 USD (~$165 – $220 CAD)',
         iptvCanadaPrice: '$13 CAD / month',
-        iptvCanadaYearly: '$90 CAD / 12 months (Best Value)'
-      }
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'Why do cheap overseas IPTV resellers buffer every evening in Canada?',
+          a: 'Between 7 PM and 11 PM EST, trans-Atlantic routes to cheap European panels congest heavily and Canadian ISPs throttle unknown overseas video traffic. In-country Canadian edge nodes eliminate this bottleneck.'
+        }
+      ]
     },
     {
       competitorSlug: 'ontarioiptv',
       competitorName: 'OntarioIPTV',
       competitorTagline: 'Regional Ontario Reseller Service',
-      title: 'IPTV Canada vs OntarioIPTV — In-Depth 2026 Service Review',
-      metaDescription: 'Comparing IPTV Canada vs OntarioIPTV. Analyze server latency, bilingual Quebec channels, 4K sports quality, and Canadian CAD pricing ($90/yr vs competitors).',
-      summary: 'While OntarioIPTV targets the Ontario market, their infrastructure lacks dedicated bilingual Quebec capacity and is deployed on bloated CMS infrastructure that struggles during high-concurrency NHL playoffs. IPTV Canada provides coast-to-coast Canadian caching clusters, native Interac payments, and superior 4K 60FPS sports feeds.',
-      consList: [
-        'Heavily Ontario-centric with poor Quebec Francophone channel reliability',
-        'Inconsistent 4K streams with frequent downscaling to 720p',
-        'Intrusive, unthrottled marketing popups on website that degrade user experience',
-        'Higher annual renewal costs with unclear billing structures',
-        'Slow customer support response during Sunday afternoon sports'
+      title: 'IPTV Canada vs OntarioIPTV — 2027 Speed & Value Comparison',
+      metaDescription: 'Comparing IPTV Canada vs OntarioIPTV in 2027. Compare Toronto/Montreal latency, bilingual Quebec TV, 4K 60FPS sports, and $90 CAD annual savings.',
+      h1: 'IPTV Canada vs OntarioIPTV (2027 Head-to-Head Review)',
+      summary: 'While OntarioIPTV focuses mainly on Ontario, subscribers looking for bilingual Quebec coverage, coast-to-coast Western Canadian nodes, and lower annual pricing get substantially more value from IPTV Canada’s nationwide CDN infrastructure.',
+      verdict: 'IPTV Canada saves $40+ CAD per year over OntarioIPTV while adding dedicated Montreal, Vancouver, and Calgary edge relays alongside stronger Quebec French and Peel Region cricket coverage.',
+      tableRows: [
+        { feature: 'Geographic Coverage', ours: 'All 10 Canadian provinces (ON, QC, BC, AB & more)', theirs: 'Primarily Ontario-focused' },
+        { feature: 'Quebec French Channels', ours: 'Dedicated Montreal QIX cluster (TVA, RDS, TVA Sports)', theirs: 'Limited francophone reliability' },
+        { feature: 'Annual Pricing', ours: '$90 CAD / 12 months', theirs: '~$130 CAD / 12 months' },
+        { feature: 'Sports Quality', ours: 'True 4K & 1080p 60FPS HEVC', theirs: 'Frequent 720p/30FPS downscaling' },
+        { feature: 'Interac Activation', ours: 'Under 5 minutes via WhatsApp', theirs: 'Slower manual processing' }
       ],
       prosIptvCanada: [
-        'Complete Canadian coverage: Ontario, Quebec, BC, Alberta and Maritimes',
+        'Nationwide Canadian coverage across Ontario, Quebec, BC, Alberta & Maritimes',
         'Dedicated francophone streaming cluster for RDS, TVA Sports, TVA & Noovo',
         'True 4K Ultra HD at 60 FPS with unthrottled HEVC bitrates',
-        'Best Value 12-Month plan for only $90 CAD (includes all sports & PPV)',
-        'Canadian-based support team on WhatsApp 7 days a week',
-        'Verified 24-hour money-back guarantee with zero risk'
+        'Best Value 12-Month plan for only $90 CAD (all sports & PPV included)',
+        '7-day bilingual human support on WhatsApp'
+      ],
+      consList: [
+        'Heavily Ontario-centric with weaker Quebec Francophone reliability',
+        'Inconsistent 4K streams with frequent downscaling during peak games',
+        'Higher annual renewal costs (~$130 CAD/yr)',
+        'Slower customer support response on weekend game days'
       ],
       pricingComparison: {
         competitorPrice: '$18 CAD / month',
         competitorYearly: '$130 CAD / year',
         iptvCanadaPrice: '$13 CAD / month',
-        iptvCanadaYearly: '$90 CAD / 12 months (Best Value)'
-      }
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'Is IPTV Canada better than OntarioIPTV for Toronto and Brampton?',
+          a: 'Yes. Both serve Ontario, but IPTV Canada runs directly through Toronto Equinix TR2 (<4ms ping), includes comprehensive IPL/ICC cricket for Brampton, costs $90 CAD/yr instead of ~$130 CAD, and covers Quebec and Western Canada equally well.'
+        }
+      ]
     },
     {
       competitorSlug: 'ipiptv',
       competitorName: 'IPIPTV CA',
       competitorTagline: 'Cross-Border Streaming Platform',
-      title: 'IPTV Canada vs IPIPTV CA — Speed, Latency & Channel Stability Compared',
-      metaDescription: 'Detailed comparison: IPTV Canada vs IPIPTV CA. Check out real server response times, Interac e-Transfer acceptance, NHL stream clarity, and CAD savings.',
-      summary: 'IPIPTV CA markets to Canadian cord-cutters, but relies on cross-border cloud proxies that frequently trigger ISP bandwidth throttling by Bell and Rogers. IPTV Canada uses localized CDN caching in Canadian carrier hotels, ensuring immune streaming performance without needing a VPN.',
-      consList: [
-        'Cross-border server routing susceptible to Canadian ISP throttling',
-        'Frequent micro-stutters during high-bitrate live hockey games',
-        'Payment gateways that trigger bank fraud alerts on Canadian credit cards',
-        'No direct Interac e-Transfer workflow',
-        'Vague refund criteria with delayed replies'
+      title: 'IPTV Canada vs IPIPTV CA — 2027 Speed & Stability Audit',
+      metaDescription: 'IPTV Canada vs IPIPTV CA review for 2027. Compare Canadian server routing, Bell/Rogers anti-throttling, Interac e-Transfer, and 4K NHL streaming.',
+      h1: 'IPTV Canada vs IPIPTV CA (2027 Performance Audit)',
+      summary: 'IPIPTV CA targets Canadian viewers using cross-border proxies that can trigger evening throttling on Bell Fibe and Rogers Ignite. IPTV Canada keeps traffic inside Canadian IXPs with native Interac e-Transfer support.',
+      verdict: 'IPTV Canada wins on native Canadian Interac payments, lower annual pricing ($90 CAD vs ~$120 CAD), and zero-VPN stability on Canadian broadband networks.',
+      tableRows: [
+        { feature: 'Bell & Rogers Throttling Immunity', ours: 'Direct Canadian IXP routing (no VPN required)', theirs: 'Cross-border proxy routing prone to evening dips' },
+        { feature: 'Interac e-Transfer', ours: 'Native Canadian Interac in CAD', theirs: 'Limited/card-only payment gateways' },
+        { feature: 'Annual Plan Cost', ours: '$90 CAD / year', theirs: '~$120 CAD / year' },
+        { feature: 'Setup Support', ours: 'Live WhatsApp setup for Firestick & TiviMate', theirs: 'Email-only ticket turnaround' }
       ],
       prosIptvCanada: [
-        'In-country CDN routing immune to Rogers and Bell throttling',
-        'Anti-Freeze™ 9.2 buffer prevention system with failover stream clustering',
-        'Fast Interac e-Transfer from any Canadian financial institution',
-        'Pre-configured setups for Firestick, TiviMate, and Smarters Pro',
-        'Direct live WhatsApp chat with Canadian technical support',
-        '100% contract-free streaming with instant activation'
+        'In-country CDN routing immune to Rogers and Bell evening throttling',
+        'Anti-Freeze™ failover stream clustering for NHL & NBA playoffs',
+        'Fast Interac e-Transfer from any Canadian bank',
+        'Pre-configured guidance for Firestick, TiviMate, and Smarters Pro',
+        'Direct live WhatsApp chat with Canadian support'
+      ],
+      consList: [
+        'Cross-border server routing susceptible to Canadian ISP throttling',
+        'Micro-stutters during high-bitrate live hockey games',
+        'Card gateways that occasionally trigger Canadian bank fraud alerts',
+        'No streamlined Interac e-Transfer workflow'
       ],
       pricingComparison: {
         competitorPrice: '$16 CAD / month',
         competitorYearly: '$120 CAD / year',
         iptvCanadaPrice: '$13 CAD / month',
-        iptvCanadaYearly: '$90 CAD / 12 months (Best Value)'
-      }
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'Do I need a VPN with IPTV Canada compared to IPIPTV CA?',
+          a: 'No. Because IPTV Canada peers directly inside Canadian carrier hotels, Bell, Rogers, and Vidéotron subscribers stream smoothly without needing an extra VPN subscription.'
+        }
+      ]
     },
     {
       competitorSlug: 'iptv-ca',
       competitorName: 'IPTV-CA',
       competitorTagline: 'Budget Streaming Portal',
-      title: 'IPTV Canada vs IPTV-CA — 2026 Feature Breakdown & Performance Test',
-      metaDescription: 'Compare IPTV Canada vs IPTV-CA. Discover why IPTV Canada delivers superior 4K video quality, rock-solid NHL streams, and transparent CAD pricing.',
-      summary: 'IPTV-CA provides a low-tier service that relies on oversold shared lines. During prime-time Saturday night broadcasts, users frequently encounter frozen frames and audio desync. IPTV Canada invests in premium high-throughput network tier-1 transit for consistent 99.99% uptime.',
-      consList: [
-        'Oversold server architecture causing channel freezes during major fights',
-        'Audio sync issues on local Canadian news channels (CP24, CBC)',
-        'Complex manual configuration files with zero onboarding support',
-        'No clear refund window if your ISP blocks their static IPs',
-        'Lacks Canadian sports feeds in true 60 frames per second'
+      title: 'IPTV Canada vs IPTV-CA — 2027 Feature & Reliability Review',
+      metaDescription: 'Compare IPTV Canada vs IPTV-CA in 2027. See why IPTV Canada wins on 4K 60FPS NHL stability, EPG accuracy, bilingual support, and $90 CAD annual value.',
+      h1: 'IPTV Canada vs IPTV-CA (2027 Reliability Breakdown)',
+      summary: 'Budget portals like IPTV-CA often oversell shared server slots, leading to frozen frames and audio desync during Saturday night NHL games and UFC PPVs. IPTV Canada provisions dedicated 10Gbps Canadian uplinks for consistent 99.99% uptime.',
+      verdict: 'For $90 CAD/year, IPTV Canada eliminates the frozen streams, audio lag, and missing support that plague budget shared portals like IPTV-CA.',
+      tableRows: [
+        { feature: 'Peak-Hour Capacity', ours: '10Gbps load-balanced Canadian uplinks', theirs: 'Oversold shared server lines' },
+        { feature: 'Local News Sync (CP24, CBC, TVA)', ours: 'Lip-synced 60FPS feeds with 7-day EPG', theirs: 'Frequent audio/video drift' },
+        { feature: 'Annual Value', ours: '$90 CAD / 12 months', theirs: '~$110 CAD / 12 months' },
+        { feature: 'Onboarding', ours: '5-minute guided WhatsApp setup', theirs: 'Manual config files with minimal help' }
       ],
       prosIptvCanada: [
-        'Dedicated 10Gbps uplinks per CDN cluster with load balancing',
-        'Crystal-clear 60FPS sports feeds for NHL, NBA, Premier League & Cricket',
-        'Instant activation in under 5 minutes with step-by-step setup guides',
-        'Strict 24-hour money-back guarantee on all subscription durations',
-        '12 Months plan at $90 CAD offering the highest price-to-performance ratio',
-        'Bilingual English and French human support on WhatsApp'
+        'Dedicated 10Gbps uplinks per CDN cluster with automatic load balancing',
+        'True 60FPS feeds for NHL, NBA, Premier League & Cricket',
+        'Instant 5-minute activation with step-by-step Firestick & Smart TV tutorials',
+        '24-hour satisfaction guarantee on every plan',
+        'Bilingual English and French WhatsApp support'
+      ],
+      consList: [
+        'Oversold shared servers causing freezes during major live sports',
+        'Audio sync drift on local Canadian news channels',
+        'Minimal onboarding help for Firestick or Smart TV beginners',
+        'Inconsistent 60FPS sports availability'
       ],
       pricingComparison: {
         competitorPrice: '$15 CAD / month',
         competitorYearly: '$110 CAD / year',
         iptvCanadaPrice: '$13 CAD / month',
-        iptvCanadaYearly: '$90 CAD / 12 months (Best Value)'
-      }
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'Is IPTV Canada worth choosing over budget IPTV-CA plans?',
+          a: 'Yes—it is actually cheaper on an annual basis ($90 CAD/yr) while delivering far higher 4K 60FPS reliability and live bilingual WhatsApp assistance.'
+        }
+      ]
     },
     {
       competitorSlug: 'modeiptv',
       competitorName: 'Mode IPTV',
       competitorTagline: 'Generic International Provider',
-      title: 'IPTV Canada vs Mode IPTV — Honest 2026 Comparison for Canadians',
-      metaDescription: 'IPTV Canada vs Mode IPTV review: Which IPTV service is better for Canadian viewers? Compare sports blackouts, French Quebec TV, and Interac support.',
-      summary: 'Mode IPTV is an international provider that doesn\'t prioritize Canadian regional broadcasts. Canadian subscribers frequently find that regional hockey games are missing or blacked out, and French Québécois feeds are often unavailable. IPTV Canada is 100% purpose-built for Canada.',
-      consList: [
-        'Focuses on European channels; regional Canadian feeds are often neglected',
-        'Missing regional sports networks like Sportsnet regional feeds and RDS2',
-        'No Interac e-Transfer; requires risky overseas card checkout',
-        'Support staff operate in incompatible overseas time zones',
-        'Strictly English interface with no assistance for Francophone Quebecers'
+      title: 'IPTV Canada vs Mode IPTV — 2027 Comparison for Canadians',
+      metaDescription: 'IPTV Canada vs Mode IPTV 2027 review: Which is better in Canada? Compare NHL regional feeds, Quebec French TV, Interac CAD payments, and 4K stability.',
+      h1: 'IPTV Canada vs Mode IPTV (2027 Canadian Review)',
+      summary: 'Mode IPTV is geared primarily toward international and European subscribers, meaning Canadian regional sports networks (Sportsnet regional feeds, TSN5, RDS2) and Quebec French programming are frequently neglected. IPTV Canada is 100% purpose-built for Canada.',
+      verdict: 'Canadian viewers save roughly $80 CAD/year by choosing IPTV Canada over Mode IPTV while gaining complete regional hockey, Quebec French TV, and local Interac payments.',
+      tableRows: [
+        { feature: 'Market Focus', ours: '100% built for Canadian households (EN & FR)', theirs: 'European/international focus' },
+        { feature: 'All 7 Canadian NHL Teams', ours: 'Complete regional + national feeds (no blackouts)', theirs: 'Incomplete regional sports coverage' },
+        { feature: 'Interac e-Transfer (CAD)', ours: 'Supported natively ($90 CAD/yr)', theirs: 'USD checkout (~$170 CAD/yr)' },
+        { feature: 'French Quebec Support', ours: 'Full bilingual support & French channels', theirs: 'English-only overseas support' }
       ],
       prosIptvCanada: [
-        '100% dedicated to the Canadian market with complete regional coverage',
+        '100% dedicated to the Canadian market with coast-to-coast regional coverage',
         'All 7 Canadian NHL team feeds (Leafs, Habs, Canucks, Flames, Oilers, Sens, Jets)',
-        'Interac e-Transfer acceptance with zero conversion or processing fees',
-        'Support desk operating on Canadian Eastern and Pacific business hours',
-        'Bilingual French/English service and documentation',
-        'Risk-free testing with our 24-hour money-back policy'
+        'Interac e-Transfer in CAD with zero foreign conversion fees',
+        'Bilingual French/English service and setup guides',
+        '24-hour satisfaction guarantee for risk-free testing'
+      ],
+      consList: [
+        'Prioritizes European lineups while neglecting Canadian regional stations',
+        'Missing regional sports networks like Sportsnet regional feeds and RDS2',
+        'No Interac e-Transfer; priced in USD (~$170 CAD/yr)',
+        'No Francophone support for Quebec households'
       ],
       pricingComparison: {
-        competitorPrice: '$17 USD/mo (approx. $23 CAD)',
-        competitorYearly: '$125 USD (approx. $170 CAD)',
+        competitorPrice: '$17 USD/mo (~$23 CAD)',
+        competitorYearly: '$125 USD (~$170 CAD)',
         iptvCanadaPrice: '$13 CAD / month',
-        iptvCanadaYearly: '$90 CAD / 12 months (Best Value)'
-      }
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'How much do Canadians save switching from Mode IPTV to IPTV Canada?',
+          a: 'Switching from Mode IPTV (~$170 CAD/year after USD conversion) to IPTV Canada ($90 CAD/year) saves around $80 CAD annually while upgrading to dedicated Canadian CDN nodes.'
+        }
+      ]
     },
     {
       competitorSlug: 'cable',
-      competitorName: 'Traditional Canadian Cable (Rogers & Bell)',
-      competitorTagline: 'Legacy Telecom Monopolies',
-      title: 'IPTV Canada vs Traditional Canadian Cable — 2026 Cord-Cutting Guide',
-      metaDescription: 'Compare IPTV Canada vs Rogers & Bell Cable TV. Cut $1,400+ CAD per year, ditch 2-year contracts, and eliminate $15/mo box rental fees for 4K streaming.',
-      summary: 'The Big Telecom monopolies in Canada charge between $120 and $180 CAD every single month for bloated channel bundles, lock you into rigid 2-year contracts, and add hardware rental fees for every television in your house. IPTV Canada liberates Canadian households with transparent pricing from $13 CAD/month.',
-      consList: [
-        'Exorbitant monthly bills: $120 – $180+ CAD every single month',
-        'Locked into punitive 2-year contracts with severe early cancellation penalties',
-        'Hardware rental fees of $15 – $20 CAD per month for each TV box',
-        'Aggressive regional sports blackouts on local NHL games',
-        'Complex billing with hidden digital service and CRTC compliance surcharges'
+      competitorName: 'Rogers, Bell & Vidéotron Cable',
+      competitorTagline: 'Legacy Canadian Telecom Monopolies',
+      title: 'IPTV Canada vs Rogers & Bell Cable TV — 2027 Cost Audit',
+      metaDescription: 'Compare IPTV Canada ($90/yr) vs Rogers Ignite, Bell Fibe & Vidéotron Cable ($1,800+/yr). Cut 2-year contracts, box rentals, and NHL regional blackouts.',
+      h1: 'IPTV Canada vs Traditional Canadian Cable (Rogers, Bell & Vidéotron)',
+      summary: 'Canadian telecom monopolies routinely bill $145–$185 CAD every month for TV + sports packages, enforce 2-year contracts, and charge $15/month per rented set-top box. IPTV Canada delivers 4K Canadian sports, news, and Quebec French TV for $90 CAD/year on your existing Smart TV or Firestick.',
+      verdict: 'Cutting legacy Canadian cable saves the average family $1,500–$1,800 CAD every single year—while removing regional NHL blackouts and hardware rental fees forever.',
+      tableRows: [
+        { feature: 'Annual Cost (with Sports)', ours: '$90 CAD / full year ($7.50/mo)', theirs: '$1,750 – $2,200+ CAD / year' },
+        { feature: 'Contract Lock-In', ours: 'Zero contracts — cancel anytime', theirs: '24-month agreements + exit penalties' },
+        { feature: 'TV Box Rental Fees', ours: '$0 (runs on Firestick, Smart TV, Apple TV)', theirs: '$15 – $20/mo per additional TV' },
+        { feature: 'NHL Regional Blackouts', ours: 'Zero blackouts (all regional feeds included)', theirs: 'Strict postal-code blackout zones' },
+        { feature: 'UFC PPV & International Cricket', ours: 'Included at no extra charge', theirs: '$80+ per PPV + extra specialty tiers' }
       ],
       prosIptvCanada: [
-        'Only $90 CAD for a full 12-month subscription (save over $1,400 CAD/year)',
-        'Zero contracts: pay month-to-month or save with 12 months, cancel anytime',
-        'No equipment to rent: runs on your existing Firestick, Smart TV, or phone',
-        'Zero regional blackouts: watch any Canadian sports match from any province',
-        'Simple, predictable CAD billing via Interac e-Transfer with no surprises',
-        '24-hour money-back guarantee if you are not completely thrilled'
+        'Only $90 CAD for a full 12-month subscription (save $1,500+ CAD/year)',
+        'Zero contracts: pay 1, 3, 6, or 12 months with no auto-billing traps',
+        'Zero equipment rentals: stream on Firestick, Samsung/LG TV, Apple TV, or phone',
+        'Zero regional NHL blackouts across all 10 provinces',
+        'Simple CAD billing via Interac e-Transfer with 5-minute activation'
+      ],
+      consList: [
+        'Exorbitant $145 – $185+ CAD monthly bills after promo periods end',
+        'Locked into 2-year contracts with steep cancellation penalties',
+        'Hardware rental charges of $15 – $20 CAD/month for every extra TV',
+        'Frustrating regional NHL blackouts on out-of-market Canadian games',
+        'Separate expensive add-ons required for RDS, TVA Sports, Willow Cricket & PPV'
       ],
       pricingComparison: {
-        competitorPrice: '$135 - $185 CAD / month',
-        competitorYearly: '$1,620 - $2,220 CAD / year',
+        competitorPrice: '$145 – $185 CAD / month',
+        competitorYearly: '$1,740 – $2,220 CAD / year',
         iptvCanadaPrice: '$13 CAD / month',
-        iptvCanadaYearly: '$90 CAD / 12 months (Save $1,500+ CAD)'
-      }
+        iptvCanadaYearly: '$90 CAD / 12 months'
+      },
+      faqs: [
+        {
+          q: 'Can I keep my Rogers, Bell, or Vidéotron internet and only cancel cable TV?',
+          a: 'Yes! Keep your existing high-speed internet (50+ Mbps is plenty for 4K), return your rented TV boxes, and run IPTV Canada on your Smart TV or Firestick 4K.'
+        }
+      ]
     }
   ];
 
   return comparisons.map((comp) => ({
     params: { brand: 'iptv-canada', competitor: comp.competitorSlug },
-    props: { comp }
+    props: { comp, allComparisons: comparisons }
   }));
 }
 
-const { comp } = Astro.props;
+const { comp, allComparisons } = Astro.props;
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvcanada.online';
-const canonicalUrl = `${siteUrl}/compare/iptv-canada-vs-${comp.competitorSlug}`;
+const canonicalUrl = `${siteUrl}/compare/iptv-canada-vs-${comp.competitorSlug}/`;
 
-// Comparison Schema for SEO
-const compareSchema = {
-  "@type": "WebPage",
-  "@id": `${canonicalUrl}#webpage`,
-  "name": comp.title,
-  "description": comp.metaDescription,
-  "url": canonicalUrl,
-  "mainEntity": {
-    "@type": "Table",
-    "about": `Comparison between IPTV Canada and ${comp.competitorName}`
-  }
-};
+const compareSchema = [
+  {
+    "@type": "WebPage",
+    "@id": `${canonicalUrl}#webpage`,
+    "name": comp.title,
+    "description": comp.metaDescription,
+    "url": canonicalUrl,
+    "isPartOf": { "@id": `${siteUrl}/#website` }
+  },
+  ...(comp.faqs?.length
+    ? [
+        {
+          "@type": "FAQPage",
+          "@id": `${canonicalUrl}#faq`,
+          "mainEntity": comp.faqs.map((f: any) => ({
+            "@type": "Question",
+            "name": f.q,
+            "acceptedAnswer": { "@type": "Answer", "text": f.a }
+          }))
+        }
+      ]
+    : [])
+];
 ---
 
-<Layout 
-  title={comp.title} 
-  description={comp.metaDescription} 
+<Layout
+  title={comp.title}
+  description={comp.metaDescription}
   canonicalUrl={canonicalUrl}
   pageSchema={compareSchema}
 >
   <StickyHeader />
 
   <main class="py-12 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Breadcrumbs -->
+      <!-- Breadcrumb -->
       <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
         <a href="/" class="hover:text-red-400 transition-colors">Home</a>
         <span>/</span>
-        <a href="/compare/iptv-canada-vs-competitors" class="hover:text-red-400 transition-colors">Compare</a>
+        <a href="/compare/iptv-canada-vs-competitors/" class="hover:text-red-400 transition-colors">Compare</a>
         <span>/</span>
-        <span class="text-white font-medium">IPTV Canada vs {comp.competitorName}</span>
+        <span class="text-slate-200 font-semibold">vs {comp.competitorName}</span>
       </nav>
 
-      <!-- Comparison Hero Header -->
-      <div class="text-center max-w-4xl mx-auto mb-16">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
+      <!-- Header -->
+      <div class="text-center max-w-4xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
           <Award class="w-4 h-4" />
-          <span>2026 Canadian Streaming Audit</span>
+          <span>2027 Canadian IPTV Comparison</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
-          <span class="text-white">IPTV Canada</span>
-          <span class="text-red-500 mx-2 sm:mx-3 font-light">vs</span>
-          <span class="text-slate-200">{comp.competitorName}</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+          {comp.h1}
         </h1>
 
-        <p class="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto">
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
           {comp.summary}
         </p>
-      </div>
 
-      <!-- Quick Winner Highlight Banner -->
-      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-red-500/30 bg-gradient-to-r from-red-950/40 via-slate-900 to-slate-900 mb-16 shadow-2xl">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0">
-              <Sparkles class="w-7 h-7 text-red-400" />
-            </div>
-            <div>
-              <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Independent Audit Verdict</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-white">
-                IPTV Canada is Ranked #1 for Canadian Households
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                Lower latency, zero evening buffering on Rogers & Bell fiber, Interac e-Transfer, and savings of up to $1,500 CAD/year.
-              </p>
-            </div>
-          </div>
-          <a 
-            href="#pricing"
-            class="whitespace-nowrap px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition-all shadow-lg hover:shadow-red-600/30 hover:-translate-y-0.5"
-          >
-            Switch to IPTV Canada (from $13 CAD)
-          </a>
+        <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-left max-w-3xl mx-auto">
+          <span class="text-xs font-black uppercase tracking-wider text-emerald-400 block mb-1">2027 Bottom Line Verdict</span>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">{comp.verdict}</p>
         </div>
       </div>
 
-      <!-- Visual Performance Audit Image -->
-      <div class="mb-16 rounded-3xl overflow-hidden border border-white/10 shadow-2xl group relative max-h-[380px]">
-        <picture>
-          <source srcset="/images/canadian-sports-stream.webp" type="image/webp" />
-          <img 
-            src="/images/canadian-sports-stream.jpg" 
-            alt={`IPTV Canada versus ${comp.competitorName} stream stability and uncompressed 4K sports performance`} 
-            width="1280" 
-            height="720" 
-            loading="eager" 
-            decoding="async" 
-            class="w-full h-auto object-cover max-h-[380px] group-hover:scale-[1.01] transition-transform duration-500"
-          />
-        </picture>
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent flex items-end p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
-            <div>
-              <span class="text-xs font-bold text-red-400 uppercase tracking-wider block mb-1">
-                Verified In-Country CDN Benchmark
-              </span>
-              <p class="text-base sm:text-xl font-bold text-white">
-                IPTV Canada 4K 60FPS vs {comp.competitorName}
-              </p>
-            </div>
-            <div class="flex items-center gap-3 text-xs">
-              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold">
-                0% Buffering Rate
-              </span>
-              <span class="px-3 py-1.5 rounded-xl bg-white/10 text-slate-200 border border-white/15 font-mono">
-                &lt; 6ms Latency
-              </span>
-            </div>
-          </div>
-        </div>
+      <!-- Unique Side-by-Side Comparison Matrix -->
+      <div class="mb-14 overflow-x-auto rounded-3xl border border-white/10 bg-[#0E1326]/70">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400 uppercase text-[11px] tracking-wider">
+              <th class="p-4 w-1/4">Evaluation Criteria</th>
+              <th class="p-4 text-red-400 bg-red-600/10 w-[37.5%]">🍁 IPTV Canada (2027)</th>
+              <th class="p-4 w-[37.5%]">{comp.competitorName}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            {comp.tableRows.map((row: any) => (
+              <tr>
+                <td class="p-4 font-bold text-white">{row.feature}</td>
+                <td class="p-4 bg-red-600/5 text-emerald-300 font-medium">{row.ours}</td>
+                <td class="p-4 text-slate-400">{row.theirs}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
-      <!-- Comprehensive Comparison Matrix Table -->
-      <div class="mb-20">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">
-            Feature-by-Feature Performance Breakdown
-          </h2>
-          <p class="text-sm text-slate-300">
-            Comparing critical streaming parameters, server hardware, billing transparency, and customer service.
-          </p>
-        </div>
-
-        <div class="overflow-x-auto rounded-3xl border border-white/10 bg-slate-900/60 backdrop-blur-xl shadow-2xl">
-          <table class="w-full text-left border-collapse min-w-[650px]">
-            <thead>
-              <tr class="border-b border-white/10 bg-white/[0.03]">
-                <th class="py-5 px-6 text-sm font-bold text-slate-300 w-1/3">Evaluation Metric</th>
-                <th class="py-5 px-6 text-sm font-black text-red-400 bg-red-600/10 w-1/3 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                    <span>IPTV Canada (Recommended)</span>
-                  </div>
-                </th>
-                <th class="py-5 px-6 text-sm font-bold text-slate-400 w-1/3">
-                  {comp.competitorName}
-                </th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-white/5 text-sm">
-              
-              <!-- Row 1: CDN Servers -->
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-4 px-6 font-semibold text-white">
-                  <div class="flex items-center gap-2">
-                    <Server class="w-4 h-4 text-red-400" />
-                    <span>Canadian Edge CDN Infrastructure</span>
-                  </div>
-                  <span class="text-xs text-slate-400 block mt-0.5">Points of Presence in Toronto, Montreal & Vancouver</span>
-                </td>
-                <td class="py-4 px-6 font-bold text-emerald-400 bg-red-600/5 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <Check class="w-5 h-5 text-emerald-400" />
-                    <span>Direct In-Country Edge Nodes (&lt;6ms)</span>
-                  </div>
-                </td>
-                <td class="py-4 px-6 text-slate-400">
-                  <div class="flex items-center gap-2">
-                    <X class="w-5 h-5 text-red-400" />
-                    <span>Offshore or Shared Proxy (40ms+ latency)</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 2: Anti-Freeze -->
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-4 px-6 font-semibold text-white">
-                  <div class="flex items-center gap-2">
-                    <Zap class="w-4 h-4 text-amber-400" />
-                    <span>Anti-Freeze™ 9.2 Zero Buffering</span>
-                  </div>
-                  <span class="text-xs text-slate-400 block mt-0.5">Automated stream failover during peak events</span>
-                </td>
-                <td class="py-4 px-6 font-bold text-emerald-400 bg-red-600/5 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <Check class="w-5 h-5 text-emerald-400" />
-                    <span>Included (99.99% Uptime Guarantee)</span>
-                  </div>
-                </td>
-                <td class="py-4 px-6 text-slate-400">
-                  <div class="flex items-center gap-2">
-                    <X class="w-5 h-5 text-red-400" />
-                    <span>Standard Lines (Buffers during big games)</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 3: Video Quality -->
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-4 px-6 font-semibold text-white">
-                  <div class="flex items-center gap-2">
-                    <Tv class="w-4 h-4 text-blue-400" />
-                    <span>True 4K Ultra HD & 60 FPS Sports</span>
-                  </div>
-                  <span class="text-xs text-slate-400 block mt-0.5">High bitrate uncompressed sports feeds</span>
-                </td>
-                <td class="py-4 px-6 font-bold text-emerald-400 bg-red-600/5 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <Check class="w-5 h-5 text-emerald-400" />
-                    <span>4K 60FPS on all major sports networks</span>
-                  </div>
-                </td>
-                <td class="py-4 px-6 text-slate-400">
-                  <div class="flex items-center gap-2">
-                    <AlertTriangle class="w-5 h-5 text-amber-400" />
-                    <span>Downscaled 720p or 1080p 30FPS</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 4: Currency & Transparent Pricing -->
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-4 px-6 font-semibold text-white">
-                  <div class="flex items-center gap-2">
-                    <DollarSign class="w-4 h-4 text-emerald-400" />
-                    <span>Transparent CAD Billing</span>
-                  </div>
-                  <span class="text-xs text-slate-400 block mt-0.5">No USD conversion or hidden surcharges</span>
-                </td>
-                <td class="py-4 px-6 font-bold text-emerald-400 bg-red-600/5 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <Check class="w-5 h-5 text-emerald-400" />
-                    <span>100% Canadian Dollars ($90 CAD / 12 mo)</span>
-                  </div>
-                </td>
-                <td class="py-4 px-6 text-slate-400">
-                  <div class="flex items-center gap-2">
-                    <X class="w-5 h-5 text-red-400" />
-                    <span>Billed in USD or expensive cable packages</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 5: Interac e-Transfer -->
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-4 px-6 font-semibold text-white">
-                  <div class="flex items-center gap-2">
-                    <ShieldCheck class="w-4 h-4 text-purple-400" />
-                    <span>Interac e-Transfer Support</span>
-                  </div>
-                  <span class="text-xs text-slate-400 block mt-0.5">Direct Canadian bank payment without credit card risk</span>
-                </td>
-                <td class="py-4 px-6 font-bold text-emerald-400 bg-red-600/5 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <Check class="w-5 h-5 text-emerald-400" />
-                    <span>Instant Activation (&lt;5 min setup)</span>
-                  </div>
-                </td>
-                <td class="py-4 px-6 text-slate-400">
-                  <div class="flex items-center gap-2">
-                    <X class="w-5 h-5 text-red-400" />
-                    <span>Credit Card only or sketchy third parties</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 6: Quebec Francophone Channels -->
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-4 px-6 font-semibold text-white">
-                  <div class="flex items-center gap-2">
-                    <span class="text-base">⚜️</span>
-                    <span>Bilingual French & English Feeds</span>
-                  </div>
-                  <span class="text-xs text-slate-400 block mt-0.5">TVA, RDS, Radio-Canada, Noovo, Télé-Québec</span>
-                </td>
-                <td class="py-4 px-6 font-bold text-emerald-400 bg-red-600/5 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <Check class="w-5 h-5 text-emerald-400" />
-                    <span>Full Quebec & National bilingual line-up</span>
-                  </div>
-                </td>
-                <td class="py-4 px-6 text-slate-400">
-                  <div class="flex items-center gap-2">
-                    <AlertTriangle class="w-5 h-5 text-amber-400" />
-                    <span>Limited or unstable francophone streams</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 7: Setup & Activation Speed -->
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-4 px-6 font-semibold text-white">
-                  <div class="flex items-center gap-2">
-                    <Zap class="w-4 h-4 text-yellow-400" />
-                    <span>Setup & Activation</span>
-                  </div>
-                  <span class="text-xs text-slate-400 block mt-0.5">Automated credential delivery speed</span>
-                </td>
-                <td class="py-4 px-6 font-bold text-emerald-400 bg-red-600/5 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <Check class="w-5 h-5 text-emerald-400" />
-                    <span>Instant 5-Minute Setup</span>
-                  </div>
-                </td>
-                <td class="py-4 px-6 text-slate-400">
-                  <div class="flex items-center gap-2">
-                    <X class="w-5 h-5 text-red-400" />
-                    <span>Delayed 12–24h Manual Processing</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 8: Contracts & Lock-in -->
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-4 px-6 font-semibold text-white">
-                  <div class="flex items-center gap-2">
-                    <HelpCircle class="w-4 h-4 text-blue-400" />
-                    <span>Commitment & Contracts</span>
-                  </div>
-                  <span class="text-xs text-slate-400 block mt-0.5">Freedom to cancel without penalties</span>
-                </td>
-                <td class="py-4 px-6 font-bold text-emerald-400 bg-red-600/5 border-x border-red-500/20">
-                  <div class="flex items-center gap-2">
-                    <Check class="w-5 h-5 text-emerald-400" />
-                    <span>Zero Contracts (Pay as you go)</span>
-                  </div>
-                </td>
-                <td class="py-4 px-6 text-slate-400">
-                  <div class="flex items-center gap-2">
-                    <X class="w-5 h-5 text-red-400" />
-                    <span>2-Year Contracts (Cable) or Auto-billing</span>
-                  </div>
-                </td>
-              </tr>
-
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Side-by-Side Pros and Cons Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-        
-        <!-- IPTV Canada Advantages Card -->
-        <div class="rounded-3xl p-8 bg-gradient-to-b from-red-950/40 to-slate-900 border-2 border-red-500/40 shadow-2xl relative">
-          <div class="flex items-center justify-between mb-6">
-            <span class="text-xs font-black uppercase tracking-wider text-red-400 bg-red-600/20 px-3 py-1 rounded-full border border-red-500/30">
-              Why IPTV Canada Wins
-            </span>
-            <span class="text-xs font-mono text-emerald-400">Verified Canadian Infrastructure</span>
-          </div>
-
-          <h3 class="text-2xl font-black text-white mb-4">
-            The IPTV Canada Standard
-          </h3>
-
-          <ul class="space-y-4">
-            {comp.prosIptvCanada.map((pro) => (
+      <!-- Pros & Cons Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+        <div class="rounded-3xl p-7 bg-gradient-to-b from-red-950/40 to-slate-900 border-2 border-red-500/40 shadow-2xl">
+          <span class="text-xs font-black uppercase tracking-wider text-red-400 bg-red-600/20 px-3 py-1 rounded-full border border-red-500/30">
+            Why IPTV Canada Wins
+          </span>
+          <h2 class="text-2xl font-black text-white mt-4 mb-5">IPTV Canada Advantages</h2>
+          <ul class="space-y-3.5">
+            {comp.prosIptvCanada.map((pro: string) => (
               <li class="flex items-start gap-3">
-                <div class="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check class="w-4 h-4 text-emerald-400" />
-                </div>
-                <span class="text-sm sm:text-base text-slate-200">{pro}</span>
+                <Check class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <span class="text-sm text-slate-200">{pro}</span>
               </li>
             ))}
           </ul>
-
-          <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
             <div>
-              <span class="text-xs text-slate-400 block">Annual Best Value:</span>
-              <span class="text-2xl font-black text-white">$90 CAD <span class="text-xs font-normal text-slate-400">/ 12 months</span></span>
+              <span class="text-xs text-slate-400 block">12-Month Plan:</span>
+              <span class="text-2xl font-black text-white">{comp.pricingComparison.iptvCanadaYearly}</span>
             </div>
-            <a 
-              href="#pricing"
-              class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-all shadow-md"
-            >
-              Get IPTV Canada →
+            <a href="#pricing" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-all">
+              Switch Now →
             </a>
           </div>
         </div>
 
-        <!-- Competitor Weaknesses Card -->
-        <div class="rounded-3xl p-8 bg-slate-900/60 border border-white/10 shadow-xl">
-          <div class="flex items-center justify-between mb-6">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">
-              Known Drawbacks
-            </span>
-            <span class="text-xs font-mono text-red-400">Risks & Hidden Costs</span>
-          </div>
-
-          <h3 class="text-2xl font-bold text-white mb-4">
-            {comp.competitorName} Limitations
-          </h3>
-
-          <ul class="space-y-4">
-            {comp.consList.map((con) => (
+        <div class="rounded-3xl p-7 bg-slate-900/60 border border-white/10 shadow-xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">
+            Known Limitations
+          </span>
+          <h2 class="text-2xl font-bold text-white mt-4 mb-5">{comp.competitorName} Drawbacks</h2>
+          <ul class="space-y-3.5">
+            {comp.consList.map((con: string) => (
               <li class="flex items-start gap-3">
-                <div class="w-6 h-6 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 mt-0.5">
-                  <X class="w-4 h-4 text-red-400" />
-                </div>
-                <span class="text-sm sm:text-base text-slate-300">{con}</span>
+                <X class="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                <span class="text-sm text-slate-300">{con}</span>
               </li>
             ))}
           </ul>
-
-          <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
             <div>
-              <span class="text-xs text-slate-400 block">Typical Cost:</span>
+              <span class="text-xs text-slate-400 block">Typical Annual Cost:</span>
               <span class="text-xl font-bold text-slate-300">{comp.pricingComparison.competitorYearly}</span>
             </div>
-            <span class="text-xs text-red-400 font-semibold">Higher Cost & Risk</span>
+            <span class="text-xs text-red-400 font-semibold">Higher Risk &amp; Cost</span>
           </div>
         </div>
-
       </div>
 
-      <!-- Other Competitors Quick Switcher Links -->
-      <div class="rounded-3xl p-8 bg-white/[0.02] border border-white/10 mb-20">
-        <h3 class="text-lg font-bold text-white mb-4">Compare Other Alternatives for Canadian Cord-Cutters:</h3>
-        <div class="flex flex-wrap gap-2.5">
-          <a href="/compare/iptv-canada-vs-competitors" class="text-xs px-3.5 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 text-slate-200 transition-colors">
-            Generic Resellers
-          </a>
-          <a href="/compare/iptv-canada-vs-ontarioiptv" class="text-xs px-3.5 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 text-slate-200 transition-colors">
-            vs OntarioIPTV
-          </a>
-          <a href="/compare/iptv-canada-vs-ipiptv" class="text-xs px-3.5 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 text-slate-200 transition-colors">
-            vs IPIPTV CA
-          </a>
-          <a href="/compare/iptv-canada-vs-iptv-ca" class="text-xs px-3.5 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 text-slate-200 transition-colors">
-            vs IPTV-CA
-          </a>
-          <a href="/compare/iptv-canada-vs-modeiptv" class="text-xs px-3.5 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 text-slate-200 transition-colors">
-            vs Mode IPTV
-          </a>
-          <a href="/compare/iptv-canada-vs-cable" class="text-xs px-3.5 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 text-slate-200 transition-colors">
-            vs Traditional Cable Monopolies
-          </a>
+      <!-- Competitor-Specific FAQs -->
+      {comp.faqs?.length > 0 && (
+        <section class="mb-14 max-w-4xl mx-auto">
+          <div class="flex items-center gap-2 mb-5">
+            <HelpCircle class="w-5 h-5 text-red-400" />
+            <h2 class="text-2xl font-extrabold text-white">IPTV Canada vs {comp.competitorName} — FAQs</h2>
+          </div>
+          <div class="space-y-3.5">
+            {comp.faqs.map((faq: any) => (
+              <details class="group p-5 rounded-2xl bg-white/[0.03] border border-white/10 open:border-red-500/40">
+                <summary class="cursor-pointer font-bold text-white text-sm sm:text-base list-none flex items-center justify-between gap-4">
+                  <span>{faq.q}</span>
+                  <span class="text-red-400 font-black group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Cross-Link Other Comparisons -->
+      <div class="rounded-3xl p-7 bg-white/[0.02] border border-white/10 mb-14">
+        <h3 class="text-base font-bold text-white mb-4">More 2027 Canadian IPTV Comparisons:</h3>
+        <div class="flex flex-wrap gap-2">
+          {allComparisons
+            .filter((item: any) => item.competitorSlug !== comp.competitorSlug)
+            .map((item: any) => (
+              <a
+                href={`/compare/iptv-canada-vs-${item.competitorSlug}/`}
+                class="text-xs px-3.5 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 text-slate-200 transition-colors"
+              >
+                vs {item.competitorName}
+              </a>
+            ))}
         </div>
       </div>
 
-      <!-- Pricing Card Section (Prominently starts with 12-Month Plan $90 CAD) -->
-      <PricingCard 
+      <!-- Pricing Card -->
+      <PricingCard
         id="pricing"
         title="Ready to Switch? Transparent Canadian Pricing (CAD)"
-        subtitle="Enjoy the highest reliability Canadian IPTV service. No lock-in contracts, zero hardware fees, and an unconditional 24-hour money-back guarantee."
+        subtitle="Keep your Firestick, Smart TV, or Formuler box. Activate in under 5 minutes via Interac e-Transfer."
       />
 
-      <!-- Setup in 5 Minutes Section -->
-      <ProcessSteps 
-        title="Switching to IPTV Canada Takes Less Than 5 Minutes"
-        subtitle="Keep your existing Firestick or Smart TV. Simply enter your new credentials and start streaming immediately."
-      />
-
-      <!-- Supported Hardware Section -->
-      <SupportedDevices 
-        title="Works on All Existing Streaming Hardware"
-        subtitle="Compatible with Firestick 4K, Samsung Smart TVs, LG webOS, Apple TV, Android boxes, and iOS/Android mobile devices."
-      />
-
-      <!-- Cities Coverage -->
-      <CitiesList 
-        title="Local Edge Nodes Serving All Canadian Regions"
-        subtitle="Direct caching servers in Ontario, Quebec, BC, and Alberta ensure optimal streaming performance wherever you live."
-      />
-
-      <!-- Contact Support Desk -->
-      <ContactForm 
-        title="Questions About Switching From Your Current Provider?"
-        subtitle="Our Canadian support engineers are available on WhatsApp and email to test your internet speed and assist with setup."
-      />
-
-      <!-- CTA Section -->
-      <CTASection 
-        title={`Upgrade from ${comp.competitorName} to IPTV Canada Today`}
-        description="Experience true 4K 60FPS streaming, Canadian Interac e-Transfer convenience, and 24-hour money-back protection."
+      <!-- CTA -->
+      <CTASection
+        title={`Upgrade from ${comp.competitorName} to IPTV Canada`}
+        description="Experience true 4K 60FPS Canadian sports, full Quebec French TV, and 24-hour satisfaction protection."
         buttonText="Get 12 Months for $90 CAD (Best Value)"
         buttonLink="#pricing"
-        secondaryText="Test 24h on WhatsApp"
+        secondaryText="Request 24h Trial on WhatsApp"
         secondaryLink={`https://wa.me/18036582620?text=Hello,%20I%20am%20comparing%20IPTV%20Canada%20with%20${encodeURIComponent(comp.competitorName)}%20and%20would%20like%20a%2024-hour%20trial.`}
       />
 
@@ -695,9 +667,6 @@ const compareSchema = {
   </main>
 
   <Footer />
-
   <FloatingWhatsApp />
   <ExitPopup />
-  <GroupsPopup />
-  <SocialPopup />
 </Layout>

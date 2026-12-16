@@ -5,9 +5,7 @@ import PricingCard from '../../components/PricingCard.astro';
 import CTASection from '../../components/CTASection.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import GroupsPopup from '../../components/GroupsPopup.astro';
 import ExitPopup from '../../components/ExitPopup.astro';
-import SocialPopup from '../../components/SocialPopup.astro';
 import { getCollection } from 'astro:content';
 import { 
   Calendar, 
@@ -346,11 +344,20 @@ const toc = guideData.toc || [];
 const sections = guideData.sections || [];
 const faqList = entry?.data?.faq || [];
 
-// Other guides for recommendation
-const otherGuides = allGuides.filter((g: any) => g.slug !== slug).slice(0, 4);
+// Rotating related guides so every guide receives balanced internal links
+const currentIndex = allGuides.findIndex((g: any) => g.slug === slug);
+const rotated = currentIndex >= 0
+  ? [...allGuides.slice(currentIndex + 1), ...allGuides.slice(0, currentIndex)]
+  : allGuides.filter((g: any) => g.slug !== slug);
+const otherGuides = rotated.filter((g: any) => g.slug !== slug).slice(0, 6);
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvcanada.online';
-const canonicalUrl = `${siteUrl}/guides/${slug}`;
+const canonicalUrl = `${siteUrl}/guides/${slug}/`;
+const seoTitle = title.length <= 50 ? `${title} | IPTV Canada` : title;
+const alternates =
+  slug === 'best-canada-iptv' || slug === 'iptv-quebec'
+    ? { en: '/guides/best-canada-iptv/', fr: '/guides/iptv-quebec/' }
+    : undefined;
 
 // Schema Article JSON-LD (Server-Side Rendered)
 const articleSchema: any = {
@@ -402,13 +409,15 @@ if (faqList && faqList.length > 0) {
 ---
 
 <Layout 
-  title={`${title} | IPTV Canada`}
+  title={seoTitle}
   description={description}
   canonicalUrl={canonicalUrl}
+  type="article"
+  alternates={alternates}
   pageSchema={pageSchema}
   lang={language === 'fr' ? 'fr-CA' : 'en-CA'}
 >
-  <StickyHeader />
+  <StickyHeader lang={language} />
 
   <main class="py-12 lg:py-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -417,7 +426,7 @@ if (faqList && faqList.length > 0) {
       <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8" aria-label="Breadcrumb">
         <a href="/" class="hover:text-red-400 transition-colors">Home</a>
         <span>/</span>
-        <a href="/guides" class="hover:text-red-400 transition-colors">Guides</a>
+        <a href="/guides/" class="hover:text-red-400 transition-colors">Guides</a>
         <span>/</span>
         <span class="text-white font-medium truncate">{title}</span>
       </nav>
@@ -610,7 +619,7 @@ if (faqList && faqList.length > 0) {
           {otherGuides.length > 0 ? (
             otherGuides.map((guide: any) => (
               <a 
-                href={`/guides/${guide.slug}`} 
+                href={`/guides/${guide.slug}/`} 
                 class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
               >
                 <span class="text-xs text-red-400 font-bold block mb-1">{guide.data.category}</span>
@@ -622,7 +631,7 @@ if (faqList && faqList.length > 0) {
           ) : (
             <>
               <a 
-                href="/guides/best-canada-iptv" 
+                href="/guides/best-canada-iptv/" 
                 class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
               >
                 <span class="text-xs text-red-400 font-bold block mb-1">Pillar Guide</span>
@@ -631,7 +640,7 @@ if (faqList && faqList.length > 0) {
                 </span>
               </a>
               <a 
-                href="/guides/iptv-quebec" 
+                href="/guides/iptv-quebec/" 
                 class="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-red-500/30 transition-all group"
               >
                 <span class="text-xs text-red-400 font-bold block mb-1">Guide Francophone</span>
@@ -647,10 +656,8 @@ if (faqList && faqList.length > 0) {
     </div>
   </main>
 
-  <Footer />
+  <Footer lang={language} />
 
-  <FloatingWhatsApp />
-  <ExitPopup />
-  <GroupsPopup />
-  <SocialPopup />
+  <FloatingWhatsApp lang={language} />
+  <ExitPopup lang={language} />
 </Layout>

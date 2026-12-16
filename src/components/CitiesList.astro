@@ -81,16 +81,66 @@ const cities = isFr ? [
     description: 'Grille de diffusion spécialisée combinant grands tournois de cricket mondiaux et grandes chaînes canadiennes.'
   },
   {
-    name: 'Québec',
+    name: 'Québec (Province & QC)',
     province: 'Québec (QC)',
     slug: 'quebec',
-    ping: '< 7ms',
-    highlights: '100% Chaînes Québécoises : TVA, Radio-Canada, RDS, Noovo',
-    demographic: 'Capitale-Nationale (100 % Francophone)',
+    ping: '< 5ms',
+    highlights: '100% Chaînes Québécoises : TVA, Radio-Canada, RDS, TVA Sports, Noovo',
+    demographic: 'Toute la province de Québec (QC)',
     badge: '100% Francophone',
-    description: 'Plateforme complète pour les Québécois avec séries locales, bulletins de nouvelles régionaux et matchs du CH en direct.'
+    description: 'Le service IPTV Québec de référence pour Montréal, Québec, Laval, Gatineau, Sherbrooke, Saguenay et la Côte-Nord.'
+  },
+  {
+    name: 'Côte-Nord',
+    province: 'Québec (QC)',
+    slug: 'cote-nord',
+    ping: '< 9ms',
+    highlights: 'TVA Est-du-Québec, ICI Côte-Nord, RDS, TVA Sports & Canadiens (LNH)',
+    demographic: 'Sept-Îles, Baie-Comeau & Port-Cartier',
+    badge: 'Relais Est-QC',
+    description: 'Diffusion IPTV Côte-Nord optimisée pour Telus, Cogeco et Vidéotron de Tadoussac jusqu’à Sept-Îles et Havre-Saint-Pierre.'
+  },
+  {
+    name: 'Ontario (Province)',
+    province: 'Ontario (ON)',
+    slug: 'ontario',
+    ping: '< 4ms',
+    highlights: 'Sportsnet Ontario, TSN 1-5, CP24, Leafs, Raptors & Blue Jays',
+    demographic: 'GTA, Peel, Ottawa, Hamilton & London',
+    badge: 'Hub Ontario',
+    description: 'Couverture IPTV Ontario complète avec nœud fibre optique à Toronto sans bridage Bell Fibe ni Rogers Ignite.'
   }
 ] : [
+  {
+    name: 'Quebec (Province & QC)',
+    province: 'Quebec (QC)',
+    slug: 'quebec',
+    ping: '< 5ms',
+    highlights: '100% Quebec French TV: TVA, Radio-Canada, RDS, TVA Sports, Noovo',
+    demographic: 'Province-wide Quebec (QC)',
+    badge: '100% Francophone',
+    description: 'Province-wide IPTV Quebec coverage for Montreal, Quebec City, Laval, Gatineau, Sherbrooke, and Côte-Nord.'
+  },
+  {
+    name: 'Côte-Nord',
+    province: 'Quebec (QC)',
+    slug: 'cote-nord',
+    ping: '< 9ms',
+    highlights: 'TVA Est-du-Québec, ICI Côte-Nord, RDS, TVA Sports & NHL Canadiens',
+    demographic: 'Sept-Îles, Baie-Comeau & Port-Cartier',
+    badge: 'Eastern QC Relay',
+    description: 'Dedicated IPTV Côte-Nord streaming tuned for Telus, Cogeco, and Vidéotron households across Eastern Quebec.'
+  },
+  {
+    name: 'Ontario (Province)',
+    province: 'Ontario (ON)',
+    slug: 'ontario',
+    ping: '< 4ms',
+    highlights: 'Sportsnet Ontario, TSN 1-5, CP24, Maple Leafs, Raptors & Blue Jays',
+    demographic: 'GTA, Peel, Ottawa, Hamilton & London',
+    badge: 'Ontario Hub',
+    description: 'Province-wide IPTV Ontario fiber routing via Toronto Equinix with zero Bell Fibe or Rogers Ignite throttling.'
+  },
   {
     name: 'Toronto',
     province: 'Ontario (ON)',
@@ -150,16 +200,6 @@ const cities = isFr ? [
     demographic: 'South Asian Community Hub',
     badge: 'Cricket Hub',
     description: 'Specialized streaming lineup uniting live international cricket tournaments with major Canadian sports and news.'
-  },
-  {
-    name: 'Quebec City',
-    province: 'Quebec (QC)',
-    slug: 'quebec',
-    ping: '< 7ms',
-    highlights: '100% Chaînes Québécoises : TVA, Radio-Canada, RDS, Noovo',
-    demographic: 'Capitale Nationale (Francophone)',
-    badge: '100% Francophone',
-    description: 'Plateforme complète pour les Québécois avec séries locales, bulletins de nouvelles régionaux et matchs du CH en direct.'
   }
 ];
 ---
@@ -192,7 +232,7 @@ const cities = isFr ? [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {cities.map((city) => (
         <a 
-          href={`/locations/${city.slug}`}
+          href={`/locations/${city.slug}/`}
           class="group relative rounded-3xl p-6 bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-red-500/50 shadow-xl transition-all duration-300 hover:-translate-y-1.5 backdrop-blur-xl flex flex-col justify-between"
           aria-label={`Explore IPTV Canada plans for ${city.name}`}
         >

@@ -1,188 +1,241 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import StickyHeader from '../components/StickyHeader.astro';
-import Hero from '../components/Hero.astro';
-import FeatureGrid from '../components/FeatureGrid.astro';
 import PricingCard from '../components/PricingCard.astro';
-import ReferralBanner from '../components/ReferralBanner.astro';
-import UserReviewsSection from '../components/UserReviewsSection.astro';
-import ProcessSteps from '../components/ProcessSteps.astro';
-import SupportedDevices from '../components/SupportedDevices.astro';
-import CitiesList from '../components/CitiesList.astro';
-import ContactForm from '../components/ContactForm.astro';
-import FAQSection from '../components/FAQSection.astro';
-import CTASection from '../components/CTASection.astro';
 import LiveScores from '../components/LiveScores.astro';
+import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
-import GroupsPopup from '../components/GroupsPopup.astro';
 import ExitPopup from '../components/ExitPopup.astro';
-import SocialPopup from '../components/SocialPopup.astro';
+import { Trophy, Tv, Zap, ShieldCheck, CheckCircle2, ArrowRight, Radio, HelpCircle } from 'lucide-astro';
 
-const title = "Best Canada IPTV for Sports — Watch NHL, CFL & Cricket in 4K";
-const description = "Stream every live NHL hockey game, CFL, NBA, and international cricket with zero regional blackouts. Best Canada IPTV sports edition with anti-freeze servers.";
-const canonicalUrl = "https://iptvcanada.online/sports";
+const title = "IPTV Sports Canada 2027 — Watch Live NHL, NBA, CFL & Cricket 4K";
+const description = "Stream live NHL hockey, Raptors, Blue Jays, CFL, and IPL cricket in Canada with zero regional blackouts. True 4K 60FPS sports channels from $13 CAD.";
+const canonicalUrl = "https://iptvcanada.online/sports/";
 
-const v2Schema = {
-  "@type": "Service",
-  "@id": `${canonicalUrl}#service`,
-  "name": "IPTV Canada Sports Edition - Live NHL & Canadian Sports",
-  "serviceType": "Live Sports IPTV Streaming",
-  "description": description,
-  "provider": {
-    "@type": "Organization",
-    "@id": "https://iptvcanada.online/#organization"
+const sportsLeagues = [
+  {
+    league: "NHL Hockey (All 7 Canadian Teams)",
+    teams: "Maple Leafs, Canadiens (CH), Canucks, Oilers, Flames, Senators, Jets",
+    channels: "Sportsnet Ontario/East/West/Pacific, TSN 1–5, RDS, RDS2, TVA Sports 1–2, CBC Hockey Night",
+    spec: "Native 4K & 1080p 60FPS • Zero Regional Blackouts"
   },
-  "areaServed": {
-    "@type": "Country",
-    "name": "Canada"
+  {
+    league: "International Cricket (IPL, ICC & PSL)",
+    teams: "Indian Premier League, ICC Cricket World Cup, T20 World Cup, Champions Trophy, Test Series",
+    channels: "Willow TV HD, Sky Sports Cricket, Star Sports 1–2, SuperSport Cricket, Sony Sports Ten",
+    spec: "Sub-5ms Peel/GTA Routing • Ball-by-Ball Live Sync"
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "892",
-    "bestRating": "5",
-    "worstRating": "1"
+  {
+    league: "NBA, MLB & Canadian Football (CFL)",
+    teams: "Toronto Raptors, Toronto Blue Jays, NFL Sunday Ticket, CFL Grey Cup, MLS (TFC, CF Montréal, Whitecaps)",
+    channels: "Sportsnet ONE, TSN 4K, NBA League Pass, MLB Extra Innings, Apple MLS feeds, NFL RedZone",
+    spec: "Multi-View Ready (TiviMate) • 60FPS Motion Clarity"
+  },
+  {
+    league: "UFC PPV, Boxing & Formula 1",
+    teams: "All UFC Numbered PPVs, Championship Boxing, F1 Canadian Grand Prix, UEFA Champions League & EPL",
+    channels: "PPV Event Channels, DAZN-equivalent feeds, Fubo/EPL feeds, Sky Sports F1, RDS F1 (FR)",
+    spec: "Included Free in All Plans • No Per-Event PPV Fees"
   }
-};
+];
+
+const sportsFaqs = [
+  {
+    q: "How does IPTV Canada eliminate NHL regional blackouts in Canada?",
+    a: "Cable providers lock viewers to a single regional Sportsnet or TSN zone based on postal code. IPTV Canada carries every Canadian regional feed simultaneously (Sportsnet Ontario, East, West, Pacific, TSN 1–5, RDS, and TVA Sports) so you can watch out-of-market games from any province."
+  },
+  {
+    q: "Why does 60 FPS matter so much for live hockey and cricket?",
+    a: "Standard 30 FPS streams create ghosting and motion blur when tracking a fast hockey puck or a 145 km/h cricket delivery. Our sports feeds transmit at true 50/60 frames per second with high HEVC bitrates for crisp arena-grade motion."
+  },
+  {
+    q: "Are UFC Pay-Per-View events and IPL cricket matches included at no extra cost?",
+    a: "Yes. Every subscription plan (starting from $13 CAD/month or $90 CAD/year) includes live PPV event channels, Willow TV cricket, and all North American sports networks with zero add-on fees."
+  },
+  {
+    q: "Can I watch both English (Sportsnet/TSN) and French (RDS/TVA Sports) broadcasts?",
+    a: "Yes. Bilingual sports households get complete English and French commentary feeds side by side, including every Montreal Canadiens and Ottawa Senators broadcast."
+  }
+];
+
+const sportsSchema = [
+  {
+    "@type": "Service",
+    "@id": `${canonicalUrl}#service`,
+    "name": "IPTV Canada 4K Live Sports Streaming",
+    "serviceType": "Live Sports IPTV Streaming",
+    "description": description,
+    "provider": { "@id": "https://iptvcanada.online/#organization" },
+    "areaServed": { "@type": "Country", "name": "Canada" }
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    "mainEntity": sportsFaqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  }
+];
 ---
 
-<Layout title={title} description={description} canonicalUrl={canonicalUrl} pageSchema={v2Schema}>
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  includeProductSchema={true}
+  pageSchema={sportsSchema}
+>
   <StickyHeader />
 
   <main>
-    <!-- 1. Hero Section (Sports Focused) -->
-    <Hero 
-      headline="Best Canada IPTV for Sports Fans — Stream Every Game in 4K"
-      subheadline="Never miss another goal, buzzer-beater, or cricket wicket due to frustrating Canadian regional blackouts. Experience the best Canada IPTV sports package with low-latency CDN routing, true 60 FPS fluidity, and complete regional sports coverage from Vancouver to Montreal."
-      badge="🏒 Live Canadian Sports • Zero Regional Blackouts"
-    />
-
-    <!-- Dedicated 4K Sports Arena Broadcast Action Showcase -->
-    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-red-950/40 via-slate-900 to-slate-900 border border-red-500/30 shadow-2xl relative overflow-hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+    <!-- Sports Hero -->
+    <section class="relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-4">
-              <span>Uncompressed 60FPS Sports Streaming</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-5">
+              <Trophy class="w-3.5 h-3.5" />
+              <span>IPTV Sports Canada 2027 • Zero Blackouts</span>
             </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
-              Watch Every Big Canadian Match in Pristine 4K Detail
-            </h2>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-              Never suffer from motion blur, pixelation, or audio delay during overtime hockey or high-stakes cricket overs. Our Canadian fiber edge nodes deliver unthrottled 22+ Mbps HEVC bitrates so you feel like you are sitting on the glass at Scotiabank Arena or the Bell Centre.
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-5">
+              Live Canadian Sports in True <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-400">4K 60FPS</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-7">
+              Watch all 82 games of every Canadian NHL team, live IPL &amp; ICC cricket, Raptors NBA, Blue Jays MLB, CFL, and UFC PPVs without blackout screens or cable sports add-ons.
             </p>
-            <div class="grid grid-cols-2 gap-4 text-xs">
-              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                <span class="font-bold text-white block mb-0.5">True 60 FPS Bitrate</span>
-                <span class="text-slate-400">Silky smooth puck motion tracking</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                <span class="font-bold text-emerald-400 block mb-0.5">&lt; 4ms CDN Latency</span>
-                <span class="text-slate-400">Zero broadcast delay with live radio</span>
-              </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="#pricing" class="px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-600/30 transition-all flex items-center gap-2">
+                <span>View Sports Plans ($13 CAD)</span>
+                <ArrowRight class="w-4 h-4" />
+              </a>
+              <a href="/livescore/" class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-all flex items-center gap-2">
+                <Radio class="w-4 h-4 text-emerald-400" />
+                <span>Open Live Match Center</span>
+              </a>
             </div>
           </div>
 
-          <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl group">
+          <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
             <picture>
               <source srcset="/images/canadian-sports-stream.webp" type="image/webp" />
-              <img 
-                src="/images/canadian-sports-stream.jpg" 
-                alt="Live 4K 60FPS Canadian ice hockey broadcast streaming with zero buffering on IPTV Canada" 
-                width="1280" 
-                height="720" 
-                loading="lazy" 
-                decoding="async" 
-                class="w-full h-auto object-cover rounded-2xl transform group-hover:scale-[1.02] transition-transform duration-500"
+              <img
+                src="/images/canadian-sports-stream.jpg"
+                alt="Live 4K 60FPS Canadian NHL hockey and sports broadcast on IPTV Canada"
+                width="1280"
+                height="720"
+                loading="eager"
+                decoding="async"
+                class="w-full h-auto object-cover"
               />
             </picture>
             <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-black uppercase tracking-wider shadow-md">
-              Live Arena 4K Feed
+              60FPS Anti-Freeze CDN
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Features Section (FeatureGrid) -->
-    <FeatureGrid 
-      title="Engineered Specifically for Fast-Paced Canadian Sports Action"
-      subtitle="Standard cable streams compress sports feeds to save bandwidth, causing motion blur on rapid puck movement. Our dedicated Canadian servers deliver true 60 FPS unthrottled video feeds."
-      secondaryKeyword="Best IPTV Canada Sports"
-    />
+    <!-- Sports Broadcast Channel Directory -->
+    <section class="py-14 bg-[#0A0F1D]/80 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3">
+            Complete 2027 Canadian Sports Channel Lineup
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300">
+            Every league, regional sports network, and international tournament included in one clean EPG-mapped playlist.
+          </p>
+        </div>
 
-    <!-- 3. Pricing Section (PricingCard - 12 Months Prominently First) -->
-    <PricingCard 
-      id="pricing"
-      title="All Sports Plans Include Full Canadian Feeds (CAD Pricing)"
-      subtitle="Get complete hockey coverage for all 82 regular season games plus playoffs. No seasonal blackout traps, no cable contracts. Pay safely via Interac e-Transfer."
-    />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {sportsLeagues.map((item) => (
+            <div class="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-red-500/40 transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-lg font-extrabold text-white">{item.league}</h3>
+                <span class="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full shrink-0">
+                  4K / 60FPS
+                </span>
+              </div>
+              <p class="text-xs text-slate-300 mb-3"><strong class="text-white">Coverage:</strong> {item.teams}</p>
+              <p class="text-xs text-slate-400 mb-4"><strong class="text-slate-200">Included Feeds:</strong> {item.channels}</p>
+              <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-xs text-red-400 font-semibold">
+                <Zap class="w-3.5 h-3.5" />
+                <span>{item.spec}</span>
+              </div>
+            </div>
+          ))}
+        </div>
 
-    <!-- 4. Referrer Section (ReferralBanner) -->
-    <ReferralBanner 
-      title="Know Other Sports Fans? Refer and Get 1 Month FREE"
-      subtitle="Invite your friends from your hockey league, cricket club, or office pool. When they start streaming with IPTV Canada, you both receive an extra 30 days of 4K streaming completely free."
-    />
+        <!-- Deep-Dive Sports Guides Links -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/guides/watch-nhl-blackouts-canada/" class="p-4 rounded-2xl bg-white/5 hover:bg-red-600/10 border border-white/10 hover:border-red-500/30 transition-all text-sm font-bold text-white flex items-center justify-between">
+            <span>NHL Blackouts Guide (Canada)</span>
+            <ArrowRight class="w-4 h-4 text-red-400" />
+          </a>
+          <a href="/guides/live-cricket-streaming-canada/" class="p-4 rounded-2xl bg-white/5 hover:bg-red-600/10 border border-white/10 hover:border-red-500/30 transition-all text-sm font-bold text-white flex items-center justify-between">
+            <span>Live IPL &amp; ICC Cricket Guide</span>
+            <ArrowRight class="w-4 h-4 text-red-400" />
+          </a>
+          <a href="/guides/stop-iptv-buffering-isp-throttling/" class="p-4 rounded-2xl bg-white/5 hover:bg-red-600/10 border border-white/10 hover:border-red-500/30 transition-all text-sm font-bold text-white flex items-center justify-between">
+            <span>Stop Rogers/Bell Buffering</span>
+            <ArrowRight class="w-4 h-4 text-red-400" />
+          </a>
+        </div>
+      </div>
+    </section>
 
-    <!-- 5. Testimonials Section (UserReviewsSection) -->
-    <UserReviewsSection 
-      title="What Canadian Sports Fans Are Saying"
-      subtitle="Verified reviews from passionate fans in Toronto, Montreal, Vancouver, Calgary, and Brampton streaming live hockey and cricket on IPTV Canada."
-    />
-
-    <!-- 6. How to Process Section (ProcessSteps) -->
-    <ProcessSteps 
-      title="Start Watching Live Sports in Less Than 5 Minutes"
-      subtitle="Setup is completely straightforward on your Firestick, Smart TV, or Apple TV. Follow our four simple steps and be ready for tonight's game."
-    />
-
-    <!-- 7. Supported Devices Section (SupportedDevices) -->
-    <SupportedDevices 
-      title="Watch Tonight's Game on Any Screen in Your House"
-      subtitle="From 75-inch living room Smart TVs to tablets and mobile phones on Canadian 5G, our platform works seamlessly across all your favorite streaming hardware."
-    />
-
-    <!-- 8. Cities Section (CitiesList) -->
-    <CitiesList 
-      title="Regional Sports Server Nodes Across Canadian Provinces"
-      subtitle="Connect directly to local edge caching points in Ontario, Quebec, Alberta, and British Columbia for the lowest ping times during championship events."
-    />
-
-    <!-- 9. Contact Section (ContactForm) -->
-    <ContactForm 
-      title="Have Sports Inquiries? Chat with Our Canadian Support Team"
-      subtitle="Ask us about specific tournament coverage, bilingual French feeds for Canadiens games, or get help installing on your Firestick."
-    />
-
-    <!-- 10. FAQ Section (FAQSection with JSON-LD) -->
-    <FAQSection 
-      title="Sports & Streaming FAQs — Best Canada IPTV"
-      subtitle="Clear answers about live NHL blackouts, 4K sports bitrates, Interac payments, device compatibility, and account setup."
-    />
-
-    <!-- Sports Live Scores Interactive Engagement Strip (Bottom) -->
-    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-      <LiveScores 
-        title="Live Match Center — NHL Hockey, Eredivisie & Premier League"
-        subtitle="Watch every match live in native 4K UHD with anti-freeze server acceleration"
+    <!-- Live Scores Strip -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LiveScores
+        title="Live Sports Match Center — NHL, NBA, MLB & Soccer"
+        subtitle="Real-time match feeds running across Toronto, Montreal, and Vancouver CDN nodes"
       />
     </section>
 
-    <!-- 11. CTA Section (CTASection) -->
-    <CTASection 
-      title="Ready for Puck Drop? Stream the Best Canada IPTV Right Now"
-      description="Don't miss tonight's NHL games or international tournaments. Activate your 4K subscription in 5 minutes with instant automated delivery."
+    <!-- Pricing -->
+    <PricingCard
+      id="pricing"
+      title="All-Inclusive Canadian Sports Plans (CAD)"
+      subtitle="Every plan unlocks all regional NHL, NBA, CFL, Cricket, and PPV channels with zero blackout tiers."
+    />
+
+    <!-- Sports-Specific FAQ -->
+    <section class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <HelpCircle class="w-3.5 h-3.5" />
+          <span>Sports Streaming FAQs</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Frequently Asked Sports Questions</h2>
+      </div>
+      <div class="space-y-4">
+        {sportsFaqs.map((faq) => (
+          <details class="group p-5 rounded-2xl bg-white/[0.03] border border-white/10 open:border-red-500/40">
+            <summary class="cursor-pointer font-bold text-white text-sm sm:text-base list-none flex items-center justify-between gap-4">
+              <span>{faq.q}</span>
+              <span class="text-red-400 font-black group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <CTASection
+      title="Ready for Tonight's Game? Activate in 5 Minutes"
+      description="Stream live NHL hockey, cricket, and UFC PPVs in true 60FPS 4K with Interac e-Transfer and zero contracts."
       buttonText="Choose Your Sports Plan (from $13 CAD)"
       buttonLink="#pricing"
-      secondaryText="Chat with Sports Support on WhatsApp"
-      secondaryLink="https://wa.me/18036582620?text=Hello,%20I%20want%20to%20watch%20live%20Canadian%20sports%20with%20IPTV%20Canada"
+      secondaryText="Request 24h Trial on WhatsApp"
+      secondaryLink="https://wa.me/18036582620?text=Hello,%20I%20want%20to%20test%20IPTV%20Canada%20live%20sports%20streams."
     />
   </main>
 
   <Footer />
   <FloatingWhatsApp />
   <ExitPopup />
-  <GroupsPopup />
-  <SocialPopup />
 </Layout>

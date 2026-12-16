@@ -4,9 +4,7 @@ import StickyHeader from '../../components/StickyHeader.astro';
 import Footer from '../../components/Footer.astro';
 import CTASection from '../../components/CTASection.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import GroupsPopup from '../../components/GroupsPopup.astro';
 import ExitPopup from '../../components/ExitPopup.astro';
-import SocialPopup from '../../components/SocialPopup.astro';
 import { getCollection } from 'astro:content';
 import { 
   BookOpen, 
@@ -64,10 +62,10 @@ const guidesList = allGuidesList.sort((a: any, b: any) => {
 const featuredGuide = guidesList.find((g: any) => g.data.featured) || guidesList[0];
 const regularGuides = guidesList.filter((g: any) => g.slug !== featuredGuide.slug);
 
-const title = "Canadian IPTV Guides & Tutorials 2026 — Setup, Sports & Cord Cutting";
-const description = "Explore expert technical guides for Canadian IPTV cord-cutters. Learn how to optimize Firestick 4K, avoid ISP throttling, stream live NHL & cricket, and access Quebec TV.";
+const title = "Canadian IPTV Guides & Setup Tutorials 2027 | IPTV Canada";
+const description = "Expert 2027 IPTV guides for Canadians: Firestick & TiviMate setup, NHL blackout fixes, Quebec French TV, IPL cricket, and Interac e-Transfer tips.";
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvcanada.online';
-const canonicalUrl = `${siteUrl}/guides`;
+const canonicalUrl = `${siteUrl}/guides/`;
 
 const collectionSchema = {
   "@type": "CollectionPage",
@@ -79,7 +77,7 @@ const collectionSchema = {
     "@type": "Article",
     "headline": g.data.title,
     "description": g.data.description,
-    "url": `${siteUrl}/guides/${g.slug}`,
+    "url": `${siteUrl}/guides/${g.slug}/`,
     "datePublished": g.data.pubDate?.toISOString(),
     "author": {
       "@type": "Person",
@@ -160,7 +158,7 @@ const collectionSchema = {
             </div>
 
             <h2 class="text-2xl sm:text-4xl font-black text-white group-hover:text-red-400 transition-colors leading-tight mb-4 max-w-4xl">
-              <a href={`/guides/${featuredGuide.slug}`}>
+              <a href={`/guides/${featuredGuide.slug}/`}>
                 {featuredGuide.data.title}
               </a>
             </h2>
@@ -196,7 +194,7 @@ const collectionSchema = {
               </div>
 
               <a 
-                href={`/guides/${featuredGuide.slug}`}
+                href={`/guides/${featuredGuide.slug}/`}
                 class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold transition-all shadow-lg hover:shadow-red-600/30"
               >
                 <span>Read Full Pillar Guide</span>
@@ -239,7 +237,7 @@ const collectionSchema = {
 
               <!-- Title -->
               <h3 class="text-xl font-bold text-white group-hover:text-red-400 transition-colors leading-snug mb-3">
-                <a href={`/guides/${guide.slug}`}>
+                <a href={`/guides/${guide.slug}/`}>
                   {guide.data.title}
                 </a>
               </h3>
@@ -265,7 +263,7 @@ const collectionSchema = {
                 <span>{new Date(guide.data.pubDate).toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
               </div>
               <a 
-                href={`/guides/${guide.slug}`}
+                href={`/guides/${guide.slug}/`}
                 class="inline-flex items-center gap-1 font-bold text-red-400 group-hover:text-red-300 transition-colors"
               >
                 <span>Read Guide</span>
@@ -323,6 +321,4 @@ const collectionSchema = {
 
   <FloatingWhatsApp />
   <ExitPopup />
-  <GroupsPopup />
-  <SocialPopup />
 </Layout>

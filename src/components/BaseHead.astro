@@ -5,6 +5,12 @@ interface Props {
   canonicalUrl?: string;
   image?: string;
   type?: string;
+  lang?: string;
+  noindex?: boolean;
+  alternates?: {
+    en?: string;
+    fr?: string;
+  };
 }
 
 const {
@@ -12,14 +18,28 @@ const {
   description,
   canonicalUrl,
   image = '/images/og-canada-iptv.jpg',
-  type = 'website'
+  type = 'website',
+  lang = 'en-CA',
+  noindex = false,
+  alternates
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvcanada.online';
-const fullCanonical = canonicalUrl 
-  ? new URL(canonicalUrl, siteUrl).toString() 
-  : new URL(Astro.url.pathname, siteUrl).toString();
-const ogImageUrl = new URL(image, siteUrl).toString();
+
+const normalizeUrl = (input: string) => {
+  const urlObj = new URL(input, `${siteUrl}/`);
+  if (urlObj.pathname !== '/' && !urlObj.pathname.endsWith('/') && !urlObj.pathname.endsWith('.html')) {
+    urlObj.pathname = `${urlObj.pathname}/`;
+  }
+  return urlObj.toString();
+};
+
+const fullCanonical = normalizeUrl(canonicalUrl || Astro.url.pathname);
+const ogImageUrl = new URL(image, `${siteUrl}/`).toString();
+
+const isFr = lang.toLowerCase().startsWith('fr');
+const altEn = alternates?.en ? normalizeUrl(alternates.en) : undefined;
+const altFr = alternates?.fr ? normalizeUrl(alternates.fr) : undefined;
 ---
 
 <!-- Global Metadata -->
@@ -29,23 +49,31 @@ const ogImageUrl = new URL(image, siteUrl).toString();
 <link rel="apple-touch-icon" href="/favicon.svg" />
 <meta name="theme-color" content="#DC2626" />
 <meta name="color-scheme" content="dark" />
-<meta name="generator" content="IPTV Canada Engine" />
 
 <!-- Canonical & Geo Hreflang Tags -->
-<link rel="canonical" href={fullCanonical} />
-<link rel="alternate" hreflang="en-CA" href={fullCanonical} />
-<link rel="alternate" hreflang="fr-CA" href={fullCanonical} />
-<link rel="alternate" hreflang="x-default" href={fullCanonical} />
+{!noindex && <link rel="canonical" href={fullCanonical} />}
+{!noindex && altEn && altFr ? (
+  <>
+    <link rel="alternate" hreflang="en-CA" href={altEn} />
+    <link rel="alternate" hreflang="fr-CA" href={altFr} />
+    <link rel="alternate" hreflang="x-default" href={altEn} />
+  </>
+) : !noindex ? (
+  <>
+    <link rel="alternate" hreflang={isFr ? 'fr-CA' : 'en-CA'} href={fullCanonical} />
+    <link rel="alternate" hreflang="x-default" href={fullCanonical} />
+  </>
+) : null}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
-<meta name="title" content={title} />
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+/>
 <meta name="author" content="IPTV Canada" />
 <meta name="geo.region" content="CA" />
-<meta name="geo.position" content="43.6532;-79.3832" />
-<meta name="ICBM" content="43.6532, -79.3832" />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
@@ -57,8 +85,8 @@ const ogImageUrl = new URL(image, siteUrl).toString();
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="IPTV Canada — Premium Canadian Television Streaming" />
-<meta property="og:locale" content="en_CA" />
-<meta property="og:locale:alternate" content="fr_CA" />
+<meta property="og:locale" content={isFr ? 'fr_CA' : 'en_CA'} />
+{altEn && altFr && <meta property="og:locale:alternate" content={isFr ? 'en_CA' : 'fr_CA'} />}
 
 <!-- Twitter / X Cards -->
 <meta name="twitter:card" content="summary_large_image" />
@@ -68,7 +96,7 @@ const ogImageUrl = new URL(image, siteUrl).toString();
 <meta name="twitter:image" content={ogImageUrl} />
 <meta name="twitter:image:alt" content="IPTV Canada — Premium Streaming Platform" />
 
-<!-- Preload Inter Font -->
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />

@@ -9,23 +9,25 @@ const { lang = 'en' } = Astro.props;
 const isFr = lang === 'fr';
 
 const navLinks = [
-  { name: isFr ? 'Fonctionnalités' : 'Features', href: '/#features' },
-  { name: isFr ? 'Tarifs' : 'Pricing', href: '#pricing' },
-  { name: isFr ? 'Appareils' : 'Devices', href: '#devices' },
-  { name: isFr ? 'Villes' : 'Cities', href: '#cities' },
-  { name: isFr ? 'Comparatif' : 'Compare', href: '/compare/iptv-canada-vs-competitors' },
-  { name: isFr ? 'Guides' : 'Guides', href: '/guides' },
-  { name: isFr ? 'Contact' : 'Contact', href: '/contact' }
+  { name: isFr ? 'Tarifs' : 'Pricing', href: '/#pricing' },
+  { name: isFr ? 'Sports 4K' : 'Sports', href: '/sports/' },
+  { name: isFr ? 'Scores' : 'Live Scores', href: '/livescore/' },
+  { name: isFr ? 'Villes' : 'Locations', href: '/#cities' },
+  { name: isFr ? 'Comparatif' : 'Compare', href: '/compare/iptv-canada-vs-competitors/' },
+  { name: isFr ? 'Guides' : 'Guides', href: '/guides/' },
+  { name: isFr ? 'Contact' : 'Contact', href: '/contact/' }
 ];
 
 const cityLinks = [
-  { name: 'Toronto', href: '/locations/toronto' },
-  { name: 'Vancouver', href: '/locations/vancouver' },
-  { name: isFr ? 'Montréal (QC)' : 'Montreal (QC)', href: '/locations/montreal' },
-  { name: 'Calgary', href: '/locations/calgary' },
-  { name: 'Ottawa', href: '/locations/ottawa' },
-  { name: 'Brampton', href: '/locations/brampton' },
-  { name: isFr ? 'Ville de Québec' : 'Quebec City', href: '/locations/quebec' }
+  { name: isFr ? 'Québec (Province & QC)' : 'Quebec (Province & QC)', href: '/locations/quebec/' },
+  { name: 'Côte-Nord (QC)', href: '/locations/cote-nord/' },
+  { name: isFr ? 'Montréal (QC)' : 'Montreal (QC)', href: '/locations/montreal/' },
+  { name: isFr ? 'Ontario (Province)' : 'Ontario (Province)', href: '/locations/ontario/' },
+  { name: 'Toronto (ON)', href: '/locations/toronto/' },
+  { name: 'Brampton (ON)', href: '/locations/brampton/' },
+  { name: 'Ottawa (ON)', href: '/locations/ottawa/' },
+  { name: 'Vancouver (BC)', href: '/locations/vancouver/' },
+  { name: 'Calgary (AB)', href: '/locations/calgary/' }
 ];
 ---
 
@@ -70,7 +72,7 @@ const cityLinks = [
       <!-- Desktop Navigation Menu -->
       <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Main Navigation">
         {navLinks.map((link) => (
-          (link.name === 'Cities' || link.name === 'Villes') ? (
+          (link.name === 'Locations' || link.name === 'Villes') ? (
             <div class="relative group">
               <button 
                 type="button"
@@ -106,7 +108,7 @@ const cityLinks = [
       <div class="hidden lg:flex items-center gap-3">
         <!-- Language Switcher Anchor -->
         <a 
-          href={isFr ? "/" : "/locations/quebec"} 
+          href={isFr ? "/" : "/locations/quebec/"} 
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-xs text-slate-300 hover:text-white hover:border-red-500/40 transition-colors"
           title={isFr ? "Switch to English version" : "Consultez notre offre IPTV pour le Québec en Français"}
         >
@@ -190,7 +192,7 @@ const cityLinks = [
 
       <div class="pt-4 border-t border-white/10 flex flex-col gap-2.5">
         <a 
-          href={isFr ? "/" : "/locations/quebec"}
+          href={isFr ? "/" : "/locations/quebec/"}
           class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-200"
         >
           <Globe class="w-4 h-4 text-red-400" />
